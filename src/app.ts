@@ -79,7 +79,7 @@ app.get(
 
       res.status(httpStatus.OK).json({
         success: true,
-        message: "Welcome to PH Healthcare System Backend",
+        message: "Welcome to City Complaint Management",
         data: null,
       });
     } catch (error) {
@@ -92,7 +92,7 @@ app.get(
 app.get("/", async (_req: Request, res: Response) => {
   res.status(httpStatus.OK).json({
     success: true,
-    message: "Welcome to PH Healthcare System Backend",
+    message: "Welcome to City Complaint Management",
   });
 });
 
