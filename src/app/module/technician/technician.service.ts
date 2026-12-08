@@ -1,7 +1,15 @@
 import bcrypt from "bcryptjs";
-import { Status, UserRole } from "../../../../prisma/schema/generated/prisma/enums";
+import {
+  Status,
+  UserRole,
+} from "../../../../prisma/schema/generated/prisma/enums";
 import { prisma } from "../../lib/prisma";
-import { ITechnician, ItechnicianInfo } from "./technician.interface";
+import {
+  ITechnician,
+  ItechnicianInfo,
+  TechnicianApproved,
+  TechnicianUser,
+} from "./technician.interface";
 import config from "../../config";
 import generateRandomPassword from "../../utils/randomPassword";
 import path from "path";
@@ -12,6 +20,7 @@ const getTechnician = async () => {
   const technician = await prisma.technician.findMany({
     include: {
       user: true,
+      zone:true
     },
   });
   return technician;
@@ -27,7 +36,15 @@ const getTechnicianById = async (id: string) => {
 };
 
 const applayTechnician = async (data: ITechnician) => {
-  const { name, email, experienceYears, specialization, phone } = data;
+  const {
+    name,
+    email,
+    experienceYears,
+    specialization,
+    phone,
+    address,
+    zoneId,
+  } = data;
   const userExits = await prisma.user.findUnique({
     where: {
       email,
@@ -38,17 +55,18 @@ const applayTechnician = async (data: ITechnician) => {
     throw new Error("User Already Exits");
   }
 
-  // console.log(name)
   const technician = await prisma.user.create({
     data: {
       name: name,
       email,
-      role:UserRole.TECHNICIAN,
+      role: UserRole.TECHNICIAN,
       phone,
       technician: {
         create: {
           experienceYears,
           specialization,
+          address,
+          zoneId,
         },
       },
     },
@@ -58,70 +76,107 @@ const applayTechnician = async (data: ITechnician) => {
 
 const approviedTechnician = async (
   id: string,
-  email: string,
-  status: Status
+  user: TechnicianUser,
+  payload: TechnicianApproved,
 ) => {
-  const user = await prisma.user.findFirst({
+  const { status } = payload;
+  const { name, email, role } = user;
+
+  const technicianRecord = await prisma.technician.findFirst({
     where: {
       id,
     },
     include: {
-      technician: true,
+      user: true,
     },
   });
+
+    const verifyuser = await prisma.user.findUnique({
+    where: { email },
+    include: {
+      staff: true,
+    },
+  });
+
+  if (verifyuser?.staff.some((staff) => staff.zoneId === technicianRecord?.zoneId)){
+    throw new Error("Authrized Error");
+  }
 
   if (status == "REJECTED") {
     const templatePath = path.join(
       process.cwd(),
-      "src/app/templates/technician-rejected-email.ejs"
+      "src/app/templates/technician-rejected-email.ejs",
     );
 
     const html = await ejs.renderFile(templatePath, {
-      fullName: user?.name,
-      email: user?.email,
-      role: user?.role,
+      fullName: technicianRecord?.user.name,
+      email: technicianRecord?.user.email,
+      role: technicianRecord?.user.role,
       companyName: "City Complaint Services",
       rejectionReason: "Your submitted information could not be verified.",
     });
 
     await transporter.sendMail({
       from: config.email_sender,
-      to: email,
+      to: technicianRecord?.user.email,
       subject: "Email Verification",
       html,
     });
   }
-  const password = generateRandomPassword();
-  const hashedpassword = bcrypt.hashSync(password,Number(config.bcrypt_salt_rounds ))
-  const approvied = await prisma.user.update({
+
+  if (status === "APROVED") {
+    const password = generateRandomPassword();
+    const hashedpassword = bcrypt.hashSync(
+      password,
+      Number(config.bcrypt_salt_rounds),
+    );
+    const approvied = await prisma.user.update({
+      where: {
+        id: technicianRecord?.userId,
+      },
+      data: {
+        Status: status,
+        isemailVerified: true,
+        password: hashedpassword,
+      },
+    });
+    const templatePath = path.join(
+      process.cwd(),
+      "src/app/templates/technician-welcome-email.ejs",
+    );
+
+    const html = await ejs.renderFile(templatePath, {
+      name: technicianRecord?.user.name,
+      email: technicianRecord?.user.email,
+      employeeId: technicianRecord?.id,
+      password: password,
+      loginUrl: "http://localhost:5000/api/auth/login",
+    });
+
+    await transporter.sendMail({
+      from: config.email_sender,
+      to: technicianRecord?.user.email,
+      subject: "Email Verification",
+      html,
+    });
+  }
+};
+
+const createMultipleTechnician = async (payload: ITechnician[]) => {
+  const result = await prisma.technician.createMany({ data: payload });
+  return result;
+};
+
+const changeZoneTechnician = async (id: string, zoneId: string) => {
+  const updateTechnician = await prisma.technician.update({
     where: {
       id,
     },
     data: {
-      status: status,
-      isemailVerified: true,
-      password: hashedpassword,
+      zoneId: zoneId,
     },
   });
-  const templatePath = path.join(
-    process.cwd(),
-    "src/app/templates/technician-welcome-email.ejs"
-  );
-
-  const html = await ejs.renderFile(templatePath, {
-    name: approvied.name,
-    email: email,
-    employeeId: id,
-    password: password,
-    loginUrl: "http://localhost:5000/api/auth/login",
-  });
-
-  await transporter.sendMail({
-    from: config.email_sender,
-    to: email,
-    subject: "Email Verification",
-    html,
-  });
+  return updateTechnician;
 };
 
 const deleteTechnician = async (id: string) => {
@@ -136,6 +191,8 @@ const deleteTechnician = async (id: string) => {
 export const TechnicianService = {
   getTechnician,
   getTechnicianById,
+  createMultipleTechnician,
+  changeZoneTechnician,
   applayTechnician,
   approviedTechnician,
   deleteTechnician,

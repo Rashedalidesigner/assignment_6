@@ -1,11 +1,5 @@
 -- CreateEnum
-CREATE TYPE "AssignmentStatus" AS ENUM ('ASSIGNED', 'IN_PROGRESS', 'ON_HOLD', 'RESOLVED', 'CLOSED', 'REJECTED', 'REOPENED');
-
--- CreateEnum
-CREATE TYPE "UserRole" AS ENUM ('CITIZEN', 'DEPARTMENT_STAFF', 'TECHNICIAN', 'DEPARTMENT_MANAGER', 'CITY_ADMIN');
-
--- CreateEnum
-CREATE TYPE "DepartmentRole" AS ENUM ('DEPARTMENT_HEAD', 'SENIOR_OFFICER', 'JUNIOR_OFFICER', 'SUPERVISOR', 'SENIOR_TECHNICIAN', 'TECHNICIAN');
+CREATE TYPE "UserRole" AS ENUM ('CITIZEN', 'STAFF', 'FIELD_OFFICER', 'TECHNICIAN', 'ZONE_HEAD', 'CITY_ADMIN');
 
 -- CreateEnum
 CREATE TYPE "ComplaintPriority" AS ENUM ('LOW', 'NORMAL', 'HIGH', 'URGENT');
@@ -17,13 +11,19 @@ CREATE TYPE "AttachmentType" AS ENUM ('IMAGE', 'DOCUMENT', 'VIDEO', 'OTHER');
 CREATE TYPE "NotificationType" AS ENUM ('COMPLAINT_CREATED', 'STATUS_CHANGED', 'ASSIGNED', 'COMMENT_ADDED', 'SLA_WARNING', 'SLA_BREACHED', 'RESOLVED', 'FEEDBACK_RECEIVED', 'SYSTEM');
 
 -- CreateEnum
-CREATE TYPE "AuditAction" AS ENUM ('CREATE', 'UPDATE', 'DELETE', 'LOGIN', 'LOGOUT', 'ASSIGN', 'STATUS_CHANGE', 'RESOLVE', 'REOPEN', 'OTHER');
+CREATE TYPE "AuditAction" AS ENUM ('LOGIN', 'LOGOUT', 'REGISTER', 'FAILED_LOGIN', 'PASSWORD_CHANGED', 'PASSWORD_RESET', 'CREATED', 'UPDATED', 'DELETED', 'VIEWED', 'COMPLAINT_CREATED', 'COMPLAINT_UPDATED', 'COMPLAINT_STATUS_CHANGED', 'COMPLAINT_ASSIGNED', 'COMPLAINT_REASSIGNED', 'COMPLAINT_RESOLVED', 'COMPLAINT_CLOSED', 'USER_APPROVED', 'USER_REJECTED', 'USER_SUSPENDED', 'USER_ROLE_CHANGED', 'STAFF_ASSIGNED', 'STAFF_REMOVED', 'TECHNICIAN_ASSIGNED', 'ATTACHMENT_UPLOADED', 'ATTACHMENT_DELETED', 'FEEDBACK_SUBMITTED', 'REPORT_GENERATED', 'SETTINGS_UPDATED');
 
 -- CreateEnum
 CREATE TYPE "AuthProvider" AS ENUM ('GOOGLE', 'EMAIL');
 
 -- CreateEnum
 CREATE TYPE "Status" AS ENUM ('PANDING', 'APROVED', 'REJECTED', 'ACTIVE', 'BLOCKED', 'DELETED');
+
+-- CreateEnum
+CREATE TYPE "AssignmentStatus" AS ENUM ('ASSIGNED', 'IN_PROGRESS', 'ON_HOLD', 'RESOLVED', 'CLOSED', 'REJECTED', 'REOPENED');
+
+-- CreateEnum
+CREATE TYPE "WorkStatus" AS ENUM ('ASSIGNED', 'ACCEPTED', 'IN_PROGRESS', 'ON_HOLD', 'COMPLETED', 'REJECTED', 'CANCELLED');
 
 -- CreateTable
 CREATE TABLE "complaints" (
@@ -32,9 +32,10 @@ CREATE TABLE "complaints" (
     "description" TEXT NOT NULL,
     "priority" "ComplaintPriority" NOT NULL DEFAULT 'NORMAL',
     "citizenId" UUID NOT NULL,
-    "categoryId" UUID NOT NULL,
-    "locationId" UUID NOT NULL,
-    "departmentId" UUID,
+    "latitude" DECIMAL(10,7),
+    "longitude" DECIMAL(10,7),
+    "zoneId" UUID,
+    "imageId" TEXT NOT NULL DEFAULT '',
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -48,7 +49,7 @@ CREATE TABLE "department_staff" (
     "departmentId" UUID NOT NULL,
     "resumeId" TEXT NOT NULL,
     "address" TEXT,
-    "departmentRole" "DepartmentRole" NOT NULL,
+    "zoneId" UUID,
     "joinedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "isActive" BOOLEAN NOT NULL DEFAULT true,
 
@@ -61,8 +62,7 @@ CREATE TABLE "departments" (
     "name" TEXT NOT NULL,
     "code" TEXT NOT NULL,
     "description" TEXT,
-    "email" TEXT,
-    "phone" TEXT,
+    "departmentHeadId" UUID,
     "isActive" BOOLEAN NOT NULL DEFAULT true,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -86,10 +86,18 @@ CREATE TABLE "notifications" (
 
 -- CreateTable
 CREATE TABLE "Assignment" (
-    "id" TEXT NOT NULL,
-    "compaintId" TEXT NOT NULL,
-    "technicianId" TEXT NOT NULL,
-    "workStatus" "AssignmentStatus" NOT NULL DEFAULT 'ASSIGNED'
+    "id" UUID NOT NULL,
+    "complaintId" UUID NOT NULL,
+    "departmentId" UUID NOT NULL,
+    "categoryId" UUID NOT NULL,
+    "zoneId" UUID NOT NULL,
+    "departmentMemberId" UUID NOT NULL,
+    "technicianId" UUID NOT NULL,
+    "workStatus" "WorkStatus" NOT NULL DEFAULT 'ASSIGNED',
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "Assignment_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -149,21 +157,16 @@ CREATE TABLE "feedbacks" (
 );
 
 -- CreateTable
-CREATE TABLE "locations" (
+CREATE TABLE "zoons" (
     "id" UUID NOT NULL,
-    "label" TEXT,
-    "addressLine" TEXT NOT NULL,
-    "area" TEXT,
-    "ward" TEXT,
-    "city" TEXT NOT NULL,
-    "postalCode" TEXT,
+    "name" TEXT NOT NULL,
+    "zoonnumber" INTEGER NOT NULL,
     "latitude" DECIMAL(10,7),
     "longitude" DECIMAL(10,7),
-    "landmark" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
-    CONSTRAINT "locations_pkey" PRIMARY KEY ("id")
+    CONSTRAINT "zoons_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -171,9 +174,10 @@ CREATE TABLE "technicians" (
     "id" UUID NOT NULL,
     "userId" UUID NOT NULL,
     "experienceYears" INTEGER NOT NULL,
-    "specialization" TEXT[],
     "address" TEXT,
-    "status" "Status" NOT NULL DEFAULT 'ACTIVE',
+    "specialization" TEXT[],
+    "zoneId" UUID NOT NULL,
+    "status" "Status" NOT NULL DEFAULT 'PANDING',
     "isActive" BOOLEAN NOT NULL DEFAULT true,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
@@ -191,8 +195,8 @@ CREATE TABLE "users" (
     "googleId" TEXT,
     "imageurl" TEXT,
     "imageId" TEXT,
+    "Status" "Status" NOT NULL DEFAULT 'PANDING',
     "authProvider" "AuthProvider" NOT NULL DEFAULT 'EMAIL',
-    "status" "Status" NOT NULL DEFAULT 'PANDING',
     "role" "UserRole" NOT NULL DEFAULT 'CITIZEN',
     "isActive" BOOLEAN NOT NULL DEFAULT true,
     "isemailVerified" BOOLEAN NOT NULL DEFAULT false,
@@ -209,16 +213,7 @@ CREATE INDEX "complaints_citizenId_createdAt_idx" ON "complaints"("citizenId", "
 CREATE INDEX "complaints_priority_createdAt_idx" ON "complaints"("priority", "createdAt");
 
 -- CreateIndex
-CREATE INDEX "complaints_departmentId_priority_idx" ON "complaints"("departmentId", "priority");
-
--- CreateIndex
-CREATE INDEX "complaints_categoryId_createdAt_idx" ON "complaints"("categoryId", "createdAt");
-
--- CreateIndex
-CREATE INDEX "complaints_locationId_idx" ON "complaints"("locationId");
-
--- CreateIndex
-CREATE INDEX "department_staff_departmentId_departmentRole_isActive_idx" ON "department_staff"("departmentId", "departmentRole", "isActive");
+CREATE INDEX "department_staff_departmentId_isActive_idx" ON "department_staff"("departmentId", "isActive");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "department_staff_userId_departmentId_key" ON "department_staff"("userId", "departmentId");
@@ -230,6 +225,9 @@ CREATE UNIQUE INDEX "departments_name_key" ON "departments"("name");
 CREATE UNIQUE INDEX "departments_code_key" ON "departments"("code");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "departments_departmentHeadId_key" ON "departments"("departmentHeadId");
+
+-- CreateIndex
 CREATE INDEX "departments_isActive_idx" ON "departments"("isActive");
 
 -- CreateIndex
@@ -239,7 +237,16 @@ CREATE INDEX "notifications_userId_readAt_createdAt_idx" ON "notifications"("use
 CREATE INDEX "notifications_complaintId_createdAt_idx" ON "notifications"("complaintId", "createdAt");
 
 -- CreateIndex
-CREATE UNIQUE INDEX "Assignment_id_key" ON "Assignment"("id");
+CREATE INDEX "Assignment_complaintId_idx" ON "Assignment"("complaintId");
+
+-- CreateIndex
+CREATE INDEX "Assignment_departmentId_idx" ON "Assignment"("departmentId");
+
+-- CreateIndex
+CREATE INDEX "Assignment_departmentMemberId_idx" ON "Assignment"("departmentMemberId");
+
+-- CreateIndex
+CREATE INDEX "Assignment_technicianId_idx" ON "Assignment"("technicianId");
 
 -- CreateIndex
 CREATE INDEX "attachments_complaintId_createdAt_idx" ON "attachments"("complaintId", "createdAt");
@@ -272,10 +279,10 @@ CREATE INDEX "feedbacks_authorId_createdAt_idx" ON "feedbacks"("authorId", "crea
 CREATE INDEX "feedbacks_rating_createdAt_idx" ON "feedbacks"("rating", "createdAt");
 
 -- CreateIndex
-CREATE INDEX "locations_city_area_ward_idx" ON "locations"("city", "area", "ward");
+CREATE UNIQUE INDEX "zoons_zoonnumber_key" ON "zoons"("zoonnumber");
 
 -- CreateIndex
-CREATE INDEX "locations_latitude_longitude_idx" ON "locations"("latitude", "longitude");
+CREATE INDEX "zoons_latitude_longitude_idx" ON "zoons"("latitude", "longitude");
 
 -- CreateIndex
 CREATE INDEX "technicians_userId_idx" ON "technicians"("userId");
@@ -302,16 +309,13 @@ CREATE INDEX "users_email_googleId_imageId_idx" ON "users"("email", "googleId", 
 CREATE INDEX "users_createdAt_idx" ON "users"("createdAt");
 
 -- AddForeignKey
-ALTER TABLE "complaints" ADD CONSTRAINT "complaints_citizenId_fkey" FOREIGN KEY ("citizenId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "complaints" ADD CONSTRAINT "complaints_zoneId_fkey" FOREIGN KEY ("zoneId") REFERENCES "zoons"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "complaints" ADD CONSTRAINT "complaints_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "categories"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "complaints" ADD CONSTRAINT "complaints_citizenId_fkey" FOREIGN KEY ("citizenId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "complaints" ADD CONSTRAINT "complaints_locationId_fkey" FOREIGN KEY ("locationId") REFERENCES "locations"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
-
--- AddForeignKey
-ALTER TABLE "complaints" ADD CONSTRAINT "complaints_departmentId_fkey" FOREIGN KEY ("departmentId") REFERENCES "departments"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+ALTER TABLE "department_staff" ADD CONSTRAINT "department_staff_zoneId_fkey" FOREIGN KEY ("zoneId") REFERENCES "zoons"("id") ON DELETE SET NULL ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "department_staff" ADD CONSTRAINT "department_staff_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -320,16 +324,37 @@ ALTER TABLE "department_staff" ADD CONSTRAINT "department_staff_userId_fkey" FOR
 ALTER TABLE "department_staff" ADD CONSTRAINT "department_staff_departmentId_fkey" FOREIGN KEY ("departmentId") REFERENCES "departments"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "departments" ADD CONSTRAINT "departments_departmentHeadId_fkey" FOREIGN KEY ("departmentHeadId") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "notifications" ADD CONSTRAINT "notifications_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "notifications" ADD CONSTRAINT "notifications_complaintId_fkey" FOREIGN KEY ("complaintId") REFERENCES "complaints"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
+ALTER TABLE "Assignment" ADD CONSTRAINT "Assignment_complaintId_fkey" FOREIGN KEY ("complaintId") REFERENCES "complaints"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Assignment" ADD CONSTRAINT "Assignment_departmentId_fkey" FOREIGN KEY ("departmentId") REFERENCES "departments"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Assignment" ADD CONSTRAINT "Assignment_categoryId_fkey" FOREIGN KEY ("categoryId") REFERENCES "categories"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Assignment" ADD CONSTRAINT "Assignment_zoneId_fkey" FOREIGN KEY ("zoneId") REFERENCES "zoons"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Assignment" ADD CONSTRAINT "Assignment_departmentMemberId_fkey" FOREIGN KEY ("departmentMemberId") REFERENCES "department_staff"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Assignment" ADD CONSTRAINT "Assignment_technicianId_fkey" FOREIGN KEY ("technicianId") REFERENCES "technicians"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
 ALTER TABLE "attachments" ADD CONSTRAINT "attachments_complaintId_fkey" FOREIGN KEY ("complaintId") REFERENCES "complaints"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "attachments" ADD CONSTRAINT "attachments_uploadedById_fkey" FOREIGN KEY ("uploadedById") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "attachments" ADD CONSTRAINT "attachments_uploadedById_fkey" FOREIGN KEY ("uploadedById") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "AuditLog" ADD CONSTRAINT "AuditLog_actorId_fkey" FOREIGN KEY ("actorId") REFERENCES "users"("id") ON DELETE SET NULL ON UPDATE CASCADE;
@@ -344,7 +369,10 @@ ALTER TABLE "categories" ADD CONSTRAINT "categories_departmentId_fkey" FOREIGN K
 ALTER TABLE "feedbacks" ADD CONSTRAINT "feedbacks_complaintId_fkey" FOREIGN KEY ("complaintId") REFERENCES "complaints"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
-ALTER TABLE "feedbacks" ADD CONSTRAINT "feedbacks_authorId_fkey" FOREIGN KEY ("authorId") REFERENCES "users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "feedbacks" ADD CONSTRAINT "feedbacks_authorId_fkey" FOREIGN KEY ("authorId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "technicians" ADD CONSTRAINT "technicians_userId_fkey" FOREIGN KEY ("userId") REFERENCES "users"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "technicians" ADD CONSTRAINT "technicians_zoneId_fkey" FOREIGN KEY ("zoneId") REFERENCES "zoons"("id") ON DELETE CASCADE ON UPDATE CASCADE;

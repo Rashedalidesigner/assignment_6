@@ -33,8 +33,8 @@ export type UserMinAggregateOutputType = {
   googleId: string | null
   imageurl: string | null
   imageId: string | null
+  Status: $Enums.Status | null
   authProvider: $Enums.AuthProvider | null
-  status: $Enums.Status | null
   role: $Enums.UserRole | null
   isActive: boolean | null
   isemailVerified: boolean | null
@@ -51,8 +51,8 @@ export type UserMaxAggregateOutputType = {
   googleId: string | null
   imageurl: string | null
   imageId: string | null
+  Status: $Enums.Status | null
   authProvider: $Enums.AuthProvider | null
-  status: $Enums.Status | null
   role: $Enums.UserRole | null
   isActive: boolean | null
   isemailVerified: boolean | null
@@ -69,8 +69,8 @@ export type UserCountAggregateOutputType = {
   googleId: number
   imageurl: number
   imageId: number
+  Status: number
   authProvider: number
-  status: number
   role: number
   isActive: number
   isemailVerified: number
@@ -89,8 +89,8 @@ export type UserMinAggregateInputType = {
   googleId?: true
   imageurl?: true
   imageId?: true
+  Status?: true
   authProvider?: true
-  status?: true
   role?: true
   isActive?: true
   isemailVerified?: true
@@ -107,8 +107,8 @@ export type UserMaxAggregateInputType = {
   googleId?: true
   imageurl?: true
   imageId?: true
+  Status?: true
   authProvider?: true
-  status?: true
   role?: true
   isActive?: true
   isemailVerified?: true
@@ -125,8 +125,8 @@ export type UserCountAggregateInputType = {
   googleId?: true
   imageurl?: true
   imageId?: true
+  Status?: true
   authProvider?: true
-  status?: true
   role?: true
   isActive?: true
   isemailVerified?: true
@@ -216,8 +216,8 @@ export type UserGroupByOutputType = {
   googleId: string | null
   imageurl: string | null
   imageId: string | null
+  Status: $Enums.Status
   authProvider: $Enums.AuthProvider
-  status: $Enums.Status
   role: $Enums.UserRole
   isActive: boolean
   isemailVerified: boolean
@@ -255,8 +255,8 @@ export type UserWhereInput = {
   googleId?: Prisma.StringNullableFilter<"User"> | string | null
   imageurl?: Prisma.StringNullableFilter<"User"> | string | null
   imageId?: Prisma.StringNullableFilter<"User"> | string | null
+  Status?: Prisma.EnumStatusFilter<"User"> | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFilter<"User"> | $Enums.Status
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   isActive?: Prisma.BoolFilter<"User"> | boolean
   isemailVerified?: Prisma.BoolFilter<"User"> | boolean
@@ -269,6 +269,7 @@ export type UserWhereInput = {
   notifications?: Prisma.NotificationListRelationFilter
   feedbackGiven?: Prisma.FeedbackListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  departmentHead?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
 }
 
 export type UserOrderByWithRelationInput = {
@@ -280,8 +281,8 @@ export type UserOrderByWithRelationInput = {
   googleId?: Prisma.SortOrderInput | Prisma.SortOrder
   imageurl?: Prisma.SortOrderInput | Prisma.SortOrder
   imageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  Status?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isemailVerified?: Prisma.SortOrder
@@ -294,6 +295,7 @@ export type UserOrderByWithRelationInput = {
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   feedbackGiven?: Prisma.FeedbackOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  departmentHead?: Prisma.DepartmentOrderByWithRelationInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -308,8 +310,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   googleId?: Prisma.StringNullableFilter<"User"> | string | null
   imageurl?: Prisma.StringNullableFilter<"User"> | string | null
   imageId?: Prisma.StringNullableFilter<"User"> | string | null
+  Status?: Prisma.EnumStatusFilter<"User"> | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFilter<"User"> | $Enums.Status
   role?: Prisma.EnumUserRoleFilter<"User"> | $Enums.UserRole
   isActive?: Prisma.BoolFilter<"User"> | boolean
   isemailVerified?: Prisma.BoolFilter<"User"> | boolean
@@ -322,6 +324,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   notifications?: Prisma.NotificationListRelationFilter
   feedbackGiven?: Prisma.FeedbackListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  departmentHead?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
 }, "id" | "email" | "phone">
 
 export type UserOrderByWithAggregationInput = {
@@ -333,8 +336,8 @@ export type UserOrderByWithAggregationInput = {
   googleId?: Prisma.SortOrderInput | Prisma.SortOrder
   imageurl?: Prisma.SortOrderInput | Prisma.SortOrder
   imageId?: Prisma.SortOrderInput | Prisma.SortOrder
+  Status?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isemailVerified?: Prisma.SortOrder
@@ -357,8 +360,8 @@ export type UserScalarWhereWithAggregatesInput = {
   googleId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   imageurl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   imageId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  Status?: Prisma.EnumStatusWithAggregatesFilter<"User"> | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderWithAggregatesFilter<"User"> | $Enums.AuthProvider
-  status?: Prisma.EnumStatusWithAggregatesFilter<"User"> | $Enums.Status
   role?: Prisma.EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   isemailVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -375,8 +378,8 @@ export type UserCreateInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -389,6 +392,7 @@ export type UserCreateInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -400,8 +404,8 @@ export type UserUncheckedCreateInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -414,6 +418,7 @@ export type UserUncheckedCreateInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentUncheckedCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserUpdateInput = {
@@ -425,8 +430,8 @@ export type UserUpdateInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -439,6 +444,7 @@ export type UserUpdateInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -450,8 +456,8 @@ export type UserUncheckedUpdateInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -464,6 +470,7 @@ export type UserUncheckedUpdateInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUncheckedUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -475,8 +482,8 @@ export type UserCreateManyInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -493,8 +500,8 @@ export type UserUpdateManyMutationInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -511,8 +518,8 @@ export type UserUncheckedUpdateManyInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -539,8 +546,8 @@ export type UserCountOrderByAggregateInput = {
   googleId?: Prisma.SortOrder
   imageurl?: Prisma.SortOrder
   imageId?: Prisma.SortOrder
+  Status?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isemailVerified?: Prisma.SortOrder
@@ -557,8 +564,8 @@ export type UserMaxOrderByAggregateInput = {
   googleId?: Prisma.SortOrder
   imageurl?: Prisma.SortOrder
   imageId?: Prisma.SortOrder
+  Status?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isemailVerified?: Prisma.SortOrder
@@ -575,8 +582,8 @@ export type UserMinOrderByAggregateInput = {
   googleId?: Prisma.SortOrder
   imageurl?: Prisma.SortOrder
   imageId?: Prisma.SortOrder
+  Status?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
-  status?: Prisma.SortOrder
   role?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isemailVerified?: Prisma.SortOrder
@@ -610,6 +617,22 @@ export type UserUpdateOneRequiredWithoutStaffNestedInput = {
   upsert?: Prisma.UserUpsertWithoutStaffInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStaffInput, Prisma.UserUpdateWithoutStaffInput>, Prisma.UserUncheckedUpdateWithoutStaffInput>
+}
+
+export type UserCreateNestedOneWithoutDepartmentHeadInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDepartmentHeadInput, Prisma.UserUncheckedCreateWithoutDepartmentHeadInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDepartmentHeadInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutDepartmentHeadNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutDepartmentHeadInput, Prisma.UserUncheckedCreateWithoutDepartmentHeadInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDepartmentHeadInput
+  upsert?: Prisma.UserUpsertWithoutDepartmentHeadInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDepartmentHeadInput, Prisma.UserUpdateWithoutDepartmentHeadInput>, Prisma.UserUncheckedUpdateWithoutDepartmentHeadInput>
 }
 
 export type UserCreateNestedOneWithoutNotificationsInput = {
@@ -701,8 +724,8 @@ export type UserCreateWithoutSubmittedComplaintsInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -714,6 +737,7 @@ export type UserCreateWithoutSubmittedComplaintsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserUncheckedCreateWithoutSubmittedComplaintsInput = {
@@ -725,8 +749,8 @@ export type UserUncheckedCreateWithoutSubmittedComplaintsInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -738,6 +762,7 @@ export type UserUncheckedCreateWithoutSubmittedComplaintsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentUncheckedCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserCreateOrConnectWithoutSubmittedComplaintsInput = {
@@ -765,8 +790,8 @@ export type UserUpdateWithoutSubmittedComplaintsInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -778,6 +803,7 @@ export type UserUpdateWithoutSubmittedComplaintsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSubmittedComplaintsInput = {
@@ -789,8 +815,8 @@ export type UserUncheckedUpdateWithoutSubmittedComplaintsInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -802,6 +828,7 @@ export type UserUncheckedUpdateWithoutSubmittedComplaintsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUncheckedUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserCreateWithoutStaffInput = {
@@ -813,8 +840,8 @@ export type UserCreateWithoutStaffInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -826,6 +853,7 @@ export type UserCreateWithoutStaffInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserUncheckedCreateWithoutStaffInput = {
@@ -837,8 +865,8 @@ export type UserUncheckedCreateWithoutStaffInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -850,6 +878,7 @@ export type UserUncheckedCreateWithoutStaffInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentUncheckedCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserCreateOrConnectWithoutStaffInput = {
@@ -877,8 +906,8 @@ export type UserUpdateWithoutStaffInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -890,6 +919,7 @@ export type UserUpdateWithoutStaffInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserUncheckedUpdateWithoutStaffInput = {
@@ -901,13 +931,130 @@ export type UserUncheckedUpdateWithoutStaffInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  technician?: Prisma.TechnicianUncheckedUpdateManyWithoutUserNestedInput
+  submittedComplaints?: Prisma.ComplaintUncheckedUpdateManyWithoutCitizenNestedInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
+  feedbackGiven?: Prisma.FeedbackUncheckedUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUncheckedUpdateOneWithoutDepartmentHeadNestedInput
+}
+
+export type UserCreateWithoutDepartmentHeadInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  password?: string | null
+  googleId?: string | null
+  imageurl?: string | null
+  imageId?: string | null
+  Status?: $Enums.Status
+  authProvider?: $Enums.AuthProvider
+  role?: $Enums.UserRole
+  isActive?: boolean
+  isemailVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  staff?: Prisma.DepartmentMembershipCreateNestedManyWithoutUserInput
+  technician?: Prisma.TechnicianCreateNestedManyWithoutUserInput
+  submittedComplaints?: Prisma.ComplaintCreateNestedManyWithoutCitizenInput
+  uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
+  feedbackGiven?: Prisma.FeedbackCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutDepartmentHeadInput = {
+  id?: string
+  name: string
+  email: string
+  phone?: string | null
+  password?: string | null
+  googleId?: string | null
+  imageurl?: string | null
+  imageId?: string | null
+  Status?: $Enums.Status
+  authProvider?: $Enums.AuthProvider
+  role?: $Enums.UserRole
+  isActive?: boolean
+  isemailVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  staff?: Prisma.DepartmentMembershipUncheckedCreateNestedManyWithoutUserInput
+  technician?: Prisma.TechnicianUncheckedCreateNestedManyWithoutUserInput
+  submittedComplaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutCitizenInput
+  uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
+  feedbackGiven?: Prisma.FeedbackUncheckedCreateNestedManyWithoutAuthorInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutDepartmentHeadInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutDepartmentHeadInput, Prisma.UserUncheckedCreateWithoutDepartmentHeadInput>
+}
+
+export type UserUpsertWithoutDepartmentHeadInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutDepartmentHeadInput, Prisma.UserUncheckedUpdateWithoutDepartmentHeadInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutDepartmentHeadInput, Prisma.UserUncheckedCreateWithoutDepartmentHeadInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutDepartmentHeadInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutDepartmentHeadInput, Prisma.UserUncheckedUpdateWithoutDepartmentHeadInput>
+}
+
+export type UserUpdateWithoutDepartmentHeadInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  staff?: Prisma.DepartmentMembershipUpdateManyWithoutUserNestedInput
+  technician?: Prisma.TechnicianUpdateManyWithoutUserNestedInput
+  submittedComplaints?: Prisma.ComplaintUpdateManyWithoutCitizenNestedInput
+  uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
+  feedbackGiven?: Prisma.FeedbackUpdateManyWithoutAuthorNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutDepartmentHeadInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  password?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  staff?: Prisma.DepartmentMembershipUncheckedUpdateManyWithoutUserNestedInput
   technician?: Prisma.TechnicianUncheckedUpdateManyWithoutUserNestedInput
   submittedComplaints?: Prisma.ComplaintUncheckedUpdateManyWithoutCitizenNestedInput
   uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -925,8 +1072,8 @@ export type UserCreateWithoutNotificationsInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -938,6 +1085,7 @@ export type UserCreateWithoutNotificationsInput = {
   uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
   feedbackGiven?: Prisma.FeedbackCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserUncheckedCreateWithoutNotificationsInput = {
@@ -949,8 +1097,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -962,6 +1110,7 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
   feedbackGiven?: Prisma.FeedbackUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentUncheckedCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserCreateOrConnectWithoutNotificationsInput = {
@@ -989,8 +1138,8 @@ export type UserUpdateWithoutNotificationsInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1002,6 +1151,7 @@ export type UserUpdateWithoutNotificationsInput = {
   uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
   feedbackGiven?: Prisma.FeedbackUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserUncheckedUpdateWithoutNotificationsInput = {
@@ -1013,8 +1163,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1026,6 +1176,7 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
   feedbackGiven?: Prisma.FeedbackUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUncheckedUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserCreateWithoutUploadedAttachmentsInput = {
@@ -1037,8 +1188,8 @@ export type UserCreateWithoutUploadedAttachmentsInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -1050,6 +1201,7 @@ export type UserCreateWithoutUploadedAttachmentsInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserUncheckedCreateWithoutUploadedAttachmentsInput = {
@@ -1061,8 +1213,8 @@ export type UserUncheckedCreateWithoutUploadedAttachmentsInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -1074,6 +1226,7 @@ export type UserUncheckedCreateWithoutUploadedAttachmentsInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentUncheckedCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserCreateOrConnectWithoutUploadedAttachmentsInput = {
@@ -1101,8 +1254,8 @@ export type UserUpdateWithoutUploadedAttachmentsInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1114,6 +1267,7 @@ export type UserUpdateWithoutUploadedAttachmentsInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUploadedAttachmentsInput = {
@@ -1125,8 +1279,8 @@ export type UserUncheckedUpdateWithoutUploadedAttachmentsInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1138,6 +1292,7 @@ export type UserUncheckedUpdateWithoutUploadedAttachmentsInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUncheckedUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserCreateWithoutAuditLogsInput = {
@@ -1149,8 +1304,8 @@ export type UserCreateWithoutAuditLogsInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -1162,6 +1317,7 @@ export type UserCreateWithoutAuditLogsInput = {
   uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackCreateNestedManyWithoutAuthorInput
+  departmentHead?: Prisma.DepartmentCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -1173,8 +1329,8 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -1186,6 +1342,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackUncheckedCreateNestedManyWithoutAuthorInput
+  departmentHead?: Prisma.DepartmentUncheckedCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -1213,8 +1370,8 @@ export type UserUpdateWithoutAuditLogsInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1226,6 +1383,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUpdateManyWithoutAuthorNestedInput
+  departmentHead?: Prisma.DepartmentUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -1237,8 +1395,8 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1250,6 +1408,7 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUncheckedUpdateManyWithoutAuthorNestedInput
+  departmentHead?: Prisma.DepartmentUncheckedUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserCreateWithoutFeedbackGivenInput = {
@@ -1261,8 +1420,8 @@ export type UserCreateWithoutFeedbackGivenInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -1274,6 +1433,7 @@ export type UserCreateWithoutFeedbackGivenInput = {
   uploadedAttachments?: Prisma.AttachmentCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserUncheckedCreateWithoutFeedbackGivenInput = {
@@ -1285,8 +1445,8 @@ export type UserUncheckedCreateWithoutFeedbackGivenInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -1298,6 +1458,7 @@ export type UserUncheckedCreateWithoutFeedbackGivenInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutUploadedByInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentUncheckedCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserCreateOrConnectWithoutFeedbackGivenInput = {
@@ -1325,8 +1486,8 @@ export type UserUpdateWithoutFeedbackGivenInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1338,6 +1499,7 @@ export type UserUpdateWithoutFeedbackGivenInput = {
   uploadedAttachments?: Prisma.AttachmentUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserUncheckedUpdateWithoutFeedbackGivenInput = {
@@ -1349,8 +1511,8 @@ export type UserUncheckedUpdateWithoutFeedbackGivenInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1362,6 +1524,7 @@ export type UserUncheckedUpdateWithoutFeedbackGivenInput = {
   uploadedAttachments?: Prisma.AttachmentUncheckedUpdateManyWithoutUploadedByNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUncheckedUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserCreateWithoutTechnicianInput = {
@@ -1373,8 +1536,8 @@ export type UserCreateWithoutTechnicianInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -1386,6 +1549,7 @@ export type UserCreateWithoutTechnicianInput = {
   notifications?: Prisma.NotificationCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserUncheckedCreateWithoutTechnicianInput = {
@@ -1397,8 +1561,8 @@ export type UserUncheckedCreateWithoutTechnicianInput = {
   googleId?: string | null
   imageurl?: string | null
   imageId?: string | null
+  Status?: $Enums.Status
   authProvider?: $Enums.AuthProvider
-  status?: $Enums.Status
   role?: $Enums.UserRole
   isActive?: boolean
   isemailVerified?: boolean
@@ -1410,6 +1574,7 @@ export type UserUncheckedCreateWithoutTechnicianInput = {
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutUserInput
   feedbackGiven?: Prisma.FeedbackUncheckedCreateNestedManyWithoutAuthorInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+  departmentHead?: Prisma.DepartmentUncheckedCreateNestedOneWithoutDepartmentHeadInput
 }
 
 export type UserCreateOrConnectWithoutTechnicianInput = {
@@ -1437,8 +1602,8 @@ export type UserUpdateWithoutTechnicianInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1450,6 +1615,7 @@ export type UserUpdateWithoutTechnicianInput = {
   notifications?: Prisma.NotificationUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTechnicianInput = {
@@ -1461,8 +1627,8 @@ export type UserUncheckedUpdateWithoutTechnicianInput = {
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageurl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   imageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  Status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
-  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isemailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1474,6 +1640,7 @@ export type UserUncheckedUpdateWithoutTechnicianInput = {
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutUserNestedInput
   feedbackGiven?: Prisma.FeedbackUncheckedUpdateManyWithoutAuthorNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+  departmentHead?: Prisma.DepartmentUncheckedUpdateOneWithoutDepartmentHeadNestedInput
 }
 
 
@@ -1570,8 +1737,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   googleId?: boolean
   imageurl?: boolean
   imageId?: boolean
+  Status?: boolean
   authProvider?: boolean
-  status?: boolean
   role?: boolean
   isActive?: boolean
   isemailVerified?: boolean
@@ -1584,6 +1751,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   feedbackGiven?: boolean | Prisma.User$feedbackGivenArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  departmentHead?: boolean | Prisma.User$departmentHeadArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1596,8 +1764,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   googleId?: boolean
   imageurl?: boolean
   imageId?: boolean
+  Status?: boolean
   authProvider?: boolean
-  status?: boolean
   role?: boolean
   isActive?: boolean
   isemailVerified?: boolean
@@ -1614,8 +1782,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   googleId?: boolean
   imageurl?: boolean
   imageId?: boolean
+  Status?: boolean
   authProvider?: boolean
-  status?: boolean
   role?: boolean
   isActive?: boolean
   isemailVerified?: boolean
@@ -1632,8 +1800,8 @@ export type UserSelectScalar = {
   googleId?: boolean
   imageurl?: boolean
   imageId?: boolean
+  Status?: boolean
   authProvider?: boolean
-  status?: boolean
   role?: boolean
   isActive?: boolean
   isemailVerified?: boolean
@@ -1641,7 +1809,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "password" | "googleId" | "imageurl" | "imageId" | "authProvider" | "status" | "role" | "isActive" | "isemailVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "phone" | "password" | "googleId" | "imageurl" | "imageId" | "Status" | "authProvider" | "role" | "isActive" | "isemailVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   staff?: boolean | Prisma.User$staffArgs<ExtArgs>
   technician?: boolean | Prisma.User$technicianArgs<ExtArgs>
@@ -1650,6 +1818,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   feedbackGiven?: boolean | Prisma.User$feedbackGivenArgs<ExtArgs>
   auditLogs?: boolean | Prisma.User$auditLogsArgs<ExtArgs>
+  departmentHead?: boolean | Prisma.User$departmentHeadArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1665,6 +1834,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     feedbackGiven: Prisma.$FeedbackPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    departmentHead: Prisma.$DepartmentPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1675,8 +1845,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     googleId: string | null
     imageurl: string | null
     imageId: string | null
+    Status: $Enums.Status
     authProvider: $Enums.AuthProvider
-    status: $Enums.Status
     role: $Enums.UserRole
     isActive: boolean
     isemailVerified: boolean
@@ -2083,6 +2253,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   notifications<T extends Prisma.User$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feedbackGiven<T extends Prisma.User$feedbackGivenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$feedbackGivenArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FeedbackPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.User$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  departmentHead<T extends Prisma.User$departmentHeadArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$departmentHeadArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2120,8 +2291,8 @@ export interface UserFieldRefs {
   readonly googleId: Prisma.FieldRef<"User", 'String'>
   readonly imageurl: Prisma.FieldRef<"User", 'String'>
   readonly imageId: Prisma.FieldRef<"User", 'String'>
+  readonly Status: Prisma.FieldRef<"User", 'Status'>
   readonly authProvider: Prisma.FieldRef<"User", 'AuthProvider'>
-  readonly status: Prisma.FieldRef<"User", 'Status'>
   readonly role: Prisma.FieldRef<"User", 'UserRole'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly isemailVerified: Prisma.FieldRef<"User", 'Boolean'>
@@ -2685,6 +2856,25 @@ export type User$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * User.departmentHead
+ */
+export type User$departmentHeadArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Department
+   */
+  select?: Prisma.DepartmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Department
+   */
+  omit?: Prisma.DepartmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.DepartmentInclude<ExtArgs> | null
+  where?: Prisma.DepartmentWhereInput
 }
 
 /**

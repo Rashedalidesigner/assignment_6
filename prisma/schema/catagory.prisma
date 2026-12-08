@@ -9,8 +9,8 @@ model Category {
   updatedAt       DateTime @updatedAt
 
   department Department  @relation(fields: [departmentId], references: [id], onDelete: Restrict)
-  complaints Complaint[]
-
+  assignment Assignment[]
+  
   @@unique([departmentId, name])
   @@index([departmentId, isActive])
   @@map("categories")

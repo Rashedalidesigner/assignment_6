@@ -241,7 +241,7 @@ export type CategoryWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
-  complaints?: Prisma.ComplaintListRelationFilter
+  assignment?: Prisma.AssignmentListRelationFilter
 }
 
 export type CategoryOrderByWithRelationInput = {
@@ -254,7 +254,7 @@ export type CategoryOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   department?: Prisma.DepartmentOrderByWithRelationInput
-  complaints?: Prisma.ComplaintOrderByRelationAggregateInput
+  assignment?: Prisma.AssignmentOrderByRelationAggregateInput
 }
 
 export type CategoryWhereUniqueInput = Prisma.AtLeast<{
@@ -271,7 +271,7 @@ export type CategoryWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
   department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
-  complaints?: Prisma.ComplaintListRelationFilter
+  assignment?: Prisma.AssignmentListRelationFilter
 }, "id" | "departmentId_name">
 
 export type CategoryOrderByWithAggregationInput = {
@@ -313,7 +313,7 @@ export type CategoryCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   department: Prisma.DepartmentCreateNestedOneWithoutCategoriesInput
-  complaints?: Prisma.ComplaintCreateNestedManyWithoutCategoryInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateInput = {
@@ -325,7 +325,7 @@ export type CategoryUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutCategoryInput
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUpdateInput = {
@@ -337,7 +337,7 @@ export type CategoryUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   department?: Prisma.DepartmentUpdateOneRequiredWithoutCategoriesNestedInput
-  complaints?: Prisma.ComplaintUpdateManyWithoutCategoryNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateInput = {
@@ -349,7 +349,7 @@ export type CategoryUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutCategoryNestedInput
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryCreateManyInput = {
@@ -384,11 +384,6 @@ export type CategoryUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type CategoryScalarRelationFilter = {
-  is?: Prisma.CategoryWhereInput
-  isNot?: Prisma.CategoryWhereInput
-}
-
 export type CategoryListRelationFilter = {
   every?: Prisma.CategoryWhereInput
   some?: Prisma.CategoryWhereInput
@@ -397,6 +392,11 @@ export type CategoryListRelationFilter = {
 
 export type CategoryOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type CategoryScalarRelationFilter = {
+  is?: Prisma.CategoryWhereInput
+  isNot?: Prisma.CategoryWhereInput
 }
 
 export type CategoryDepartmentIdNameCompoundUniqueInput = {
@@ -445,20 +445,6 @@ export type CategorySumOrderByAggregateInput = {
   defaultSlaHours?: Prisma.SortOrder
 }
 
-export type CategoryCreateNestedOneWithoutComplaintsInput = {
-  create?: Prisma.XOR<Prisma.CategoryCreateWithoutComplaintsInput, Prisma.CategoryUncheckedCreateWithoutComplaintsInput>
-  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutComplaintsInput
-  connect?: Prisma.CategoryWhereUniqueInput
-}
-
-export type CategoryUpdateOneRequiredWithoutComplaintsNestedInput = {
-  create?: Prisma.XOR<Prisma.CategoryCreateWithoutComplaintsInput, Prisma.CategoryUncheckedCreateWithoutComplaintsInput>
-  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutComplaintsInput
-  upsert?: Prisma.CategoryUpsertWithoutComplaintsInput
-  connect?: Prisma.CategoryWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutComplaintsInput, Prisma.CategoryUpdateWithoutComplaintsInput>, Prisma.CategoryUncheckedUpdateWithoutComplaintsInput>
-}
-
 export type CategoryCreateNestedManyWithoutDepartmentInput = {
   create?: Prisma.XOR<Prisma.CategoryCreateWithoutDepartmentInput, Prisma.CategoryUncheckedCreateWithoutDepartmentInput> | Prisma.CategoryCreateWithoutDepartmentInput[] | Prisma.CategoryUncheckedCreateWithoutDepartmentInput[]
   connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutDepartmentInput | Prisma.CategoryCreateOrConnectWithoutDepartmentInput[]
@@ -501,72 +487,26 @@ export type CategoryUncheckedUpdateManyWithoutDepartmentNestedInput = {
   deleteMany?: Prisma.CategoryScalarWhereInput | Prisma.CategoryScalarWhereInput[]
 }
 
+export type CategoryCreateNestedOneWithoutAssignmentInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutAssignmentInput, Prisma.CategoryUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutAssignmentInput
+  connect?: Prisma.CategoryWhereUniqueInput
+}
+
+export type CategoryUpdateOneRequiredWithoutAssignmentNestedInput = {
+  create?: Prisma.XOR<Prisma.CategoryCreateWithoutAssignmentInput, Prisma.CategoryUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.CategoryCreateOrConnectWithoutAssignmentInput
+  upsert?: Prisma.CategoryUpsertWithoutAssignmentInput
+  connect?: Prisma.CategoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CategoryUpdateToOneWithWhereWithoutAssignmentInput, Prisma.CategoryUpdateWithoutAssignmentInput>, Prisma.CategoryUncheckedUpdateWithoutAssignmentInput>
+}
+
 export type IntFieldUpdateOperationsInput = {
   set?: number
   increment?: number
   decrement?: number
   multiply?: number
   divide?: number
-}
-
-export type CategoryCreateWithoutComplaintsInput = {
-  id?: string
-  name: string
-  description?: string | null
-  defaultSlaHours?: number
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  department: Prisma.DepartmentCreateNestedOneWithoutCategoriesInput
-}
-
-export type CategoryUncheckedCreateWithoutComplaintsInput = {
-  id?: string
-  departmentId: string
-  name: string
-  description?: string | null
-  defaultSlaHours?: number
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type CategoryCreateOrConnectWithoutComplaintsInput = {
-  where: Prisma.CategoryWhereUniqueInput
-  create: Prisma.XOR<Prisma.CategoryCreateWithoutComplaintsInput, Prisma.CategoryUncheckedCreateWithoutComplaintsInput>
-}
-
-export type CategoryUpsertWithoutComplaintsInput = {
-  update: Prisma.XOR<Prisma.CategoryUpdateWithoutComplaintsInput, Prisma.CategoryUncheckedUpdateWithoutComplaintsInput>
-  create: Prisma.XOR<Prisma.CategoryCreateWithoutComplaintsInput, Prisma.CategoryUncheckedCreateWithoutComplaintsInput>
-  where?: Prisma.CategoryWhereInput
-}
-
-export type CategoryUpdateToOneWithWhereWithoutComplaintsInput = {
-  where?: Prisma.CategoryWhereInput
-  data: Prisma.XOR<Prisma.CategoryUpdateWithoutComplaintsInput, Prisma.CategoryUncheckedUpdateWithoutComplaintsInput>
-}
-
-export type CategoryUpdateWithoutComplaintsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  defaultSlaHours?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  department?: Prisma.DepartmentUpdateOneRequiredWithoutCategoriesNestedInput
-}
-
-export type CategoryUncheckedUpdateWithoutComplaintsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  defaultSlaHours?: Prisma.IntFieldUpdateOperationsInput | number
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type CategoryCreateWithoutDepartmentInput = {
@@ -577,7 +517,7 @@ export type CategoryCreateWithoutDepartmentInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  complaints?: Prisma.ComplaintCreateNestedManyWithoutCategoryInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryUncheckedCreateWithoutDepartmentInput = {
@@ -588,7 +528,7 @@ export type CategoryUncheckedCreateWithoutDepartmentInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  complaints?: Prisma.ComplaintUncheckedCreateNestedManyWithoutCategoryInput
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutCategoryInput
 }
 
 export type CategoryCreateOrConnectWithoutDepartmentInput = {
@@ -631,6 +571,66 @@ export type CategoryScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Category"> | Date | string
 }
 
+export type CategoryCreateWithoutAssignmentInput = {
+  id?: string
+  name: string
+  description?: string | null
+  defaultSlaHours?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department: Prisma.DepartmentCreateNestedOneWithoutCategoriesInput
+}
+
+export type CategoryUncheckedCreateWithoutAssignmentInput = {
+  id?: string
+  departmentId: string
+  name: string
+  description?: string | null
+  defaultSlaHours?: number
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CategoryCreateOrConnectWithoutAssignmentInput = {
+  where: Prisma.CategoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutAssignmentInput, Prisma.CategoryUncheckedCreateWithoutAssignmentInput>
+}
+
+export type CategoryUpsertWithoutAssignmentInput = {
+  update: Prisma.XOR<Prisma.CategoryUpdateWithoutAssignmentInput, Prisma.CategoryUncheckedUpdateWithoutAssignmentInput>
+  create: Prisma.XOR<Prisma.CategoryCreateWithoutAssignmentInput, Prisma.CategoryUncheckedCreateWithoutAssignmentInput>
+  where?: Prisma.CategoryWhereInput
+}
+
+export type CategoryUpdateToOneWithWhereWithoutAssignmentInput = {
+  where?: Prisma.CategoryWhereInput
+  data: Prisma.XOR<Prisma.CategoryUpdateWithoutAssignmentInput, Prisma.CategoryUncheckedUpdateWithoutAssignmentInput>
+}
+
+export type CategoryUpdateWithoutAssignmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultSlaHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutCategoriesNestedInput
+}
+
+export type CategoryUncheckedUpdateWithoutAssignmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  defaultSlaHours?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type CategoryCreateManyDepartmentInput = {
   id?: string
   name: string
@@ -649,7 +649,7 @@ export type CategoryUpdateWithoutDepartmentInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  complaints?: Prisma.ComplaintUpdateManyWithoutCategoryNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateWithoutDepartmentInput = {
@@ -660,7 +660,7 @@ export type CategoryUncheckedUpdateWithoutDepartmentInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  complaints?: Prisma.ComplaintUncheckedUpdateManyWithoutCategoryNestedInput
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutCategoryNestedInput
 }
 
 export type CategoryUncheckedUpdateManyWithoutDepartmentInput = {
@@ -679,11 +679,11 @@ export type CategoryUncheckedUpdateManyWithoutDepartmentInput = {
  */
 
 export type CategoryCountOutputType = {
-  complaints: number
+  assignment: number
 }
 
 export type CategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  complaints?: boolean | CategoryCountOutputTypeCountComplaintsArgs
+  assignment?: boolean | CategoryCountOutputTypeCountAssignmentArgs
 }
 
 /**
@@ -699,8 +699,8 @@ export type CategoryCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
 /**
  * CategoryCountOutputType without action
  */
-export type CategoryCountOutputTypeCountComplaintsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ComplaintWhereInput
+export type CategoryCountOutputTypeCountAssignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssignmentWhereInput
 }
 
 
@@ -714,7 +714,7 @@ export type CategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   createdAt?: boolean
   updatedAt?: boolean
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
-  complaints?: boolean | Prisma.Category$complaintsArgs<ExtArgs>
+  assignment?: boolean | Prisma.Category$assignmentArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["category"]>
 
@@ -756,7 +756,7 @@ export type CategorySelectScalar = {
 export type CategoryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "departmentId" | "name" | "description" | "defaultSlaHours" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["category"]>
 export type CategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
-  complaints?: boolean | Prisma.Category$complaintsArgs<ExtArgs>
+  assignment?: boolean | Prisma.Category$assignmentArgs<ExtArgs>
   _count?: boolean | Prisma.CategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CategoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -770,7 +770,7 @@ export type $CategoryPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   name: "Category"
   objects: {
     department: Prisma.$DepartmentPayload<ExtArgs>
-    complaints: Prisma.$ComplaintPayload<ExtArgs>[]
+    assignment: Prisma.$AssignmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1176,7 +1176,7 @@ readonly fields: CategoryFieldRefs;
 export interface Prisma__CategoryClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   department<T extends Prisma.DepartmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DepartmentDefaultArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  complaints<T extends Prisma.Category$complaintsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$complaintsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ComplaintPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignment<T extends Prisma.Category$assignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Category$assignmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1615,27 +1615,27 @@ export type CategoryDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * Category.complaints
+ * Category.assignment
  */
-export type Category$complaintsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Category$assignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Complaint
+   * Select specific fields to fetch from the Assignment
    */
-  select?: Prisma.ComplaintSelect<ExtArgs> | null
+  select?: Prisma.AssignmentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Complaint
+   * Omit specific fields from the Assignment
    */
-  omit?: Prisma.ComplaintOmit<ExtArgs> | null
+  omit?: Prisma.AssignmentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ComplaintInclude<ExtArgs> | null
-  where?: Prisma.ComplaintWhereInput
-  orderBy?: Prisma.ComplaintOrderByWithRelationInput | Prisma.ComplaintOrderByWithRelationInput[]
-  cursor?: Prisma.ComplaintWhereUniqueInput
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  where?: Prisma.AssignmentWhereInput
+  orderBy?: Prisma.AssignmentOrderByWithRelationInput | Prisma.AssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.AssignmentWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ComplaintScalarFieldEnum | Prisma.ComplaintScalarFieldEnum[]
+  distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
 }
 
 /**

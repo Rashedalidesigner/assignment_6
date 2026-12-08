@@ -17,7 +17,8 @@ const registerPatient = catchAsync(async (req: Request, res: Response) => {
     data: null,
   });
 });
-const verifyPatientEmail = catchAsync(async (req: Request, res: Response) => {
+
+const verifyCitizenEmail = catchAsync(async (req: Request, res: Response) => {
   const payload = req.body;
 
   const result = await AuthService.verifyCitizenEmail(payload);
@@ -196,7 +197,7 @@ const logout = catchAsync(async (req: Request, res: Response) => {
 
 export const AuthController = {
   registerPatient,
-  verifyPatientEmail,
+  verifyCitizenEmail,
   loginUser,
   getMe,
   refreshToken,

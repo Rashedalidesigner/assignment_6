@@ -24,6 +24,42 @@ const uploadProfileImage = catchAsync(async (req: Request, res: Response) => {
 	});
 });
 
+const getAllUsers = catchAsync(async (req: Request, res: Response) => {
+	const result = await UserServices.getAllUsers();
+	sendResponse(res, {
+		statusCode: httpStatus.OK,
+		success: true,
+		message: "Users fetched successfully",
+		data: result,
+	});
+});
+
+const deleteUser = catchAsync(async (req: Request, res: Response) => {
+	const userId = req.params.id as string;
+	const result = await UserServices.deleteUser(userId);
+	sendResponse(res, {
+		statusCode: httpStatus.OK,
+		success: true,
+		message: "User deleted successfully",
+		data: result,
+	});
+});
+
+
+const multpleUser = catchAsync(async (req:Request,res:Response)=>{
+	const payload = req.body;
+	const result = await UserServices.multpleUser(payload);
+	sendResponse(res,{
+		statusCode:201,
+		success:true,
+		message:"All User Are Created",
+		data:result
+	})
+})
+
 export const UserController = {
 	uploadProfileImage,
+	multpleUser,
+	getAllUsers,
+	deleteUser,
 };

@@ -67,7 +67,7 @@ export const auth = (...requiredRoles: UserRole[]) => {
 			throw new AppError(httpStatus.UNAUTHORIZED, "User not found. Please log in again.");
 		}
 
-		if (user.status === "BLOCKED") {
+		if (user.Status === "BLOCKED") {
 			throw new AppError(
 				httpStatus.FORBIDDEN,
 				"Your account has been blocked. Please contact support.",

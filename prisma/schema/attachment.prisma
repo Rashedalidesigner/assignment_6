@@ -9,7 +9,7 @@ model Attachment {
   createdAt    DateTime       @default(now())
 
   complaint  Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
-  uploadedBy User      @relation("AttachmentUploader", fields: [uploadedById], references: [id], onDelete: Restrict)
+  uploadedBy User      @relation("AttachmentUploader", fields: [uploadedById], references: [id], onDelete: Cascade)
 
   @@index([complaintId, createdAt])
   @@map("attachments")

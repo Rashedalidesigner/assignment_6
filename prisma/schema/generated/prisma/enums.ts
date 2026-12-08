@@ -9,40 +9,16 @@
 * 🟢 You can import this file directly.
 */
 
-export const AssignmentStatus = {
-  ASSIGNED: 'ASSIGNED',
-  IN_PROGRESS: 'IN_PROGRESS',
-  ON_HOLD: 'ON_HOLD',
-  RESOLVED: 'RESOLVED',
-  CLOSED: 'CLOSED',
-  REJECTED: 'REJECTED',
-  REOPENED: 'REOPENED'
-} as const
-
-export type AssignmentStatus = (typeof AssignmentStatus)[keyof typeof AssignmentStatus]
-
-
 export const UserRole = {
   CITIZEN: 'CITIZEN',
-  DEPARTMENT_STAFF: 'DEPARTMENT_STAFF',
+  STAFF: 'STAFF',
+  FIELD_OFFICER: 'FIELD_OFFICER',
   TECHNICIAN: 'TECHNICIAN',
-  DEPARTMENT_MANAGER: 'DEPARTMENT_MANAGER',
+  ZONE_HEAD: 'ZONE_HEAD',
   CITY_ADMIN: 'CITY_ADMIN'
 } as const
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
-
-
-export const DepartmentRole = {
-  DEPARTMENT_HEAD: 'DEPARTMENT_HEAD',
-  SENIOR_OFFICER: 'SENIOR_OFFICER',
-  JUNIOR_OFFICER: 'JUNIOR_OFFICER',
-  SUPERVISOR: 'SUPERVISOR',
-  SENIOR_TECHNICIAN: 'SENIOR_TECHNICIAN',
-  TECHNICIAN: 'TECHNICIAN'
-} as const
-
-export type DepartmentRole = (typeof DepartmentRole)[keyof typeof DepartmentRole]
 
 
 export const ComplaintPriority = {
@@ -81,16 +57,35 @@ export type NotificationType = (typeof NotificationType)[keyof typeof Notificati
 
 
 export const AuditAction = {
-  CREATE: 'CREATE',
-  UPDATE: 'UPDATE',
-  DELETE: 'DELETE',
   LOGIN: 'LOGIN',
   LOGOUT: 'LOGOUT',
-  ASSIGN: 'ASSIGN',
-  STATUS_CHANGE: 'STATUS_CHANGE',
-  RESOLVE: 'RESOLVE',
-  REOPEN: 'REOPEN',
-  OTHER: 'OTHER'
+  REGISTER: 'REGISTER',
+  FAILED_LOGIN: 'FAILED_LOGIN',
+  PASSWORD_CHANGED: 'PASSWORD_CHANGED',
+  PASSWORD_RESET: 'PASSWORD_RESET',
+  CREATED: 'CREATED',
+  UPDATED: 'UPDATED',
+  DELETED: 'DELETED',
+  VIEWED: 'VIEWED',
+  COMPLAINT_CREATED: 'COMPLAINT_CREATED',
+  COMPLAINT_UPDATED: 'COMPLAINT_UPDATED',
+  COMPLAINT_STATUS_CHANGED: 'COMPLAINT_STATUS_CHANGED',
+  COMPLAINT_ASSIGNED: 'COMPLAINT_ASSIGNED',
+  COMPLAINT_REASSIGNED: 'COMPLAINT_REASSIGNED',
+  COMPLAINT_RESOLVED: 'COMPLAINT_RESOLVED',
+  COMPLAINT_CLOSED: 'COMPLAINT_CLOSED',
+  USER_APPROVED: 'USER_APPROVED',
+  USER_REJECTED: 'USER_REJECTED',
+  USER_SUSPENDED: 'USER_SUSPENDED',
+  USER_ROLE_CHANGED: 'USER_ROLE_CHANGED',
+  STAFF_ASSIGNED: 'STAFF_ASSIGNED',
+  STAFF_REMOVED: 'STAFF_REMOVED',
+  TECHNICIAN_ASSIGNED: 'TECHNICIAN_ASSIGNED',
+  ATTACHMENT_UPLOADED: 'ATTACHMENT_UPLOADED',
+  ATTACHMENT_DELETED: 'ATTACHMENT_DELETED',
+  FEEDBACK_SUBMITTED: 'FEEDBACK_SUBMITTED',
+  REPORT_GENERATED: 'REPORT_GENERATED',
+  SETTINGS_UPDATED: 'SETTINGS_UPDATED'
 } as const
 
 export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]
@@ -114,3 +109,29 @@ export const Status = {
 } as const
 
 export type Status = (typeof Status)[keyof typeof Status]
+
+
+export const AssignmentStatus = {
+  ASSIGNED: 'ASSIGNED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  ON_HOLD: 'ON_HOLD',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED',
+  REJECTED: 'REJECTED',
+  REOPENED: 'REOPENED'
+} as const
+
+export type AssignmentStatus = (typeof AssignmentStatus)[keyof typeof AssignmentStatus]
+
+
+export const WorkStatus = {
+  ASSIGNED: 'ASSIGNED',
+  ACCEPTED: 'ACCEPTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  ON_HOLD: 'ON_HOLD',
+  COMPLETED: 'COMPLETED',
+  REJECTED: 'REJECTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type WorkStatus = (typeof WorkStatus)[keyof typeof WorkStatus]

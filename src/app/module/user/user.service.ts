@@ -1,6 +1,9 @@
 import type { UploadApiResponse } from "cloudinary";
 import { cloudinary } from "../../lib/cloudinary";
 import { prisma } from "../../lib/prisma";
+import { AppError } from "../../utils/AppError";
+import httpStatus from "http-status";
+import { User } from "../../../../prisma/schema/generated/prisma/client";
 
 const uploadProfileImage = async (buffer: Buffer, userId: string) => {
 
@@ -60,6 +63,42 @@ const uploadProfileImage = async (buffer: Buffer, userId: string) => {
 	return updatedUser;
 };
 
+const multpleUser = async (payload:User[])=>{
+	const alluser = await prisma.user.createMany({
+		data:payload
+	});
+	return alluser;
+};
+
+const getAllUsers = async () => {
+  const users = await prisma.user.findMany();
+
+  return users;
+};
+
+const deleteUser = async (userId: string) => {
+	const user = await prisma.user.findUnique({
+		where: {
+			id: userId,
+		},
+	});
+
+	if (!user) {
+		throw new AppError(httpStatus.NOT_FOUND, "User not found");
+	}
+
+	const deletedUser = await prisma.user.delete({
+		where: {
+			id: userId,
+		},
+	});
+
+	return deletedUser;
+};
+
 export const UserServices = {
 	uploadProfileImage,
+	multpleUser,
+	getAllUsers,
+	deleteUser,
 };

@@ -38,6 +38,17 @@ const createLocation = catchAsync(async (req: Request, res: Response) => {
     data: result,
   });
 });
+
+const createManyLocation = catchAsync(async (req: Request, res: Response) => {
+  const result = await LocationServices.createManyLocation(req.body);
+  sendResponse(res, {
+    statusCode: httpStatus.OK,
+    success: true,
+    message: "Location created successfully",
+    data: result,
+  });
+}
+);
 const updateLocation = catchAsync(async (req: Request, res: Response) => {
   const id = req.params?.id;
   const result = await LocationServices.updateLocation(
@@ -67,6 +78,7 @@ const deleteLocation = catchAsync(async (req: Request, res: Response) => {
 export const LocationController = {
   getLocationById,
   getLocation,
+  createManyLocation,
   createLocation,
   updateLocation,
   deleteLocation,

@@ -406,7 +406,7 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   Category: 'Category',
   Feedback: 'Feedback',
-  ServiceLocation: 'ServiceLocation',
+  Zone: 'Zone',
   Technician: 'Technician',
   User: 'User'
 } as const
@@ -424,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "complaint" | "departmentMembership" | "department" | "notification" | "assignment" | "attachment" | "auditLog" | "category" | "feedback" | "serviceLocation" | "technician" | "user"
+    modelProps: "complaint" | "departmentMembership" | "department" | "notification" | "assignment" | "attachment" | "auditLog" | "category" | "feedback" | "zone" | "technician" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1094,77 +1094,77 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    ServiceLocation: {
-      payload: Prisma.$ServiceLocationPayload<ExtArgs>
-      fields: Prisma.ServiceLocationFieldRefs
+    Zone: {
+      payload: Prisma.$ZonePayload<ExtArgs>
+      fields: Prisma.ZoneFieldRefs
       operations: {
         findUnique: {
-          args: Prisma.ServiceLocationFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload> | null
+          args: Prisma.ZoneFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload> | null
         }
         findUniqueOrThrow: {
-          args: Prisma.ServiceLocationFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload>
+          args: Prisma.ZoneFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload>
         }
         findFirst: {
-          args: Prisma.ServiceLocationFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload> | null
+          args: Prisma.ZoneFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload> | null
         }
         findFirstOrThrow: {
-          args: Prisma.ServiceLocationFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload>
+          args: Prisma.ZoneFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload>
         }
         findMany: {
-          args: Prisma.ServiceLocationFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload>[]
+          args: Prisma.ZoneFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload>[]
         }
         create: {
-          args: Prisma.ServiceLocationCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload>
+          args: Prisma.ZoneCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload>
         }
         createMany: {
-          args: Prisma.ServiceLocationCreateManyArgs<ExtArgs>
+          args: Prisma.ZoneCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
         createManyAndReturn: {
-          args: Prisma.ServiceLocationCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload>[]
+          args: Prisma.ZoneCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload>[]
         }
         delete: {
-          args: Prisma.ServiceLocationDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload>
+          args: Prisma.ZoneDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload>
         }
         update: {
-          args: Prisma.ServiceLocationUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload>
+          args: Prisma.ZoneUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload>
         }
         deleteMany: {
-          args: Prisma.ServiceLocationDeleteManyArgs<ExtArgs>
+          args: Prisma.ZoneDeleteManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateMany: {
-          args: Prisma.ServiceLocationUpdateManyArgs<ExtArgs>
+          args: Prisma.ZoneUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
         updateManyAndReturn: {
-          args: Prisma.ServiceLocationUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload>[]
+          args: Prisma.ZoneUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload>[]
         }
         upsert: {
-          args: Prisma.ServiceLocationUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ServiceLocationPayload>
+          args: Prisma.ZoneUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ZonePayload>
         }
         aggregate: {
-          args: Prisma.ServiceLocationAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateServiceLocation>
+          args: Prisma.ZoneAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateZone>
         }
         groupBy: {
-          args: Prisma.ServiceLocationGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ServiceLocationGroupByOutputType>[]
+          args: Prisma.ZoneGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ZoneGroupByOutputType>[]
         }
         count: {
-          args: Prisma.ServiceLocationCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.ServiceLocationCountAggregateOutputType> | number
+          args: Prisma.ZoneCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ZoneCountAggregateOutputType> | number
         }
       }
     }
@@ -1361,9 +1361,10 @@ export const ComplaintScalarFieldEnum = {
   description: 'description',
   priority: 'priority',
   citizenId: 'citizenId',
-  categoryId: 'categoryId',
-  locationId: 'locationId',
-  departmentId: 'departmentId',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  zoneId: 'zoneId',
+  imageId: 'imageId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1377,7 +1378,7 @@ export const DepartmentMembershipScalarFieldEnum = {
   departmentId: 'departmentId',
   resumeId: 'resumeId',
   address: 'address',
-  departmentRole: 'departmentRole',
+  zoneId: 'zoneId',
   joinedAt: 'joinedAt',
   isActive: 'isActive'
 } as const
@@ -1390,8 +1391,7 @@ export const DepartmentScalarFieldEnum = {
   name: 'name',
   code: 'code',
   description: 'description',
-  email: 'email',
-  phone: 'phone',
+  departmentHeadId: 'departmentHeadId',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1416,9 +1416,15 @@ export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[k
 
 export const AssignmentScalarFieldEnum = {
   id: 'id',
-  compaintId: 'compaintId',
+  complaintId: 'complaintId',
+  departmentId: 'departmentId',
+  categoryId: 'categoryId',
+  zoneId: 'zoneId',
+  departmentMemberId: 'departmentMemberId',
   technicianId: 'technicianId',
-  workStatus: 'workStatus'
+  workStatus: 'workStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type AssignmentScalarFieldEnum = (typeof AssignmentScalarFieldEnum)[keyof typeof AssignmentScalarFieldEnum]
@@ -1480,30 +1486,26 @@ export const FeedbackScalarFieldEnum = {
 export type FeedbackScalarFieldEnum = (typeof FeedbackScalarFieldEnum)[keyof typeof FeedbackScalarFieldEnum]
 
 
-export const ServiceLocationScalarFieldEnum = {
+export const ZoneScalarFieldEnum = {
   id: 'id',
-  label: 'label',
-  addressLine: 'addressLine',
-  area: 'area',
-  ward: 'ward',
-  city: 'city',
-  postalCode: 'postalCode',
+  name: 'name',
+  zoonnumber: 'zoonnumber',
   latitude: 'latitude',
   longitude: 'longitude',
-  landmark: 'landmark',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type ServiceLocationScalarFieldEnum = (typeof ServiceLocationScalarFieldEnum)[keyof typeof ServiceLocationScalarFieldEnum]
+export type ZoneScalarFieldEnum = (typeof ZoneScalarFieldEnum)[keyof typeof ZoneScalarFieldEnum]
 
 
 export const TechnicianScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   experienceYears: 'experienceYears',
-  specialization: 'specialization',
   address: 'address',
+  specialization: 'specialization',
+  zoneId: 'zoneId',
   status: 'status',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -1522,8 +1524,8 @@ export const UserScalarFieldEnum = {
   googleId: 'googleId',
   imageurl: 'imageurl',
   imageId: 'imageId',
+  Status: 'Status',
   authProvider: 'authProvider',
-  status: 'status',
   role: 'role',
   isActive: 'isActive',
   isemailVerified: 'isemailVerified',
@@ -1610,6 +1612,20 @@ export type ListEnumComplaintPriorityFieldRefInput<$PrismaModel> = FieldRefInput
 
 
 /**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -1620,20 +1636,6 @@ export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime[]'
  */
 export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-/**
- * Reference to a field of type 'DepartmentRole'
- */
-export type EnumDepartmentRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DepartmentRole'>
-    
-
-
-/**
- * Reference to a field of type 'DepartmentRole[]'
- */
-export type ListEnumDepartmentRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DepartmentRole[]'>
     
 
 
@@ -1659,16 +1661,16 @@ export type ListEnumNotificationTypeFieldRefInput<$PrismaModel> = FieldRefInputT
 
 
 /**
- * Reference to a field of type 'AssignmentStatus'
+ * Reference to a field of type 'WorkStatus'
  */
-export type EnumAssignmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssignmentStatus'>
+export type EnumWorkStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkStatus'>
     
 
 
 /**
- * Reference to a field of type 'AssignmentStatus[]'
+ * Reference to a field of type 'WorkStatus[]'
  */
-export type ListEnumAssignmentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AssignmentStatus[]'>
+export type ListEnumWorkStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WorkStatus[]'>
     
 
 
@@ -1725,20 +1727,6 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal'
- */
-export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal[]'
- */
-export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -1957,7 +1945,7 @@ export type GlobalOmitConfig = {
   auditLog?: Prisma.AuditLogOmit
   category?: Prisma.CategoryOmit
   feedback?: Prisma.FeedbackOmit
-  serviceLocation?: Prisma.ServiceLocationOmit
+  zone?: Prisma.ZoneOmit
   technician?: Prisma.TechnicianOmit
   user?: Prisma.UserOmit
 }

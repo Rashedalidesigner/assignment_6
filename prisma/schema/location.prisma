@@ -1,21 +1,18 @@
 
-model ServiceLocation {
+model Zone {
   id           String   @id @default(uuid()) @db.Uuid
-  label        String?
-  addressLine  String
-  area         String?
-  ward         String?
-  city         String
-  postalCode   String?
+  name String
+  zoonnumber Int @unique
   latitude     Decimal? @db.Decimal(10, 7)
   longitude    Decimal? @db.Decimal(10, 7)
-  landmark     String?
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  complaints Complaint[]
+  DepartmentMember DepartmentMembership[]
+  technician Technician[]
+  assignment Assignment[]
+  complaint Complaint[]
 
-  @@index([city, area, ward])
   @@index([latitude, longitude])
-  @@map("locations")
+  @@map("zoons")
 }

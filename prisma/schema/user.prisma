@@ -7,8 +7,8 @@ model User {
   googleId        String?
   imageurl        String?
   imageId         String?
+  Status Status @default(PANDING)
   authProvider    AuthProvider @default(EMAIL)
-  status          Status       @default(PANDING)
   role            UserRole     @default(CITIZEN)
   isActive        Boolean      @default(true)
   isemailVerified Boolean      @default(false)
@@ -22,6 +22,7 @@ model User {
   notifications       Notification[]
   feedbackGiven       Feedback[]             @relation("FeedbackAuthor")
   auditLogs           AuditLog[]             @relation("AuditActor")
+  departmentHead Department?
 
   @@index([role, isActive])
   @@index([email, googleId, imageId])

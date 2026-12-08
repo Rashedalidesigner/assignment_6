@@ -19,6 +19,16 @@ const PostCategory = async(payload:Category)=>{
     return result
 }
 
+const PostManyCategory = async (payload: Category[]) => {
+  const result = await prisma.category.createMany({
+    data: payload,
+    skipDuplicates: true,
+  });
+
+  return result;
+};
+
+
 const updateCategory = async (payload:Category,id:string)=>{
     const {description,name} = payload;
     
@@ -44,5 +54,5 @@ const deleteCategory = async (id:string)=>{
 }
 
 export const CategoryServices = {
-    GetCategory,PostCategory,updateCategory,deleteCategory
+    GetCategory,PostCategory,updateCategory,deleteCategory,PostManyCategory
 }

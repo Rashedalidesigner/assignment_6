@@ -5,10 +5,12 @@ import { auth } from "../../middleware/checkAuth";
 const router = Router();
 
 
-router.get("/",TechnicianController.getTechnician);
-router.get("/:id",TechnicianController.getTechnicianById);
+router.get("/",auth("CITY_ADMIN","DEPARTMENT_STAFF","ZONE_HEAD"),TechnicianController.getTechnician);
+router.get("/:id",auth("CITY_ADMIN","DEPARTMENT_STAFF","ZONE_HEAD"),TechnicianController.getTechnicianById);
 router.post("/applay-technician",TechnicianController.applayTechnician);
-router.patch("/approvied-technician/:id",auth("CITY_ADMIN","DEPARTMENT_MANAGER"),TechnicianController.approvedTechnician);
-router.delete("/:id",TechnicianController.deleteTechnician);
+router.post("/create-multiple-technician",auth("CITY_ADMIN","DEPARTMENT_STAFF","ZONE_HEAD"),TechnicianController.multipleTechnician);
+router.patch("/approvied-technician/:id",auth("CITY_ADMIN","ZONE_HEAD","DEPARTMENT_STAFF"),TechnicianController.approvedTechnician);
+router.patch("/change-zone/:id",auth("CITY_ADMIN","ZONE_HEAD","DEPARTMENT_STAFF"),TechnicianController.changeZoneTechnician);
+router.delete("/:id",auth("CITY_ADMIN","DEPARTMENT_STAFF","ZONE_HEAD"),TechnicianController.deleteTechnician);
 
 export const TechnicianRoute = router;

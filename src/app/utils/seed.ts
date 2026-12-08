@@ -43,7 +43,7 @@ export const seedSuperAdmin = async () => {
 				password: hashedPassword,
 				role: UserRole.CITY_ADMIN,
 				isemailVerified: true,
-				status:Status.ACTIVE
+				Status:"ACTIVE"
 			},
 		});
 
@@ -95,16 +95,14 @@ export const seedManagerAdmin = async () => {
 				name: name,
 				email,
 				password: hashedPassword,
-				role: UserRole.DEPARTMENT_MANAGER,
+				role: UserRole.ZONE_HEAD,
 				isemailVerified: true,
-				status:Status.ACTIVE,
 			},
 		});
 
 		console.log("Manager Admin Created : ", managerAdmin);
 	} catch (error) {
 		console.log("Error Seeding Manager Admin : ", error);
-
 		await prisma.user.delete({
 			where: {
 				email: config.manager_admin_email,
@@ -151,7 +149,6 @@ export const seedTesterTechnician = async () => {
 				password: hashedPassword,
 				role: UserRole.TECHNICIAN,
 				isemailVerified: true,
-				status:Status.ACTIVE,
 				technician: {
 					create: {
 						experienceYears:2,

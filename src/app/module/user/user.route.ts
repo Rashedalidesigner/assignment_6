@@ -8,9 +8,14 @@ const router = Router();
 
 router.patch(
 	"/profile-image",
-	auth(UserRole.CITY_ADMIN, UserRole.DEPARTMENT_MANAGER, UserRole.DEPARTMENT_STAFF, UserRole.CITIZEN,UserRole.TECHNICIAN),
+	auth(UserRole.CITY_ADMIN, UserRole.ZONE_HEAD, UserRole.DEPARTMENT_STAFF, UserRole.CITIZEN,UserRole.TECHNICIAN),
 	upload.single("profileImage"),
 	UserController.uploadProfileImage,
 );
+
+router.post("/multipleUser",auth("CITY_ADMIN"),UserController.multpleUser);
+
+router.get("/", auth(UserRole.CITY_ADMIN, UserRole.ZONE_HEAD), UserController.getAllUsers);
+router.delete("/:id", auth(UserRole.CITY_ADMIN), UserController.deleteUser);
 
 export const UserRoutes = router;

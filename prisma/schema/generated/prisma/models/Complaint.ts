@@ -20,8 +20,20 @@ export type ComplaintModel = runtime.Types.Result.DefaultSelection<Prisma.$Compl
 
 export type AggregateComplaint = {
   _count: ComplaintCountAggregateOutputType | null
+  _avg: ComplaintAvgAggregateOutputType | null
+  _sum: ComplaintSumAggregateOutputType | null
   _min: ComplaintMinAggregateOutputType | null
   _max: ComplaintMaxAggregateOutputType | null
+}
+
+export type ComplaintAvgAggregateOutputType = {
+  latitude: runtime.Decimal | null
+  longitude: runtime.Decimal | null
+}
+
+export type ComplaintSumAggregateOutputType = {
+  latitude: runtime.Decimal | null
+  longitude: runtime.Decimal | null
 }
 
 export type ComplaintMinAggregateOutputType = {
@@ -30,9 +42,10 @@ export type ComplaintMinAggregateOutputType = {
   description: string | null
   priority: $Enums.ComplaintPriority | null
   citizenId: string | null
-  categoryId: string | null
-  locationId: string | null
-  departmentId: string | null
+  latitude: runtime.Decimal | null
+  longitude: runtime.Decimal | null
+  zoneId: string | null
+  imageId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -43,9 +56,10 @@ export type ComplaintMaxAggregateOutputType = {
   description: string | null
   priority: $Enums.ComplaintPriority | null
   citizenId: string | null
-  categoryId: string | null
-  locationId: string | null
-  departmentId: string | null
+  latitude: runtime.Decimal | null
+  longitude: runtime.Decimal | null
+  zoneId: string | null
+  imageId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -56,14 +70,25 @@ export type ComplaintCountAggregateOutputType = {
   description: number
   priority: number
   citizenId: number
-  categoryId: number
-  locationId: number
-  departmentId: number
+  latitude: number
+  longitude: number
+  zoneId: number
+  imageId: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type ComplaintAvgAggregateInputType = {
+  latitude?: true
+  longitude?: true
+}
+
+export type ComplaintSumAggregateInputType = {
+  latitude?: true
+  longitude?: true
+}
 
 export type ComplaintMinAggregateInputType = {
   id?: true
@@ -71,9 +96,10 @@ export type ComplaintMinAggregateInputType = {
   description?: true
   priority?: true
   citizenId?: true
-  categoryId?: true
-  locationId?: true
-  departmentId?: true
+  latitude?: true
+  longitude?: true
+  zoneId?: true
+  imageId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -84,9 +110,10 @@ export type ComplaintMaxAggregateInputType = {
   description?: true
   priority?: true
   citizenId?: true
-  categoryId?: true
-  locationId?: true
-  departmentId?: true
+  latitude?: true
+  longitude?: true
+  zoneId?: true
+  imageId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -97,9 +124,10 @@ export type ComplaintCountAggregateInputType = {
   description?: true
   priority?: true
   citizenId?: true
-  categoryId?: true
-  locationId?: true
-  departmentId?: true
+  latitude?: true
+  longitude?: true
+  zoneId?: true
+  imageId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -143,6 +171,18 @@ export type ComplaintAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inte
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ComplaintAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ComplaintSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ComplaintMinAggregateInputType
@@ -173,6 +213,8 @@ export type ComplaintGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   _count?: ComplaintCountAggregateInputType | true
+  _avg?: ComplaintAvgAggregateInputType
+  _sum?: ComplaintSumAggregateInputType
   _min?: ComplaintMinAggregateInputType
   _max?: ComplaintMaxAggregateInputType
 }
@@ -183,12 +225,15 @@ export type ComplaintGroupByOutputType = {
   description: string
   priority: $Enums.ComplaintPriority
   citizenId: string
-  categoryId: string
-  locationId: string
-  departmentId: string | null
+  latitude: runtime.Decimal | null
+  longitude: runtime.Decimal | null
+  zoneId: string | null
+  imageId: string
   createdAt: Date
   updatedAt: Date
   _count: ComplaintCountAggregateOutputType | null
+  _avg: ComplaintAvgAggregateOutputType | null
+  _sum: ComplaintSumAggregateOutputType | null
   _min: ComplaintMinAggregateOutputType | null
   _max: ComplaintMaxAggregateOutputType | null
 }
@@ -217,19 +262,19 @@ export type ComplaintWhereInput = {
   description?: Prisma.StringFilter<"Complaint"> | string
   priority?: Prisma.EnumComplaintPriorityFilter<"Complaint"> | $Enums.ComplaintPriority
   citizenId?: Prisma.UuidFilter<"Complaint"> | string
-  categoryId?: Prisma.UuidFilter<"Complaint"> | string
-  locationId?: Prisma.UuidFilter<"Complaint"> | string
-  departmentId?: Prisma.UuidNullableFilter<"Complaint"> | string | null
+  latitude?: Prisma.DecimalNullableFilter<"Complaint"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.DecimalNullableFilter<"Complaint"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.UuidNullableFilter<"Complaint"> | string | null
+  imageId?: Prisma.StringFilter<"Complaint"> | string
   createdAt?: Prisma.DateTimeFilter<"Complaint"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Complaint"> | Date | string
+  zone?: Prisma.XOR<Prisma.ZoneNullableScalarRelationFilter, Prisma.ZoneWhereInput> | null
   citizen?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
-  location?: Prisma.XOR<Prisma.ServiceLocationScalarRelationFilter, Prisma.ServiceLocationWhereInput>
-  department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   attachments?: Prisma.AttachmentListRelationFilter
   feedback?: Prisma.XOR<Prisma.FeedbackNullableScalarRelationFilter, Prisma.FeedbackWhereInput> | null
   notifications?: Prisma.NotificationListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  assignment?: Prisma.AssignmentListRelationFilter
 }
 
 export type ComplaintOrderByWithRelationInput = {
@@ -238,19 +283,19 @@ export type ComplaintOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   citizenId?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
-  departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  zoneId?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  zone?: Prisma.ZoneOrderByWithRelationInput
   citizen?: Prisma.UserOrderByWithRelationInput
-  category?: Prisma.CategoryOrderByWithRelationInput
-  location?: Prisma.ServiceLocationOrderByWithRelationInput
-  department?: Prisma.DepartmentOrderByWithRelationInput
   attachments?: Prisma.AttachmentOrderByRelationAggregateInput
   feedback?: Prisma.FeedbackOrderByWithRelationInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
+  assignment?: Prisma.AssignmentOrderByRelationAggregateInput
 }
 
 export type ComplaintWhereUniqueInput = Prisma.AtLeast<{
@@ -262,19 +307,19 @@ export type ComplaintWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Complaint"> | string
   priority?: Prisma.EnumComplaintPriorityFilter<"Complaint"> | $Enums.ComplaintPriority
   citizenId?: Prisma.UuidFilter<"Complaint"> | string
-  categoryId?: Prisma.UuidFilter<"Complaint"> | string
-  locationId?: Prisma.UuidFilter<"Complaint"> | string
-  departmentId?: Prisma.UuidNullableFilter<"Complaint"> | string | null
+  latitude?: Prisma.DecimalNullableFilter<"Complaint"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.DecimalNullableFilter<"Complaint"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.UuidNullableFilter<"Complaint"> | string | null
+  imageId?: Prisma.StringFilter<"Complaint"> | string
   createdAt?: Prisma.DateTimeFilter<"Complaint"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Complaint"> | Date | string
+  zone?: Prisma.XOR<Prisma.ZoneNullableScalarRelationFilter, Prisma.ZoneWhereInput> | null
   citizen?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
-  location?: Prisma.XOR<Prisma.ServiceLocationScalarRelationFilter, Prisma.ServiceLocationWhereInput>
-  department?: Prisma.XOR<Prisma.DepartmentNullableScalarRelationFilter, Prisma.DepartmentWhereInput> | null
   attachments?: Prisma.AttachmentListRelationFilter
   feedback?: Prisma.XOR<Prisma.FeedbackNullableScalarRelationFilter, Prisma.FeedbackWhereInput> | null
   notifications?: Prisma.NotificationListRelationFilter
   auditLogs?: Prisma.AuditLogListRelationFilter
+  assignment?: Prisma.AssignmentListRelationFilter
 }, "id">
 
 export type ComplaintOrderByWithAggregationInput = {
@@ -283,14 +328,17 @@ export type ComplaintOrderByWithAggregationInput = {
   description?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   citizenId?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
-  departmentId?: Prisma.SortOrderInput | Prisma.SortOrder
+  latitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  zoneId?: Prisma.SortOrderInput | Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ComplaintCountOrderByAggregateInput
+  _avg?: Prisma.ComplaintAvgOrderByAggregateInput
   _max?: Prisma.ComplaintMaxOrderByAggregateInput
   _min?: Prisma.ComplaintMinOrderByAggregateInput
+  _sum?: Prisma.ComplaintSumOrderByAggregateInput
 }
 
 export type ComplaintScalarWhereWithAggregatesInput = {
@@ -302,9 +350,10 @@ export type ComplaintScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"Complaint"> | string
   priority?: Prisma.EnumComplaintPriorityWithAggregatesFilter<"Complaint"> | $Enums.ComplaintPriority
   citizenId?: Prisma.UuidWithAggregatesFilter<"Complaint"> | string
-  categoryId?: Prisma.UuidWithAggregatesFilter<"Complaint"> | string
-  locationId?: Prisma.UuidWithAggregatesFilter<"Complaint"> | string
-  departmentId?: Prisma.UuidNullableWithAggregatesFilter<"Complaint"> | string | null
+  latitude?: Prisma.DecimalNullableWithAggregatesFilter<"Complaint"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.DecimalNullableWithAggregatesFilter<"Complaint"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.UuidNullableWithAggregatesFilter<"Complaint"> | string | null
+  imageId?: Prisma.StringWithAggregatesFilter<"Complaint"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Complaint"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Complaint"> | Date | string
 }
@@ -314,16 +363,18 @@ export type ComplaintCreateInput = {
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  zone?: Prisma.ZoneCreateNestedOneWithoutComplaintInput
   citizen: Prisma.UserCreateNestedOneWithoutSubmittedComplaintsInput
-  category: Prisma.CategoryCreateNestedOneWithoutComplaintsInput
-  location: Prisma.ServiceLocationCreateNestedOneWithoutComplaintsInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutComplaintsInput
   attachments?: Prisma.AttachmentCreateNestedManyWithoutComplaintInput
   feedback?: Prisma.FeedbackCreateNestedOneWithoutComplaintInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutComplaintInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintUncheckedCreateInput = {
@@ -332,15 +383,17 @@ export type ComplaintUncheckedCreateInput = {
   description: string
   priority?: $Enums.ComplaintPriority
   citizenId: string
-  categoryId: string
-  locationId: string
-  departmentId?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutComplaintInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedOneWithoutComplaintInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutComplaintInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintUpdateInput = {
@@ -348,16 +401,18 @@ export type ComplaintUpdateInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  zone?: Prisma.ZoneUpdateOneWithoutComplaintNestedInput
   citizen?: Prisma.UserUpdateOneRequiredWithoutSubmittedComplaintsNestedInput
-  category?: Prisma.CategoryUpdateOneRequiredWithoutComplaintsNestedInput
-  location?: Prisma.ServiceLocationUpdateOneRequiredWithoutComplaintsNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutComplaintsNestedInput
   attachments?: Prisma.AttachmentUpdateManyWithoutComplaintNestedInput
   feedback?: Prisma.FeedbackUpdateOneWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutComplaintNestedInput
 }
 
 export type ComplaintUncheckedUpdateInput = {
@@ -366,15 +421,17 @@ export type ComplaintUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
   citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutComplaintNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateOneWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutComplaintNestedInput
 }
 
 export type ComplaintCreateManyInput = {
@@ -383,9 +440,10 @@ export type ComplaintCreateManyInput = {
   description: string
   priority?: $Enums.ComplaintPriority
   citizenId: string
-  categoryId: string
-  locationId: string
-  departmentId?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -395,6 +453,9 @@ export type ComplaintUpdateManyMutationInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -405,9 +466,10 @@ export type ComplaintUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
   citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -418,11 +480,17 @@ export type ComplaintCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   citizenId?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
-  departmentId?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ComplaintAvgOrderByAggregateInput = {
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
 }
 
 export type ComplaintMaxOrderByAggregateInput = {
@@ -431,9 +499,10 @@ export type ComplaintMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   citizenId?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
-  departmentId?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -444,21 +513,17 @@ export type ComplaintMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   priority?: Prisma.SortOrder
   citizenId?: Prisma.SortOrder
-  categoryId?: Prisma.SortOrder
-  locationId?: Prisma.SortOrder
-  departmentId?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  imageId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
-export type ComplaintListRelationFilter = {
-  every?: Prisma.ComplaintWhereInput
-  some?: Prisma.ComplaintWhereInput
-  none?: Prisma.ComplaintWhereInput
-}
-
-export type ComplaintOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type ComplaintSumOrderByAggregateInput = {
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
 }
 
 export type ComplaintNullableScalarRelationFilter = {
@@ -471,6 +536,16 @@ export type ComplaintScalarRelationFilter = {
   isNot?: Prisma.ComplaintWhereInput
 }
 
+export type ComplaintListRelationFilter = {
+  every?: Prisma.ComplaintWhereInput
+  some?: Prisma.ComplaintWhereInput
+  none?: Prisma.ComplaintWhereInput
+}
+
+export type ComplaintOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -479,54 +554,20 @@ export type EnumComplaintPriorityFieldUpdateOperationsInput = {
   set?: $Enums.ComplaintPriority
 }
 
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
-}
-
-export type ComplaintCreateNestedManyWithoutDepartmentInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutDepartmentInput, Prisma.ComplaintUncheckedCreateWithoutDepartmentInput> | Prisma.ComplaintCreateWithoutDepartmentInput[] | Prisma.ComplaintUncheckedCreateWithoutDepartmentInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutDepartmentInput | Prisma.ComplaintCreateOrConnectWithoutDepartmentInput[]
-  createMany?: Prisma.ComplaintCreateManyDepartmentInputEnvelope
-  connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-}
-
-export type ComplaintUncheckedCreateNestedManyWithoutDepartmentInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutDepartmentInput, Prisma.ComplaintUncheckedCreateWithoutDepartmentInput> | Prisma.ComplaintCreateWithoutDepartmentInput[] | Prisma.ComplaintUncheckedCreateWithoutDepartmentInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutDepartmentInput | Prisma.ComplaintCreateOrConnectWithoutDepartmentInput[]
-  createMany?: Prisma.ComplaintCreateManyDepartmentInputEnvelope
-  connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-}
-
-export type ComplaintUpdateManyWithoutDepartmentNestedInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutDepartmentInput, Prisma.ComplaintUncheckedCreateWithoutDepartmentInput> | Prisma.ComplaintCreateWithoutDepartmentInput[] | Prisma.ComplaintUncheckedCreateWithoutDepartmentInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutDepartmentInput | Prisma.ComplaintCreateOrConnectWithoutDepartmentInput[]
-  upsert?: Prisma.ComplaintUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.ComplaintUpsertWithWhereUniqueWithoutDepartmentInput[]
-  createMany?: Prisma.ComplaintCreateManyDepartmentInputEnvelope
-  set?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  disconnect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  delete?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  update?: Prisma.ComplaintUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.ComplaintUpdateWithWhereUniqueWithoutDepartmentInput[]
-  updateMany?: Prisma.ComplaintUpdateManyWithWhereWithoutDepartmentInput | Prisma.ComplaintUpdateManyWithWhereWithoutDepartmentInput[]
-  deleteMany?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
-}
-
-export type ComplaintUncheckedUpdateManyWithoutDepartmentNestedInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutDepartmentInput, Prisma.ComplaintUncheckedCreateWithoutDepartmentInput> | Prisma.ComplaintCreateWithoutDepartmentInput[] | Prisma.ComplaintUncheckedCreateWithoutDepartmentInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutDepartmentInput | Prisma.ComplaintCreateOrConnectWithoutDepartmentInput[]
-  upsert?: Prisma.ComplaintUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.ComplaintUpsertWithWhereUniqueWithoutDepartmentInput[]
-  createMany?: Prisma.ComplaintCreateManyDepartmentInputEnvelope
-  set?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  disconnect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  delete?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  update?: Prisma.ComplaintUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.ComplaintUpdateWithWhereUniqueWithoutDepartmentInput[]
-  updateMany?: Prisma.ComplaintUpdateManyWithWhereWithoutDepartmentInput | Prisma.ComplaintUpdateManyWithWhereWithoutDepartmentInput[]
-  deleteMany?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
 }
 
 export type ComplaintCreateNestedOneWithoutNotificationsInput = {
@@ -543,6 +584,20 @@ export type ComplaintUpdateOneWithoutNotificationsNestedInput = {
   delete?: Prisma.ComplaintWhereInput | boolean
   connect?: Prisma.ComplaintWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.ComplaintUpdateToOneWithWhereWithoutNotificationsInput, Prisma.ComplaintUpdateWithoutNotificationsInput>, Prisma.ComplaintUncheckedUpdateWithoutNotificationsInput>
+}
+
+export type ComplaintCreateNestedOneWithoutAssignmentInput = {
+  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutAssignmentInput, Prisma.ComplaintUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutAssignmentInput
+  connect?: Prisma.ComplaintWhereUniqueInput
+}
+
+export type ComplaintUpdateOneRequiredWithoutAssignmentNestedInput = {
+  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutAssignmentInput, Prisma.ComplaintUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutAssignmentInput
+  upsert?: Prisma.ComplaintUpsertWithoutAssignmentInput
+  connect?: Prisma.ComplaintWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ComplaintUpdateToOneWithWhereWithoutAssignmentInput, Prisma.ComplaintUpdateWithoutAssignmentInput>, Prisma.ComplaintUncheckedUpdateWithoutAssignmentInput>
 }
 
 export type ComplaintCreateNestedOneWithoutAttachmentsInput = {
@@ -575,48 +630,6 @@ export type ComplaintUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ComplaintUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.ComplaintUpdateWithoutAuditLogsInput>, Prisma.ComplaintUncheckedUpdateWithoutAuditLogsInput>
 }
 
-export type ComplaintCreateNestedManyWithoutCategoryInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutCategoryInput, Prisma.ComplaintUncheckedCreateWithoutCategoryInput> | Prisma.ComplaintCreateWithoutCategoryInput[] | Prisma.ComplaintUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutCategoryInput | Prisma.ComplaintCreateOrConnectWithoutCategoryInput[]
-  createMany?: Prisma.ComplaintCreateManyCategoryInputEnvelope
-  connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-}
-
-export type ComplaintUncheckedCreateNestedManyWithoutCategoryInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutCategoryInput, Prisma.ComplaintUncheckedCreateWithoutCategoryInput> | Prisma.ComplaintCreateWithoutCategoryInput[] | Prisma.ComplaintUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutCategoryInput | Prisma.ComplaintCreateOrConnectWithoutCategoryInput[]
-  createMany?: Prisma.ComplaintCreateManyCategoryInputEnvelope
-  connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-}
-
-export type ComplaintUpdateManyWithoutCategoryNestedInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutCategoryInput, Prisma.ComplaintUncheckedCreateWithoutCategoryInput> | Prisma.ComplaintCreateWithoutCategoryInput[] | Prisma.ComplaintUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutCategoryInput | Prisma.ComplaintCreateOrConnectWithoutCategoryInput[]
-  upsert?: Prisma.ComplaintUpsertWithWhereUniqueWithoutCategoryInput | Prisma.ComplaintUpsertWithWhereUniqueWithoutCategoryInput[]
-  createMany?: Prisma.ComplaintCreateManyCategoryInputEnvelope
-  set?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  disconnect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  delete?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  update?: Prisma.ComplaintUpdateWithWhereUniqueWithoutCategoryInput | Prisma.ComplaintUpdateWithWhereUniqueWithoutCategoryInput[]
-  updateMany?: Prisma.ComplaintUpdateManyWithWhereWithoutCategoryInput | Prisma.ComplaintUpdateManyWithWhereWithoutCategoryInput[]
-  deleteMany?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
-}
-
-export type ComplaintUncheckedUpdateManyWithoutCategoryNestedInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutCategoryInput, Prisma.ComplaintUncheckedCreateWithoutCategoryInput> | Prisma.ComplaintCreateWithoutCategoryInput[] | Prisma.ComplaintUncheckedCreateWithoutCategoryInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutCategoryInput | Prisma.ComplaintCreateOrConnectWithoutCategoryInput[]
-  upsert?: Prisma.ComplaintUpsertWithWhereUniqueWithoutCategoryInput | Prisma.ComplaintUpsertWithWhereUniqueWithoutCategoryInput[]
-  createMany?: Prisma.ComplaintCreateManyCategoryInputEnvelope
-  set?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  disconnect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  delete?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  update?: Prisma.ComplaintUpdateWithWhereUniqueWithoutCategoryInput | Prisma.ComplaintUpdateWithWhereUniqueWithoutCategoryInput[]
-  updateMany?: Prisma.ComplaintUpdateManyWithWhereWithoutCategoryInput | Prisma.ComplaintUpdateManyWithWhereWithoutCategoryInput[]
-  deleteMany?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
-}
-
 export type ComplaintCreateNestedOneWithoutFeedbackInput = {
   create?: Prisma.XOR<Prisma.ComplaintCreateWithoutFeedbackInput, Prisma.ComplaintUncheckedCreateWithoutFeedbackInput>
   connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutFeedbackInput
@@ -631,45 +644,45 @@ export type ComplaintUpdateOneRequiredWithoutFeedbackNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ComplaintUpdateToOneWithWhereWithoutFeedbackInput, Prisma.ComplaintUpdateWithoutFeedbackInput>, Prisma.ComplaintUncheckedUpdateWithoutFeedbackInput>
 }
 
-export type ComplaintCreateNestedManyWithoutLocationInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutLocationInput, Prisma.ComplaintUncheckedCreateWithoutLocationInput> | Prisma.ComplaintCreateWithoutLocationInput[] | Prisma.ComplaintUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutLocationInput | Prisma.ComplaintCreateOrConnectWithoutLocationInput[]
-  createMany?: Prisma.ComplaintCreateManyLocationInputEnvelope
+export type ComplaintCreateNestedManyWithoutZoneInput = {
+  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutZoneInput, Prisma.ComplaintUncheckedCreateWithoutZoneInput> | Prisma.ComplaintCreateWithoutZoneInput[] | Prisma.ComplaintUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutZoneInput | Prisma.ComplaintCreateOrConnectWithoutZoneInput[]
+  createMany?: Prisma.ComplaintCreateManyZoneInputEnvelope
   connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
 }
 
-export type ComplaintUncheckedCreateNestedManyWithoutLocationInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutLocationInput, Prisma.ComplaintUncheckedCreateWithoutLocationInput> | Prisma.ComplaintCreateWithoutLocationInput[] | Prisma.ComplaintUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutLocationInput | Prisma.ComplaintCreateOrConnectWithoutLocationInput[]
-  createMany?: Prisma.ComplaintCreateManyLocationInputEnvelope
+export type ComplaintUncheckedCreateNestedManyWithoutZoneInput = {
+  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutZoneInput, Prisma.ComplaintUncheckedCreateWithoutZoneInput> | Prisma.ComplaintCreateWithoutZoneInput[] | Prisma.ComplaintUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutZoneInput | Prisma.ComplaintCreateOrConnectWithoutZoneInput[]
+  createMany?: Prisma.ComplaintCreateManyZoneInputEnvelope
   connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
 }
 
-export type ComplaintUpdateManyWithoutLocationNestedInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutLocationInput, Prisma.ComplaintUncheckedCreateWithoutLocationInput> | Prisma.ComplaintCreateWithoutLocationInput[] | Prisma.ComplaintUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutLocationInput | Prisma.ComplaintCreateOrConnectWithoutLocationInput[]
-  upsert?: Prisma.ComplaintUpsertWithWhereUniqueWithoutLocationInput | Prisma.ComplaintUpsertWithWhereUniqueWithoutLocationInput[]
-  createMany?: Prisma.ComplaintCreateManyLocationInputEnvelope
+export type ComplaintUpdateManyWithoutZoneNestedInput = {
+  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutZoneInput, Prisma.ComplaintUncheckedCreateWithoutZoneInput> | Prisma.ComplaintCreateWithoutZoneInput[] | Prisma.ComplaintUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutZoneInput | Prisma.ComplaintCreateOrConnectWithoutZoneInput[]
+  upsert?: Prisma.ComplaintUpsertWithWhereUniqueWithoutZoneInput | Prisma.ComplaintUpsertWithWhereUniqueWithoutZoneInput[]
+  createMany?: Prisma.ComplaintCreateManyZoneInputEnvelope
   set?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
   disconnect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
   delete?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
   connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  update?: Prisma.ComplaintUpdateWithWhereUniqueWithoutLocationInput | Prisma.ComplaintUpdateWithWhereUniqueWithoutLocationInput[]
-  updateMany?: Prisma.ComplaintUpdateManyWithWhereWithoutLocationInput | Prisma.ComplaintUpdateManyWithWhereWithoutLocationInput[]
+  update?: Prisma.ComplaintUpdateWithWhereUniqueWithoutZoneInput | Prisma.ComplaintUpdateWithWhereUniqueWithoutZoneInput[]
+  updateMany?: Prisma.ComplaintUpdateManyWithWhereWithoutZoneInput | Prisma.ComplaintUpdateManyWithWhereWithoutZoneInput[]
   deleteMany?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
 }
 
-export type ComplaintUncheckedUpdateManyWithoutLocationNestedInput = {
-  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutLocationInput, Prisma.ComplaintUncheckedCreateWithoutLocationInput> | Prisma.ComplaintCreateWithoutLocationInput[] | Prisma.ComplaintUncheckedCreateWithoutLocationInput[]
-  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutLocationInput | Prisma.ComplaintCreateOrConnectWithoutLocationInput[]
-  upsert?: Prisma.ComplaintUpsertWithWhereUniqueWithoutLocationInput | Prisma.ComplaintUpsertWithWhereUniqueWithoutLocationInput[]
-  createMany?: Prisma.ComplaintCreateManyLocationInputEnvelope
+export type ComplaintUncheckedUpdateManyWithoutZoneNestedInput = {
+  create?: Prisma.XOR<Prisma.ComplaintCreateWithoutZoneInput, Prisma.ComplaintUncheckedCreateWithoutZoneInput> | Prisma.ComplaintCreateWithoutZoneInput[] | Prisma.ComplaintUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.ComplaintCreateOrConnectWithoutZoneInput | Prisma.ComplaintCreateOrConnectWithoutZoneInput[]
+  upsert?: Prisma.ComplaintUpsertWithWhereUniqueWithoutZoneInput | Prisma.ComplaintUpsertWithWhereUniqueWithoutZoneInput[]
+  createMany?: Prisma.ComplaintCreateManyZoneInputEnvelope
   set?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
   disconnect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
   delete?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
   connect?: Prisma.ComplaintWhereUniqueInput | Prisma.ComplaintWhereUniqueInput[]
-  update?: Prisma.ComplaintUpdateWithWhereUniqueWithoutLocationInput | Prisma.ComplaintUpdateWithWhereUniqueWithoutLocationInput[]
-  updateMany?: Prisma.ComplaintUpdateManyWithWhereWithoutLocationInput | Prisma.ComplaintUpdateManyWithWhereWithoutLocationInput[]
+  update?: Prisma.ComplaintUpdateWithWhereUniqueWithoutZoneInput | Prisma.ComplaintUpdateWithWhereUniqueWithoutZoneInput[]
+  updateMany?: Prisma.ComplaintUpdateManyWithWhereWithoutZoneInput | Prisma.ComplaintUpdateManyWithWhereWithoutZoneInput[]
   deleteMany?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
 }
 
@@ -715,94 +728,22 @@ export type ComplaintUncheckedUpdateManyWithoutCitizenNestedInput = {
   deleteMany?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
 }
 
-export type ComplaintCreateWithoutDepartmentInput = {
-  id?: string
-  title: string
-  description: string
-  priority?: $Enums.ComplaintPriority
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  citizen: Prisma.UserCreateNestedOneWithoutSubmittedComplaintsInput
-  category: Prisma.CategoryCreateNestedOneWithoutComplaintsInput
-  location: Prisma.ServiceLocationCreateNestedOneWithoutComplaintsInput
-  attachments?: Prisma.AttachmentCreateNestedManyWithoutComplaintInput
-  feedback?: Prisma.FeedbackCreateNestedOneWithoutComplaintInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutComplaintInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutComplaintInput
-}
-
-export type ComplaintUncheckedCreateWithoutDepartmentInput = {
-  id?: string
-  title: string
-  description: string
-  priority?: $Enums.ComplaintPriority
-  citizenId: string
-  categoryId: string
-  locationId: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutComplaintInput
-  feedback?: Prisma.FeedbackUncheckedCreateNestedOneWithoutComplaintInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutComplaintInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutComplaintInput
-}
-
-export type ComplaintCreateOrConnectWithoutDepartmentInput = {
-  where: Prisma.ComplaintWhereUniqueInput
-  create: Prisma.XOR<Prisma.ComplaintCreateWithoutDepartmentInput, Prisma.ComplaintUncheckedCreateWithoutDepartmentInput>
-}
-
-export type ComplaintCreateManyDepartmentInputEnvelope = {
-  data: Prisma.ComplaintCreateManyDepartmentInput | Prisma.ComplaintCreateManyDepartmentInput[]
-  skipDuplicates?: boolean
-}
-
-export type ComplaintUpsertWithWhereUniqueWithoutDepartmentInput = {
-  where: Prisma.ComplaintWhereUniqueInput
-  update: Prisma.XOR<Prisma.ComplaintUpdateWithoutDepartmentInput, Prisma.ComplaintUncheckedUpdateWithoutDepartmentInput>
-  create: Prisma.XOR<Prisma.ComplaintCreateWithoutDepartmentInput, Prisma.ComplaintUncheckedCreateWithoutDepartmentInput>
-}
-
-export type ComplaintUpdateWithWhereUniqueWithoutDepartmentInput = {
-  where: Prisma.ComplaintWhereUniqueInput
-  data: Prisma.XOR<Prisma.ComplaintUpdateWithoutDepartmentInput, Prisma.ComplaintUncheckedUpdateWithoutDepartmentInput>
-}
-
-export type ComplaintUpdateManyWithWhereWithoutDepartmentInput = {
-  where: Prisma.ComplaintScalarWhereInput
-  data: Prisma.XOR<Prisma.ComplaintUpdateManyMutationInput, Prisma.ComplaintUncheckedUpdateManyWithoutDepartmentInput>
-}
-
-export type ComplaintScalarWhereInput = {
-  AND?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
-  OR?: Prisma.ComplaintScalarWhereInput[]
-  NOT?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Complaint"> | string
-  title?: Prisma.StringFilter<"Complaint"> | string
-  description?: Prisma.StringFilter<"Complaint"> | string
-  priority?: Prisma.EnumComplaintPriorityFilter<"Complaint"> | $Enums.ComplaintPriority
-  citizenId?: Prisma.UuidFilter<"Complaint"> | string
-  categoryId?: Prisma.UuidFilter<"Complaint"> | string
-  locationId?: Prisma.UuidFilter<"Complaint"> | string
-  departmentId?: Prisma.UuidNullableFilter<"Complaint"> | string | null
-  createdAt?: Prisma.DateTimeFilter<"Complaint"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Complaint"> | Date | string
-}
-
 export type ComplaintCreateWithoutNotificationsInput = {
   id?: string
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  zone?: Prisma.ZoneCreateNestedOneWithoutComplaintInput
   citizen: Prisma.UserCreateNestedOneWithoutSubmittedComplaintsInput
-  category: Prisma.CategoryCreateNestedOneWithoutComplaintsInput
-  location: Prisma.ServiceLocationCreateNestedOneWithoutComplaintsInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutComplaintsInput
   attachments?: Prisma.AttachmentCreateNestedManyWithoutComplaintInput
   feedback?: Prisma.FeedbackCreateNestedOneWithoutComplaintInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintUncheckedCreateWithoutNotificationsInput = {
@@ -811,14 +752,16 @@ export type ComplaintUncheckedCreateWithoutNotificationsInput = {
   description: string
   priority?: $Enums.ComplaintPriority
   citizenId: string
-  categoryId: string
-  locationId: string
-  departmentId?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutComplaintInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedOneWithoutComplaintInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintCreateOrConnectWithoutNotificationsInput = {
@@ -842,15 +785,17 @@ export type ComplaintUpdateWithoutNotificationsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  zone?: Prisma.ZoneUpdateOneWithoutComplaintNestedInput
   citizen?: Prisma.UserUpdateOneRequiredWithoutSubmittedComplaintsNestedInput
-  category?: Prisma.CategoryUpdateOneRequiredWithoutComplaintsNestedInput
-  location?: Prisma.ServiceLocationUpdateOneRequiredWithoutComplaintsNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutComplaintsNestedInput
   attachments?: Prisma.AttachmentUpdateManyWithoutComplaintNestedInput
   feedback?: Prisma.FeedbackUpdateOneWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutComplaintNestedInput
 }
 
 export type ComplaintUncheckedUpdateWithoutNotificationsInput = {
@@ -859,13 +804,103 @@ export type ComplaintUncheckedUpdateWithoutNotificationsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
   citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutComplaintNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateOneWithoutComplaintNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutComplaintNestedInput
+}
+
+export type ComplaintCreateWithoutAssignmentInput = {
+  id?: string
+  title: string
+  description: string
+  priority?: $Enums.ComplaintPriority
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  zone?: Prisma.ZoneCreateNestedOneWithoutComplaintInput
+  citizen: Prisma.UserCreateNestedOneWithoutSubmittedComplaintsInput
+  attachments?: Prisma.AttachmentCreateNestedManyWithoutComplaintInput
+  feedback?: Prisma.FeedbackCreateNestedOneWithoutComplaintInput
+  notifications?: Prisma.NotificationCreateNestedManyWithoutComplaintInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutComplaintInput
+}
+
+export type ComplaintUncheckedCreateWithoutAssignmentInput = {
+  id?: string
+  title: string
+  description: string
+  priority?: $Enums.ComplaintPriority
+  citizenId: string
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: string | null
+  imageId?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutComplaintInput
+  feedback?: Prisma.FeedbackUncheckedCreateNestedOneWithoutComplaintInput
+  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutComplaintInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutComplaintInput
+}
+
+export type ComplaintCreateOrConnectWithoutAssignmentInput = {
+  where: Prisma.ComplaintWhereUniqueInput
+  create: Prisma.XOR<Prisma.ComplaintCreateWithoutAssignmentInput, Prisma.ComplaintUncheckedCreateWithoutAssignmentInput>
+}
+
+export type ComplaintUpsertWithoutAssignmentInput = {
+  update: Prisma.XOR<Prisma.ComplaintUpdateWithoutAssignmentInput, Prisma.ComplaintUncheckedUpdateWithoutAssignmentInput>
+  create: Prisma.XOR<Prisma.ComplaintCreateWithoutAssignmentInput, Prisma.ComplaintUncheckedCreateWithoutAssignmentInput>
+  where?: Prisma.ComplaintWhereInput
+}
+
+export type ComplaintUpdateToOneWithWhereWithoutAssignmentInput = {
+  where?: Prisma.ComplaintWhereInput
+  data: Prisma.XOR<Prisma.ComplaintUpdateWithoutAssignmentInput, Prisma.ComplaintUncheckedUpdateWithoutAssignmentInput>
+}
+
+export type ComplaintUpdateWithoutAssignmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  zone?: Prisma.ZoneUpdateOneWithoutComplaintNestedInput
+  citizen?: Prisma.UserUpdateOneRequiredWithoutSubmittedComplaintsNestedInput
+  attachments?: Prisma.AttachmentUpdateManyWithoutComplaintNestedInput
+  feedback?: Prisma.FeedbackUpdateOneWithoutComplaintNestedInput
+  notifications?: Prisma.NotificationUpdateManyWithoutComplaintNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutComplaintNestedInput
+}
+
+export type ComplaintUncheckedUpdateWithoutAssignmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+  citizenId?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutComplaintNestedInput
+  feedback?: Prisma.FeedbackUncheckedUpdateOneWithoutComplaintNestedInput
+  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutComplaintNestedInput
 }
 
@@ -874,15 +909,17 @@ export type ComplaintCreateWithoutAttachmentsInput = {
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  zone?: Prisma.ZoneCreateNestedOneWithoutComplaintInput
   citizen: Prisma.UserCreateNestedOneWithoutSubmittedComplaintsInput
-  category: Prisma.CategoryCreateNestedOneWithoutComplaintsInput
-  location: Prisma.ServiceLocationCreateNestedOneWithoutComplaintsInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutComplaintsInput
   feedback?: Prisma.FeedbackCreateNestedOneWithoutComplaintInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutComplaintInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintUncheckedCreateWithoutAttachmentsInput = {
@@ -891,14 +928,16 @@ export type ComplaintUncheckedCreateWithoutAttachmentsInput = {
   description: string
   priority?: $Enums.ComplaintPriority
   citizenId: string
-  categoryId: string
-  locationId: string
-  departmentId?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   feedback?: Prisma.FeedbackUncheckedCreateNestedOneWithoutComplaintInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutComplaintInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintCreateOrConnectWithoutAttachmentsInput = {
@@ -922,15 +961,17 @@ export type ComplaintUpdateWithoutAttachmentsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  zone?: Prisma.ZoneUpdateOneWithoutComplaintNestedInput
   citizen?: Prisma.UserUpdateOneRequiredWithoutSubmittedComplaintsNestedInput
-  category?: Prisma.CategoryUpdateOneRequiredWithoutComplaintsNestedInput
-  location?: Prisma.ServiceLocationUpdateOneRequiredWithoutComplaintsNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutComplaintsNestedInput
   feedback?: Prisma.FeedbackUpdateOneWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutComplaintNestedInput
 }
 
 export type ComplaintUncheckedUpdateWithoutAttachmentsInput = {
@@ -939,14 +980,16 @@ export type ComplaintUncheckedUpdateWithoutAttachmentsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
   citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   feedback?: Prisma.FeedbackUncheckedUpdateOneWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutComplaintNestedInput
 }
 
 export type ComplaintCreateWithoutAuditLogsInput = {
@@ -954,15 +997,17 @@ export type ComplaintCreateWithoutAuditLogsInput = {
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  zone?: Prisma.ZoneCreateNestedOneWithoutComplaintInput
   citizen: Prisma.UserCreateNestedOneWithoutSubmittedComplaintsInput
-  category: Prisma.CategoryCreateNestedOneWithoutComplaintsInput
-  location: Prisma.ServiceLocationCreateNestedOneWithoutComplaintsInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutComplaintsInput
   attachments?: Prisma.AttachmentCreateNestedManyWithoutComplaintInput
   feedback?: Prisma.FeedbackCreateNestedOneWithoutComplaintInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintUncheckedCreateWithoutAuditLogsInput = {
@@ -971,14 +1016,16 @@ export type ComplaintUncheckedCreateWithoutAuditLogsInput = {
   description: string
   priority?: $Enums.ComplaintPriority
   citizenId: string
-  categoryId: string
-  locationId: string
-  departmentId?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutComplaintInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedOneWithoutComplaintInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintCreateOrConnectWithoutAuditLogsInput = {
@@ -1002,15 +1049,17 @@ export type ComplaintUpdateWithoutAuditLogsInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  zone?: Prisma.ZoneUpdateOneWithoutComplaintNestedInput
   citizen?: Prisma.UserUpdateOneRequiredWithoutSubmittedComplaintsNestedInput
-  category?: Prisma.CategoryUpdateOneRequiredWithoutComplaintsNestedInput
-  location?: Prisma.ServiceLocationUpdateOneRequiredWithoutComplaintsNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutComplaintsNestedInput
   attachments?: Prisma.AttachmentUpdateManyWithoutComplaintNestedInput
   feedback?: Prisma.FeedbackUpdateOneWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutComplaintNestedInput
 }
 
 export type ComplaintUncheckedUpdateWithoutAuditLogsInput = {
@@ -1019,72 +1068,16 @@ export type ComplaintUncheckedUpdateWithoutAuditLogsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
   citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutComplaintNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateOneWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutComplaintNestedInput
-}
-
-export type ComplaintCreateWithoutCategoryInput = {
-  id?: string
-  title: string
-  description: string
-  priority?: $Enums.ComplaintPriority
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  citizen: Prisma.UserCreateNestedOneWithoutSubmittedComplaintsInput
-  location: Prisma.ServiceLocationCreateNestedOneWithoutComplaintsInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutComplaintsInput
-  attachments?: Prisma.AttachmentCreateNestedManyWithoutComplaintInput
-  feedback?: Prisma.FeedbackCreateNestedOneWithoutComplaintInput
-  notifications?: Prisma.NotificationCreateNestedManyWithoutComplaintInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutComplaintInput
-}
-
-export type ComplaintUncheckedCreateWithoutCategoryInput = {
-  id?: string
-  title: string
-  description: string
-  priority?: $Enums.ComplaintPriority
-  citizenId: string
-  locationId: string
-  departmentId?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutComplaintInput
-  feedback?: Prisma.FeedbackUncheckedCreateNestedOneWithoutComplaintInput
-  notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutComplaintInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutComplaintInput
-}
-
-export type ComplaintCreateOrConnectWithoutCategoryInput = {
-  where: Prisma.ComplaintWhereUniqueInput
-  create: Prisma.XOR<Prisma.ComplaintCreateWithoutCategoryInput, Prisma.ComplaintUncheckedCreateWithoutCategoryInput>
-}
-
-export type ComplaintCreateManyCategoryInputEnvelope = {
-  data: Prisma.ComplaintCreateManyCategoryInput | Prisma.ComplaintCreateManyCategoryInput[]
-  skipDuplicates?: boolean
-}
-
-export type ComplaintUpsertWithWhereUniqueWithoutCategoryInput = {
-  where: Prisma.ComplaintWhereUniqueInput
-  update: Prisma.XOR<Prisma.ComplaintUpdateWithoutCategoryInput, Prisma.ComplaintUncheckedUpdateWithoutCategoryInput>
-  create: Prisma.XOR<Prisma.ComplaintCreateWithoutCategoryInput, Prisma.ComplaintUncheckedCreateWithoutCategoryInput>
-}
-
-export type ComplaintUpdateWithWhereUniqueWithoutCategoryInput = {
-  where: Prisma.ComplaintWhereUniqueInput
-  data: Prisma.XOR<Prisma.ComplaintUpdateWithoutCategoryInput, Prisma.ComplaintUncheckedUpdateWithoutCategoryInput>
-}
-
-export type ComplaintUpdateManyWithWhereWithoutCategoryInput = {
-  where: Prisma.ComplaintScalarWhereInput
-  data: Prisma.XOR<Prisma.ComplaintUpdateManyMutationInput, Prisma.ComplaintUncheckedUpdateManyWithoutCategoryInput>
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutComplaintNestedInput
 }
 
 export type ComplaintCreateWithoutFeedbackInput = {
@@ -1092,15 +1085,17 @@ export type ComplaintCreateWithoutFeedbackInput = {
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  zone?: Prisma.ZoneCreateNestedOneWithoutComplaintInput
   citizen: Prisma.UserCreateNestedOneWithoutSubmittedComplaintsInput
-  category: Prisma.CategoryCreateNestedOneWithoutComplaintsInput
-  location: Prisma.ServiceLocationCreateNestedOneWithoutComplaintsInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutComplaintsInput
   attachments?: Prisma.AttachmentCreateNestedManyWithoutComplaintInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutComplaintInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintUncheckedCreateWithoutFeedbackInput = {
@@ -1109,14 +1104,16 @@ export type ComplaintUncheckedCreateWithoutFeedbackInput = {
   description: string
   priority?: $Enums.ComplaintPriority
   citizenId: string
-  categoryId: string
-  locationId: string
-  departmentId?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutComplaintInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutComplaintInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintCreateOrConnectWithoutFeedbackInput = {
@@ -1140,15 +1137,17 @@ export type ComplaintUpdateWithoutFeedbackInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  zone?: Prisma.ZoneUpdateOneWithoutComplaintNestedInput
   citizen?: Prisma.UserUpdateOneRequiredWithoutSubmittedComplaintsNestedInput
-  category?: Prisma.CategoryUpdateOneRequiredWithoutComplaintsNestedInput
-  location?: Prisma.ServiceLocationUpdateOneRequiredWithoutComplaintsNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutComplaintsNestedInput
   attachments?: Prisma.AttachmentUpdateManyWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutComplaintNestedInput
 }
 
 export type ComplaintUncheckedUpdateWithoutFeedbackInput = {
@@ -1157,72 +1156,95 @@ export type ComplaintUncheckedUpdateWithoutFeedbackInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
   citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutComplaintNestedInput
 }
 
-export type ComplaintCreateWithoutLocationInput = {
+export type ComplaintCreateWithoutZoneInput = {
   id?: string
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   citizen: Prisma.UserCreateNestedOneWithoutSubmittedComplaintsInput
-  category: Prisma.CategoryCreateNestedOneWithoutComplaintsInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutComplaintsInput
   attachments?: Prisma.AttachmentCreateNestedManyWithoutComplaintInput
   feedback?: Prisma.FeedbackCreateNestedOneWithoutComplaintInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutComplaintInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutComplaintInput
 }
 
-export type ComplaintUncheckedCreateWithoutLocationInput = {
+export type ComplaintUncheckedCreateWithoutZoneInput = {
   id?: string
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
   citizenId: string
-  categoryId: string
-  departmentId?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutComplaintInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedOneWithoutComplaintInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutComplaintInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutComplaintInput
 }
 
-export type ComplaintCreateOrConnectWithoutLocationInput = {
+export type ComplaintCreateOrConnectWithoutZoneInput = {
   where: Prisma.ComplaintWhereUniqueInput
-  create: Prisma.XOR<Prisma.ComplaintCreateWithoutLocationInput, Prisma.ComplaintUncheckedCreateWithoutLocationInput>
+  create: Prisma.XOR<Prisma.ComplaintCreateWithoutZoneInput, Prisma.ComplaintUncheckedCreateWithoutZoneInput>
 }
 
-export type ComplaintCreateManyLocationInputEnvelope = {
-  data: Prisma.ComplaintCreateManyLocationInput | Prisma.ComplaintCreateManyLocationInput[]
+export type ComplaintCreateManyZoneInputEnvelope = {
+  data: Prisma.ComplaintCreateManyZoneInput | Prisma.ComplaintCreateManyZoneInput[]
   skipDuplicates?: boolean
 }
 
-export type ComplaintUpsertWithWhereUniqueWithoutLocationInput = {
+export type ComplaintUpsertWithWhereUniqueWithoutZoneInput = {
   where: Prisma.ComplaintWhereUniqueInput
-  update: Prisma.XOR<Prisma.ComplaintUpdateWithoutLocationInput, Prisma.ComplaintUncheckedUpdateWithoutLocationInput>
-  create: Prisma.XOR<Prisma.ComplaintCreateWithoutLocationInput, Prisma.ComplaintUncheckedCreateWithoutLocationInput>
+  update: Prisma.XOR<Prisma.ComplaintUpdateWithoutZoneInput, Prisma.ComplaintUncheckedUpdateWithoutZoneInput>
+  create: Prisma.XOR<Prisma.ComplaintCreateWithoutZoneInput, Prisma.ComplaintUncheckedCreateWithoutZoneInput>
 }
 
-export type ComplaintUpdateWithWhereUniqueWithoutLocationInput = {
+export type ComplaintUpdateWithWhereUniqueWithoutZoneInput = {
   where: Prisma.ComplaintWhereUniqueInput
-  data: Prisma.XOR<Prisma.ComplaintUpdateWithoutLocationInput, Prisma.ComplaintUncheckedUpdateWithoutLocationInput>
+  data: Prisma.XOR<Prisma.ComplaintUpdateWithoutZoneInput, Prisma.ComplaintUncheckedUpdateWithoutZoneInput>
 }
 
-export type ComplaintUpdateManyWithWhereWithoutLocationInput = {
+export type ComplaintUpdateManyWithWhereWithoutZoneInput = {
   where: Prisma.ComplaintScalarWhereInput
-  data: Prisma.XOR<Prisma.ComplaintUpdateManyMutationInput, Prisma.ComplaintUncheckedUpdateManyWithoutLocationInput>
+  data: Prisma.XOR<Prisma.ComplaintUpdateManyMutationInput, Prisma.ComplaintUncheckedUpdateManyWithoutZoneInput>
+}
+
+export type ComplaintScalarWhereInput = {
+  AND?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
+  OR?: Prisma.ComplaintScalarWhereInput[]
+  NOT?: Prisma.ComplaintScalarWhereInput | Prisma.ComplaintScalarWhereInput[]
+  id?: Prisma.UuidFilter<"Complaint"> | string
+  title?: Prisma.StringFilter<"Complaint"> | string
+  description?: Prisma.StringFilter<"Complaint"> | string
+  priority?: Prisma.EnumComplaintPriorityFilter<"Complaint"> | $Enums.ComplaintPriority
+  citizenId?: Prisma.UuidFilter<"Complaint"> | string
+  latitude?: Prisma.DecimalNullableFilter<"Complaint"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.DecimalNullableFilter<"Complaint"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.UuidNullableFilter<"Complaint"> | string | null
+  imageId?: Prisma.StringFilter<"Complaint"> | string
+  createdAt?: Prisma.DateTimeFilter<"Complaint"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Complaint"> | Date | string
 }
 
 export type ComplaintCreateWithoutCitizenInput = {
@@ -1230,15 +1252,17 @@ export type ComplaintCreateWithoutCitizenInput = {
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  category: Prisma.CategoryCreateNestedOneWithoutComplaintsInput
-  location: Prisma.ServiceLocationCreateNestedOneWithoutComplaintsInput
-  department?: Prisma.DepartmentCreateNestedOneWithoutComplaintsInput
+  zone?: Prisma.ZoneCreateNestedOneWithoutComplaintInput
   attachments?: Prisma.AttachmentCreateNestedManyWithoutComplaintInput
   feedback?: Prisma.FeedbackCreateNestedOneWithoutComplaintInput
   notifications?: Prisma.NotificationCreateNestedManyWithoutComplaintInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintUncheckedCreateWithoutCitizenInput = {
@@ -1246,15 +1270,17 @@ export type ComplaintUncheckedCreateWithoutCitizenInput = {
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
-  categoryId: string
-  locationId: string
-  departmentId?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   attachments?: Prisma.AttachmentUncheckedCreateNestedManyWithoutComplaintInput
   feedback?: Prisma.FeedbackUncheckedCreateNestedOneWithoutComplaintInput
   notifications?: Prisma.NotificationUncheckedCreateNestedManyWithoutComplaintInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutComplaintInput
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutComplaintInput
 }
 
 export type ComplaintCreateOrConnectWithoutCitizenInput = {
@@ -1283,170 +1309,64 @@ export type ComplaintUpdateManyWithWhereWithoutCitizenInput = {
   data: Prisma.XOR<Prisma.ComplaintUpdateManyMutationInput, Prisma.ComplaintUncheckedUpdateManyWithoutCitizenInput>
 }
 
-export type ComplaintCreateManyDepartmentInput = {
+export type ComplaintCreateManyZoneInput = {
   id?: string
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
   citizenId: string
-  categoryId: string
-  locationId: string
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type ComplaintUpdateWithoutDepartmentInput = {
+export type ComplaintUpdateWithoutZoneInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   citizen?: Prisma.UserUpdateOneRequiredWithoutSubmittedComplaintsNestedInput
-  category?: Prisma.CategoryUpdateOneRequiredWithoutComplaintsNestedInput
-  location?: Prisma.ServiceLocationUpdateOneRequiredWithoutComplaintsNestedInput
   attachments?: Prisma.AttachmentUpdateManyWithoutComplaintNestedInput
   feedback?: Prisma.FeedbackUpdateOneWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutComplaintNestedInput
 }
 
-export type ComplaintUncheckedUpdateWithoutDepartmentInput = {
+export type ComplaintUncheckedUpdateWithoutZoneInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
   citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutComplaintNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateOneWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutComplaintNestedInput
 }
 
-export type ComplaintUncheckedUpdateManyWithoutDepartmentInput = {
+export type ComplaintUncheckedUpdateManyWithoutZoneInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
   citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ComplaintCreateManyCategoryInput = {
-  id?: string
-  title: string
-  description: string
-  priority?: $Enums.ComplaintPriority
-  citizenId: string
-  locationId: string
-  departmentId?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ComplaintUpdateWithoutCategoryInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  citizen?: Prisma.UserUpdateOneRequiredWithoutSubmittedComplaintsNestedInput
-  location?: Prisma.ServiceLocationUpdateOneRequiredWithoutComplaintsNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutComplaintsNestedInput
-  attachments?: Prisma.AttachmentUpdateManyWithoutComplaintNestedInput
-  feedback?: Prisma.FeedbackUpdateOneWithoutComplaintNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutComplaintNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutComplaintNestedInput
-}
-
-export type ComplaintUncheckedUpdateWithoutCategoryInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
-  citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutComplaintNestedInput
-  feedback?: Prisma.FeedbackUncheckedUpdateOneWithoutComplaintNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutComplaintNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutComplaintNestedInput
-}
-
-export type ComplaintUncheckedUpdateManyWithoutCategoryInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
-  citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ComplaintCreateManyLocationInput = {
-  id?: string
-  title: string
-  description: string
-  priority?: $Enums.ComplaintPriority
-  citizenId: string
-  categoryId: string
-  departmentId?: string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ComplaintUpdateWithoutLocationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  citizen?: Prisma.UserUpdateOneRequiredWithoutSubmittedComplaintsNestedInput
-  category?: Prisma.CategoryUpdateOneRequiredWithoutComplaintsNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutComplaintsNestedInput
-  attachments?: Prisma.AttachmentUpdateManyWithoutComplaintNestedInput
-  feedback?: Prisma.FeedbackUpdateOneWithoutComplaintNestedInput
-  notifications?: Prisma.NotificationUpdateManyWithoutComplaintNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutComplaintNestedInput
-}
-
-export type ComplaintUncheckedUpdateWithoutLocationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
-  citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutComplaintNestedInput
-  feedback?: Prisma.FeedbackUncheckedUpdateOneWithoutComplaintNestedInput
-  notifications?: Prisma.NotificationUncheckedUpdateManyWithoutComplaintNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutComplaintNestedInput
-}
-
-export type ComplaintUncheckedUpdateManyWithoutLocationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
-  citizenId?: Prisma.StringFieldUpdateOperationsInput | string
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1456,9 +1376,10 @@ export type ComplaintCreateManyCitizenInput = {
   title: string
   description: string
   priority?: $Enums.ComplaintPriority
-  categoryId: string
-  locationId: string
-  departmentId?: string | null
+  latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: string | null
+  imageId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -1468,15 +1389,17 @@ export type ComplaintUpdateWithoutCitizenInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  category?: Prisma.CategoryUpdateOneRequiredWithoutComplaintsNestedInput
-  location?: Prisma.ServiceLocationUpdateOneRequiredWithoutComplaintsNestedInput
-  department?: Prisma.DepartmentUpdateOneWithoutComplaintsNestedInput
+  zone?: Prisma.ZoneUpdateOneWithoutComplaintNestedInput
   attachments?: Prisma.AttachmentUpdateManyWithoutComplaintNestedInput
   feedback?: Prisma.FeedbackUpdateOneWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutComplaintNestedInput
 }
 
 export type ComplaintUncheckedUpdateWithoutCitizenInput = {
@@ -1484,15 +1407,17 @@ export type ComplaintUncheckedUpdateWithoutCitizenInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   attachments?: Prisma.AttachmentUncheckedUpdateManyWithoutComplaintNestedInput
   feedback?: Prisma.FeedbackUncheckedUpdateOneWithoutComplaintNestedInput
   notifications?: Prisma.NotificationUncheckedUpdateManyWithoutComplaintNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutComplaintNestedInput
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutComplaintNestedInput
 }
 
 export type ComplaintUncheckedUpdateManyWithoutCitizenInput = {
@@ -1500,9 +1425,10 @@ export type ComplaintUncheckedUpdateManyWithoutCitizenInput = {
   title?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   priority?: Prisma.EnumComplaintPriorityFieldUpdateOperationsInput | $Enums.ComplaintPriority
-  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  locationId?: Prisma.StringFieldUpdateOperationsInput | string
-  departmentId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  imageId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1516,12 +1442,14 @@ export type ComplaintCountOutputType = {
   attachments: number
   notifications: number
   auditLogs: number
+  assignment: number
 }
 
 export type ComplaintCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   attachments?: boolean | ComplaintCountOutputTypeCountAttachmentsArgs
   notifications?: boolean | ComplaintCountOutputTypeCountNotificationsArgs
   auditLogs?: boolean | ComplaintCountOutputTypeCountAuditLogsArgs
+  assignment?: boolean | ComplaintCountOutputTypeCountAssignmentArgs
 }
 
 /**
@@ -1555,6 +1483,13 @@ export type ComplaintCountOutputTypeCountAuditLogsArgs<ExtArgs extends runtime.T
   where?: Prisma.AuditLogWhereInput
 }
 
+/**
+ * ComplaintCountOutputType without action
+ */
+export type ComplaintCountOutputTypeCountAssignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssignmentWhereInput
+}
+
 
 export type ComplaintSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1562,19 +1497,19 @@ export type ComplaintSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   description?: boolean
   priority?: boolean
   citizenId?: boolean
-  categoryId?: boolean
-  locationId?: boolean
-  departmentId?: boolean
+  latitude?: boolean
+  longitude?: boolean
+  zoneId?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  zone?: boolean | Prisma.Complaint$zoneArgs<ExtArgs>
   citizen?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.ServiceLocationDefaultArgs<ExtArgs>
-  department?: boolean | Prisma.Complaint$departmentArgs<ExtArgs>
   attachments?: boolean | Prisma.Complaint$attachmentsArgs<ExtArgs>
   feedback?: boolean | Prisma.Complaint$feedbackArgs<ExtArgs>
   notifications?: boolean | Prisma.Complaint$notificationsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Complaint$auditLogsArgs<ExtArgs>
+  assignment?: boolean | Prisma.Complaint$assignmentArgs<ExtArgs>
   _count?: boolean | Prisma.ComplaintCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["complaint"]>
 
@@ -1584,15 +1519,14 @@ export type ComplaintSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   description?: boolean
   priority?: boolean
   citizenId?: boolean
-  categoryId?: boolean
-  locationId?: boolean
-  departmentId?: boolean
+  latitude?: boolean
+  longitude?: boolean
+  zoneId?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  zone?: boolean | Prisma.Complaint$zoneArgs<ExtArgs>
   citizen?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.ServiceLocationDefaultArgs<ExtArgs>
-  department?: boolean | Prisma.Complaint$departmentArgs<ExtArgs>
 }, ExtArgs["result"]["complaint"]>
 
 export type ComplaintSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1601,15 +1535,14 @@ export type ComplaintSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   description?: boolean
   priority?: boolean
   citizenId?: boolean
-  categoryId?: boolean
-  locationId?: boolean
-  departmentId?: boolean
+  latitude?: boolean
+  longitude?: boolean
+  zoneId?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  zone?: boolean | Prisma.Complaint$zoneArgs<ExtArgs>
   citizen?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.ServiceLocationDefaultArgs<ExtArgs>
-  department?: boolean | Prisma.Complaint$departmentArgs<ExtArgs>
 }, ExtArgs["result"]["complaint"]>
 
 export type ComplaintSelectScalar = {
@@ -1618,49 +1551,44 @@ export type ComplaintSelectScalar = {
   description?: boolean
   priority?: boolean
   citizenId?: boolean
-  categoryId?: boolean
-  locationId?: boolean
-  departmentId?: boolean
+  latitude?: boolean
+  longitude?: boolean
+  zoneId?: boolean
+  imageId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ComplaintOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "priority" | "citizenId" | "categoryId" | "locationId" | "departmentId" | "createdAt" | "updatedAt", ExtArgs["result"]["complaint"]>
+export type ComplaintOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "priority" | "citizenId" | "latitude" | "longitude" | "zoneId" | "imageId" | "createdAt" | "updatedAt", ExtArgs["result"]["complaint"]>
 export type ComplaintInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  zone?: boolean | Prisma.Complaint$zoneArgs<ExtArgs>
   citizen?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.ServiceLocationDefaultArgs<ExtArgs>
-  department?: boolean | Prisma.Complaint$departmentArgs<ExtArgs>
   attachments?: boolean | Prisma.Complaint$attachmentsArgs<ExtArgs>
   feedback?: boolean | Prisma.Complaint$feedbackArgs<ExtArgs>
   notifications?: boolean | Prisma.Complaint$notificationsArgs<ExtArgs>
   auditLogs?: boolean | Prisma.Complaint$auditLogsArgs<ExtArgs>
+  assignment?: boolean | Prisma.Complaint$assignmentArgs<ExtArgs>
   _count?: boolean | Prisma.ComplaintCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ComplaintIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  zone?: boolean | Prisma.Complaint$zoneArgs<ExtArgs>
   citizen?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.ServiceLocationDefaultArgs<ExtArgs>
-  department?: boolean | Prisma.Complaint$departmentArgs<ExtArgs>
 }
 export type ComplaintIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  zone?: boolean | Prisma.Complaint$zoneArgs<ExtArgs>
   citizen?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
-  location?: boolean | Prisma.ServiceLocationDefaultArgs<ExtArgs>
-  department?: boolean | Prisma.Complaint$departmentArgs<ExtArgs>
 }
 
 export type $ComplaintPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Complaint"
   objects: {
+    zone: Prisma.$ZonePayload<ExtArgs> | null
     citizen: Prisma.$UserPayload<ExtArgs>
-    category: Prisma.$CategoryPayload<ExtArgs>
-    location: Prisma.$ServiceLocationPayload<ExtArgs>
-    department: Prisma.$DepartmentPayload<ExtArgs> | null
     attachments: Prisma.$AttachmentPayload<ExtArgs>[]
     feedback: Prisma.$FeedbackPayload<ExtArgs> | null
     notifications: Prisma.$NotificationPayload<ExtArgs>[]
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+    assignment: Prisma.$AssignmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1668,9 +1596,10 @@ export type $ComplaintPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     description: string
     priority: $Enums.ComplaintPriority
     citizenId: string
-    categoryId: string
-    locationId: string
-    departmentId: string | null
+    latitude: runtime.Decimal | null
+    longitude: runtime.Decimal | null
+    zoneId: string | null
+    imageId: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["complaint"]>
@@ -2067,14 +1996,13 @@ readonly fields: ComplaintFieldRefs;
  */
 export interface Prisma__ComplaintClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  zone<T extends Prisma.Complaint$zoneArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Complaint$zoneArgs<ExtArgs>>): Prisma.Prisma__ZoneClient<runtime.Types.Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   citizen<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  location<T extends Prisma.ServiceLocationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ServiceLocationDefaultArgs<ExtArgs>>): Prisma.Prisma__ServiceLocationClient<runtime.Types.Result.GetResult<Prisma.$ServiceLocationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  department<T extends Prisma.Complaint$departmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Complaint$departmentArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   attachments<T extends Prisma.Complaint$attachmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Complaint$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   feedback<T extends Prisma.Complaint$feedbackArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Complaint$feedbackArgs<ExtArgs>>): Prisma.Prisma__FeedbackClient<runtime.Types.Result.GetResult<Prisma.$FeedbackPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   notifications<T extends Prisma.Complaint$notificationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Complaint$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogs<T extends Prisma.Complaint$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Complaint$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  assignment<T extends Prisma.Complaint$assignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Complaint$assignmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2109,9 +2037,10 @@ export interface ComplaintFieldRefs {
   readonly description: Prisma.FieldRef<"Complaint", 'String'>
   readonly priority: Prisma.FieldRef<"Complaint", 'ComplaintPriority'>
   readonly citizenId: Prisma.FieldRef<"Complaint", 'String'>
-  readonly categoryId: Prisma.FieldRef<"Complaint", 'String'>
-  readonly locationId: Prisma.FieldRef<"Complaint", 'String'>
-  readonly departmentId: Prisma.FieldRef<"Complaint", 'String'>
+  readonly latitude: Prisma.FieldRef<"Complaint", 'Decimal'>
+  readonly longitude: Prisma.FieldRef<"Complaint", 'Decimal'>
+  readonly zoneId: Prisma.FieldRef<"Complaint", 'String'>
+  readonly imageId: Prisma.FieldRef<"Complaint", 'String'>
   readonly createdAt: Prisma.FieldRef<"Complaint", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Complaint", 'DateTime'>
 }
@@ -2515,22 +2444,22 @@ export type ComplaintDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Complaint.department
+ * Complaint.zone
  */
-export type Complaint$departmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Complaint$zoneArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Department
+   * Select specific fields to fetch from the Zone
    */
-  select?: Prisma.DepartmentSelect<ExtArgs> | null
+  select?: Prisma.ZoneSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Department
+   * Omit specific fields from the Zone
    */
-  omit?: Prisma.DepartmentOmit<ExtArgs> | null
+  omit?: Prisma.ZoneOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.DepartmentInclude<ExtArgs> | null
-  where?: Prisma.DepartmentWhereInput
+  include?: Prisma.ZoneInclude<ExtArgs> | null
+  where?: Prisma.ZoneWhereInput
 }
 
 /**
@@ -2622,6 +2551,30 @@ export type Complaint$auditLogsArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
+ * Complaint.assignment
+ */
+export type Complaint$assignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Assignment
+   */
+  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Assignment
+   */
+  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  where?: Prisma.AssignmentWhereInput
+  orderBy?: Prisma.AssignmentOrderByWithRelationInput | Prisma.AssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.AssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
 }
 
 /**

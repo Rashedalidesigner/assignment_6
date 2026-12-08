@@ -3,6 +3,7 @@ import { catchAsync } from "../../utils/catchAsync";
 import { sendResponse } from "../../utils/sendResponse";
 import httpStatus from "http-status";
 import { ComplaintServices } from "./complaint.service";
+import { AppError } from "../../utils/AppError";
 
 const getComplaint = catchAsync(async (req:Request,res:Response)=>{
     const id = req.params;
@@ -15,29 +16,40 @@ const getComplaint = catchAsync(async (req:Request,res:Response)=>{
     data: result,
   });
 })
-const createComplaint = catchAsync(async (req:Request,res:Response)=>{
+const createComplaint = catchAsync(
+  async (req: Request, res: Response) => {
     const id = req.user?.userId;
+
+    if (!id) {
+      throw new AppError(
+        httpStatus.UNAUTHORIZED,
+        "You are not authenticated."
+      );
+    }
+
     const payload = req.body;
-    const result = await ComplaintServices.createComplaint(id as unknown as string,payload);
 
-  sendResponse(res, {
-    statusCode: httpStatus.OK,
-    success: true,
-    message: "Complaint created successfully",
-    data: result,
-  });
-})
-const updateComplaint = catchAsync(async (req:Request,res:Response)=>{
-    const id = req.params;
-    const result = await ComplaintServices.updateComplaint(req.body, id as unknown as string);
+    if (!req.file) {
+      throw new AppError(
+        httpStatus.BAD_REQUEST,
+        "No file provided."
+      );
+    }
 
-  sendResponse(res, {
-    statusCode: httpStatus.OK,
-    success: true,
-    message: "Complaint updated successfully",
-    data: result,
-  });
-})
+    const result = await ComplaintServices.createComplaint(
+      id,
+      payload,
+      req.file.buffer
+    );
+
+    sendResponse(res, {
+      statusCode: httpStatus.CREATED,
+      success: true,
+      message: "Complaint created successfully",
+      data: result,
+    });
+  }
+);
 const deleteComplaint = catchAsync(async (req:Request,res:Response)=>{
     const id = req.params;
     const result = await ComplaintServices.deleteComplaint(id as unknown as string);
@@ -54,6 +66,5 @@ const deleteComplaint = catchAsync(async (req:Request,res:Response)=>{
 export const ComplaintController = {
     getComplaint,
     createComplaint,
-    updateComplaint,
     deleteComplaint
 }

@@ -7,21 +7,25 @@ const getDepartment = async ()=>{
 }
 
 const createDepartment = async (payload:Department)=>{
-    const {name,description,code,email,phone} = payload;
+    const {name,description,code,departmentHeadId} = payload;
     const result = await prisma.department.create({
         data:{
             name,
             description,
             code,
-            email,
-            phone
+            departmentHeadId:departmentHeadId || null
         }
     });
     return result;
 }
-
+const createMultipleDepartments = async (payload:Department[])=>{
+    const result = await prisma.department.createMany({
+        data:payload
+    });
+    return result;
+}
 const updateDepartment = async (payload:Department,id:string)=>{
-    const {name,description,code,email,phone} = payload;
+    const {name,description,code,departmentHeadId} = payload;
     const result = await prisma.department.update({
         where:{
             id
@@ -30,8 +34,7 @@ const updateDepartment = async (payload:Department,id:string)=>{
             name,
             description,
             code,
-            email,
-            phone
+            departmentHeadId
         }
     });
     return result;
@@ -48,6 +51,7 @@ const deleteDepartment = async (id:string)=>{
 
 export const DepartmentServices = {
     getDepartment,
+    createMultipleDepartments,
     createDepartment,
     updateDepartment,
     deleteDepartment

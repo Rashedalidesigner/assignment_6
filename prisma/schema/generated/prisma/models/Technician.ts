@@ -39,6 +39,7 @@ export type TechnicianMinAggregateOutputType = {
   userId: string | null
   experienceYears: number | null
   address: string | null
+  zoneId: string | null
   status: $Enums.Status | null
   isActive: boolean | null
   createdAt: Date | null
@@ -50,6 +51,7 @@ export type TechnicianMaxAggregateOutputType = {
   userId: string | null
   experienceYears: number | null
   address: string | null
+  zoneId: string | null
   status: $Enums.Status | null
   isActive: boolean | null
   createdAt: Date | null
@@ -60,8 +62,9 @@ export type TechnicianCountAggregateOutputType = {
   id: number
   userId: number
   experienceYears: number
-  specialization: number
   address: number
+  specialization: number
+  zoneId: number
   status: number
   isActive: number
   createdAt: number
@@ -83,6 +86,7 @@ export type TechnicianMinAggregateInputType = {
   userId?: true
   experienceYears?: true
   address?: true
+  zoneId?: true
   status?: true
   isActive?: true
   createdAt?: true
@@ -94,6 +98,7 @@ export type TechnicianMaxAggregateInputType = {
   userId?: true
   experienceYears?: true
   address?: true
+  zoneId?: true
   status?: true
   isActive?: true
   createdAt?: true
@@ -104,8 +109,9 @@ export type TechnicianCountAggregateInputType = {
   id?: true
   userId?: true
   experienceYears?: true
-  specialization?: true
   address?: true
+  specialization?: true
+  zoneId?: true
   status?: true
   isActive?: true
   createdAt?: true
@@ -203,8 +209,9 @@ export type TechnicianGroupByOutputType = {
   id: string
   userId: string
   experienceYears: number
-  specialization: string[]
   address: string | null
+  specialization: string[]
+  zoneId: string
   status: $Enums.Status
   isActive: boolean
   createdAt: Date
@@ -238,26 +245,32 @@ export type TechnicianWhereInput = {
   id?: Prisma.UuidFilter<"Technician"> | string
   userId?: Prisma.UuidFilter<"Technician"> | string
   experienceYears?: Prisma.IntFilter<"Technician"> | number
-  specialization?: Prisma.StringNullableListFilter<"Technician">
   address?: Prisma.StringNullableFilter<"Technician"> | string | null
+  specialization?: Prisma.StringNullableListFilter<"Technician">
+  zoneId?: Prisma.UuidFilter<"Technician"> | string
   status?: Prisma.EnumStatusFilter<"Technician"> | $Enums.Status
   isActive?: Prisma.BoolFilter<"Technician"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  zone?: Prisma.XOR<Prisma.ZoneScalarRelationFilter, Prisma.ZoneWhereInput>
+  assignment?: Prisma.AssignmentListRelationFilter
 }
 
 export type TechnicianOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   experienceYears?: Prisma.SortOrder
-  specialization?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  specialization?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  zone?: Prisma.ZoneOrderByWithRelationInput
+  assignment?: Prisma.AssignmentOrderByRelationAggregateInput
 }
 
 export type TechnicianWhereUniqueInput = Prisma.AtLeast<{
@@ -267,21 +280,25 @@ export type TechnicianWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TechnicianWhereInput | Prisma.TechnicianWhereInput[]
   userId?: Prisma.UuidFilter<"Technician"> | string
   experienceYears?: Prisma.IntFilter<"Technician"> | number
-  specialization?: Prisma.StringNullableListFilter<"Technician">
   address?: Prisma.StringNullableFilter<"Technician"> | string | null
+  specialization?: Prisma.StringNullableListFilter<"Technician">
+  zoneId?: Prisma.UuidFilter<"Technician"> | string
   status?: Prisma.EnumStatusFilter<"Technician"> | $Enums.Status
   isActive?: Prisma.BoolFilter<"Technician"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  zone?: Prisma.XOR<Prisma.ZoneScalarRelationFilter, Prisma.ZoneWhereInput>
+  assignment?: Prisma.AssignmentListRelationFilter
 }, "id">
 
 export type TechnicianOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   experienceYears?: Prisma.SortOrder
-  specialization?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
+  specialization?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -300,8 +317,9 @@ export type TechnicianScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"Technician"> | string
   userId?: Prisma.UuidWithAggregatesFilter<"Technician"> | string
   experienceYears?: Prisma.IntWithAggregatesFilter<"Technician"> | number
-  specialization?: Prisma.StringNullableListFilter<"Technician">
   address?: Prisma.StringNullableWithAggregatesFilter<"Technician"> | string | null
+  specialization?: Prisma.StringNullableListFilter<"Technician">
+  zoneId?: Prisma.UuidWithAggregatesFilter<"Technician"> | string
   status?: Prisma.EnumStatusWithAggregatesFilter<"Technician"> | $Enums.Status
   isActive?: Prisma.BoolWithAggregatesFilter<"Technician"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Technician"> | Date | string
@@ -311,57 +329,66 @@ export type TechnicianScalarWhereWithAggregatesInput = {
 export type TechnicianCreateInput = {
   id?: string
   experienceYears: number
-  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
   address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
   status?: $Enums.Status
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutTechnicianInput
+  zone: Prisma.ZoneCreateNestedOneWithoutTechnicianInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutTechnicianInput
 }
 
 export type TechnicianUncheckedCreateInput = {
   id?: string
   userId: string
   experienceYears: number
-  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
   address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
+  zoneId: string
   status?: $Enums.Status
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutTechnicianInput
 }
 
 export type TechnicianUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
-  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutTechnicianNestedInput
+  zone?: Prisma.ZoneUpdateOneRequiredWithoutTechnicianNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutTechnicianNestedInput
 }
 
 export type TechnicianUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
-  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutTechnicianNestedInput
 }
 
 export type TechnicianCreateManyInput = {
   id?: string
   userId: string
   experienceYears: number
-  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
   address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
+  zoneId: string
   status?: $Enums.Status
   isActive?: boolean
   createdAt?: Date | string
@@ -371,8 +398,8 @@ export type TechnicianCreateManyInput = {
 export type TechnicianUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
-  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -383,12 +410,28 @@ export type TechnicianUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
-  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TechnicianScalarRelationFilter = {
+  is?: Prisma.TechnicianWhereInput
+  isNot?: Prisma.TechnicianWhereInput
+}
+
+export type TechnicianListRelationFilter = {
+  every?: Prisma.TechnicianWhereInput
+  some?: Prisma.TechnicianWhereInput
+  none?: Prisma.TechnicianWhereInput
+}
+
+export type TechnicianOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type StringNullableListFilter<$PrismaModel = never> = {
@@ -403,8 +446,9 @@ export type TechnicianCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   experienceYears?: Prisma.SortOrder
-  specialization?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  specialization?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -420,6 +464,7 @@ export type TechnicianMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   experienceYears?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -431,6 +476,7 @@ export type TechnicianMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   experienceYears?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -441,14 +487,60 @@ export type TechnicianSumOrderByAggregateInput = {
   experienceYears?: Prisma.SortOrder
 }
 
-export type TechnicianListRelationFilter = {
-  every?: Prisma.TechnicianWhereInput
-  some?: Prisma.TechnicianWhereInput
-  none?: Prisma.TechnicianWhereInput
+export type TechnicianCreateNestedOneWithoutAssignmentInput = {
+  create?: Prisma.XOR<Prisma.TechnicianCreateWithoutAssignmentInput, Prisma.TechnicianUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.TechnicianCreateOrConnectWithoutAssignmentInput
+  connect?: Prisma.TechnicianWhereUniqueInput
 }
 
-export type TechnicianOrderByRelationAggregateInput = {
-  _count?: Prisma.SortOrder
+export type TechnicianUpdateOneRequiredWithoutAssignmentNestedInput = {
+  create?: Prisma.XOR<Prisma.TechnicianCreateWithoutAssignmentInput, Prisma.TechnicianUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.TechnicianCreateOrConnectWithoutAssignmentInput
+  upsert?: Prisma.TechnicianUpsertWithoutAssignmentInput
+  connect?: Prisma.TechnicianWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TechnicianUpdateToOneWithWhereWithoutAssignmentInput, Prisma.TechnicianUpdateWithoutAssignmentInput>, Prisma.TechnicianUncheckedUpdateWithoutAssignmentInput>
+}
+
+export type TechnicianCreateNestedManyWithoutZoneInput = {
+  create?: Prisma.XOR<Prisma.TechnicianCreateWithoutZoneInput, Prisma.TechnicianUncheckedCreateWithoutZoneInput> | Prisma.TechnicianCreateWithoutZoneInput[] | Prisma.TechnicianUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.TechnicianCreateOrConnectWithoutZoneInput | Prisma.TechnicianCreateOrConnectWithoutZoneInput[]
+  createMany?: Prisma.TechnicianCreateManyZoneInputEnvelope
+  connect?: Prisma.TechnicianWhereUniqueInput | Prisma.TechnicianWhereUniqueInput[]
+}
+
+export type TechnicianUncheckedCreateNestedManyWithoutZoneInput = {
+  create?: Prisma.XOR<Prisma.TechnicianCreateWithoutZoneInput, Prisma.TechnicianUncheckedCreateWithoutZoneInput> | Prisma.TechnicianCreateWithoutZoneInput[] | Prisma.TechnicianUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.TechnicianCreateOrConnectWithoutZoneInput | Prisma.TechnicianCreateOrConnectWithoutZoneInput[]
+  createMany?: Prisma.TechnicianCreateManyZoneInputEnvelope
+  connect?: Prisma.TechnicianWhereUniqueInput | Prisma.TechnicianWhereUniqueInput[]
+}
+
+export type TechnicianUpdateManyWithoutZoneNestedInput = {
+  create?: Prisma.XOR<Prisma.TechnicianCreateWithoutZoneInput, Prisma.TechnicianUncheckedCreateWithoutZoneInput> | Prisma.TechnicianCreateWithoutZoneInput[] | Prisma.TechnicianUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.TechnicianCreateOrConnectWithoutZoneInput | Prisma.TechnicianCreateOrConnectWithoutZoneInput[]
+  upsert?: Prisma.TechnicianUpsertWithWhereUniqueWithoutZoneInput | Prisma.TechnicianUpsertWithWhereUniqueWithoutZoneInput[]
+  createMany?: Prisma.TechnicianCreateManyZoneInputEnvelope
+  set?: Prisma.TechnicianWhereUniqueInput | Prisma.TechnicianWhereUniqueInput[]
+  disconnect?: Prisma.TechnicianWhereUniqueInput | Prisma.TechnicianWhereUniqueInput[]
+  delete?: Prisma.TechnicianWhereUniqueInput | Prisma.TechnicianWhereUniqueInput[]
+  connect?: Prisma.TechnicianWhereUniqueInput | Prisma.TechnicianWhereUniqueInput[]
+  update?: Prisma.TechnicianUpdateWithWhereUniqueWithoutZoneInput | Prisma.TechnicianUpdateWithWhereUniqueWithoutZoneInput[]
+  updateMany?: Prisma.TechnicianUpdateManyWithWhereWithoutZoneInput | Prisma.TechnicianUpdateManyWithWhereWithoutZoneInput[]
+  deleteMany?: Prisma.TechnicianScalarWhereInput | Prisma.TechnicianScalarWhereInput[]
+}
+
+export type TechnicianUncheckedUpdateManyWithoutZoneNestedInput = {
+  create?: Prisma.XOR<Prisma.TechnicianCreateWithoutZoneInput, Prisma.TechnicianUncheckedCreateWithoutZoneInput> | Prisma.TechnicianCreateWithoutZoneInput[] | Prisma.TechnicianUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.TechnicianCreateOrConnectWithoutZoneInput | Prisma.TechnicianCreateOrConnectWithoutZoneInput[]
+  upsert?: Prisma.TechnicianUpsertWithWhereUniqueWithoutZoneInput | Prisma.TechnicianUpsertWithWhereUniqueWithoutZoneInput[]
+  createMany?: Prisma.TechnicianCreateManyZoneInputEnvelope
+  set?: Prisma.TechnicianWhereUniqueInput | Prisma.TechnicianWhereUniqueInput[]
+  disconnect?: Prisma.TechnicianWhereUniqueInput | Prisma.TechnicianWhereUniqueInput[]
+  delete?: Prisma.TechnicianWhereUniqueInput | Prisma.TechnicianWhereUniqueInput[]
+  connect?: Prisma.TechnicianWhereUniqueInput | Prisma.TechnicianWhereUniqueInput[]
+  update?: Prisma.TechnicianUpdateWithWhereUniqueWithoutZoneInput | Prisma.TechnicianUpdateWithWhereUniqueWithoutZoneInput[]
+  updateMany?: Prisma.TechnicianUpdateManyWithWhereWithoutZoneInput | Prisma.TechnicianUpdateManyWithWhereWithoutZoneInput[]
+  deleteMany?: Prisma.TechnicianScalarWhereInput | Prisma.TechnicianScalarWhereInput[]
 }
 
 export type TechnicianCreatespecializationInput = {
@@ -506,26 +598,166 @@ export type TechnicianUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.TechnicianScalarWhereInput | Prisma.TechnicianScalarWhereInput[]
 }
 
-export type TechnicianCreateWithoutUserInput = {
+export type TechnicianCreateWithoutAssignmentInput = {
   id?: string
   experienceYears: number
-  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
   address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
+  status?: $Enums.Status
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutTechnicianInput
+  zone: Prisma.ZoneCreateNestedOneWithoutTechnicianInput
+}
+
+export type TechnicianUncheckedCreateWithoutAssignmentInput = {
+  id?: string
+  userId: string
+  experienceYears: number
+  address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
+  zoneId: string
   status?: $Enums.Status
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type TechnicianUncheckedCreateWithoutUserInput = {
+export type TechnicianCreateOrConnectWithoutAssignmentInput = {
+  where: Prisma.TechnicianWhereUniqueInput
+  create: Prisma.XOR<Prisma.TechnicianCreateWithoutAssignmentInput, Prisma.TechnicianUncheckedCreateWithoutAssignmentInput>
+}
+
+export type TechnicianUpsertWithoutAssignmentInput = {
+  update: Prisma.XOR<Prisma.TechnicianUpdateWithoutAssignmentInput, Prisma.TechnicianUncheckedUpdateWithoutAssignmentInput>
+  create: Prisma.XOR<Prisma.TechnicianCreateWithoutAssignmentInput, Prisma.TechnicianUncheckedCreateWithoutAssignmentInput>
+  where?: Prisma.TechnicianWhereInput
+}
+
+export type TechnicianUpdateToOneWithWhereWithoutAssignmentInput = {
+  where?: Prisma.TechnicianWhereInput
+  data: Prisma.XOR<Prisma.TechnicianUpdateWithoutAssignmentInput, Prisma.TechnicianUncheckedUpdateWithoutAssignmentInput>
+}
+
+export type TechnicianUpdateWithoutAssignmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutTechnicianNestedInput
+  zone?: Prisma.ZoneUpdateOneRequiredWithoutTechnicianNestedInput
+}
+
+export type TechnicianUncheckedUpdateWithoutAssignmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type TechnicianCreateWithoutZoneInput = {
   id?: string
   experienceYears: number
-  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
   address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
   status?: $Enums.Status
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutTechnicianInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutTechnicianInput
+}
+
+export type TechnicianUncheckedCreateWithoutZoneInput = {
+  id?: string
+  userId: string
+  experienceYears: number
+  address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
+  status?: $Enums.Status
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutTechnicianInput
+}
+
+export type TechnicianCreateOrConnectWithoutZoneInput = {
+  where: Prisma.TechnicianWhereUniqueInput
+  create: Prisma.XOR<Prisma.TechnicianCreateWithoutZoneInput, Prisma.TechnicianUncheckedCreateWithoutZoneInput>
+}
+
+export type TechnicianCreateManyZoneInputEnvelope = {
+  data: Prisma.TechnicianCreateManyZoneInput | Prisma.TechnicianCreateManyZoneInput[]
+  skipDuplicates?: boolean
+}
+
+export type TechnicianUpsertWithWhereUniqueWithoutZoneInput = {
+  where: Prisma.TechnicianWhereUniqueInput
+  update: Prisma.XOR<Prisma.TechnicianUpdateWithoutZoneInput, Prisma.TechnicianUncheckedUpdateWithoutZoneInput>
+  create: Prisma.XOR<Prisma.TechnicianCreateWithoutZoneInput, Prisma.TechnicianUncheckedCreateWithoutZoneInput>
+}
+
+export type TechnicianUpdateWithWhereUniqueWithoutZoneInput = {
+  where: Prisma.TechnicianWhereUniqueInput
+  data: Prisma.XOR<Prisma.TechnicianUpdateWithoutZoneInput, Prisma.TechnicianUncheckedUpdateWithoutZoneInput>
+}
+
+export type TechnicianUpdateManyWithWhereWithoutZoneInput = {
+  where: Prisma.TechnicianScalarWhereInput
+  data: Prisma.XOR<Prisma.TechnicianUpdateManyMutationInput, Prisma.TechnicianUncheckedUpdateManyWithoutZoneInput>
+}
+
+export type TechnicianScalarWhereInput = {
+  AND?: Prisma.TechnicianScalarWhereInput | Prisma.TechnicianScalarWhereInput[]
+  OR?: Prisma.TechnicianScalarWhereInput[]
+  NOT?: Prisma.TechnicianScalarWhereInput | Prisma.TechnicianScalarWhereInput[]
+  id?: Prisma.UuidFilter<"Technician"> | string
+  userId?: Prisma.UuidFilter<"Technician"> | string
+  experienceYears?: Prisma.IntFilter<"Technician"> | number
+  address?: Prisma.StringNullableFilter<"Technician"> | string | null
+  specialization?: Prisma.StringNullableListFilter<"Technician">
+  zoneId?: Prisma.UuidFilter<"Technician"> | string
+  status?: Prisma.EnumStatusFilter<"Technician"> | $Enums.Status
+  isActive?: Prisma.BoolFilter<"Technician"> | boolean
+  createdAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
+}
+
+export type TechnicianCreateWithoutUserInput = {
+  id?: string
+  experienceYears: number
+  address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
+  status?: $Enums.Status
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  zone: Prisma.ZoneCreateNestedOneWithoutTechnicianInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutTechnicianInput
+}
+
+export type TechnicianUncheckedCreateWithoutUserInput = {
+  id?: string
+  experienceYears: number
+  address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
+  zoneId: string
+  status?: $Enums.Status
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutTechnicianInput
 }
 
 export type TechnicianCreateOrConnectWithoutUserInput = {
@@ -554,26 +786,62 @@ export type TechnicianUpdateManyWithWhereWithoutUserInput = {
   data: Prisma.XOR<Prisma.TechnicianUpdateManyMutationInput, Prisma.TechnicianUncheckedUpdateManyWithoutUserInput>
 }
 
-export type TechnicianScalarWhereInput = {
-  AND?: Prisma.TechnicianScalarWhereInput | Prisma.TechnicianScalarWhereInput[]
-  OR?: Prisma.TechnicianScalarWhereInput[]
-  NOT?: Prisma.TechnicianScalarWhereInput | Prisma.TechnicianScalarWhereInput[]
-  id?: Prisma.UuidFilter<"Technician"> | string
-  userId?: Prisma.UuidFilter<"Technician"> | string
-  experienceYears?: Prisma.IntFilter<"Technician"> | number
-  specialization?: Prisma.StringNullableListFilter<"Technician">
-  address?: Prisma.StringNullableFilter<"Technician"> | string | null
-  status?: Prisma.EnumStatusFilter<"Technician"> | $Enums.Status
-  isActive?: Prisma.BoolFilter<"Technician"> | boolean
-  createdAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
-  updatedAt?: Prisma.DateTimeFilter<"Technician"> | Date | string
+export type TechnicianCreateManyZoneInput = {
+  id?: string
+  userId: string
+  experienceYears: number
+  address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
+  status?: $Enums.Status
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type TechnicianUpdateWithoutZoneInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutTechnicianNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutTechnicianNestedInput
+}
+
+export type TechnicianUncheckedUpdateWithoutZoneInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutTechnicianNestedInput
+}
+
+export type TechnicianUncheckedUpdateManyWithoutZoneInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TechnicianCreateManyUserInput = {
   id?: string
   experienceYears: number
-  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
   address?: string | null
+  specialization?: Prisma.TechnicianCreatespecializationInput | string[]
+  zoneId: string
   status?: $Enums.Status
   isActive?: boolean
   createdAt?: Date | string
@@ -583,111 +851,162 @@ export type TechnicianCreateManyUserInput = {
 export type TechnicianUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
-  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  zone?: Prisma.ZoneUpdateOneRequiredWithoutTechnicianNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutTechnicianNestedInput
 }
 
 export type TechnicianUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
-  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutTechnicianNestedInput
 }
 
 export type TechnicianUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   experienceYears?: Prisma.IntFieldUpdateOperationsInput | number
-  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.TechnicianUpdatespecializationInput | string[]
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type TechnicianCountOutputType
+ */
+
+export type TechnicianCountOutputType = {
+  assignment: number
+}
+
+export type TechnicianCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignment?: boolean | TechnicianCountOutputTypeCountAssignmentArgs
+}
+
+/**
+ * TechnicianCountOutputType without action
+ */
+export type TechnicianCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TechnicianCountOutputType
+   */
+  select?: Prisma.TechnicianCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TechnicianCountOutputType without action
+ */
+export type TechnicianCountOutputTypeCountAssignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssignmentWhereInput
+}
 
 
 export type TechnicianSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   experienceYears?: boolean
-  specialization?: boolean
   address?: boolean
+  specialization?: boolean
+  zoneId?: boolean
   status?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  zone?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
+  assignment?: boolean | Prisma.Technician$assignmentArgs<ExtArgs>
+  _count?: boolean | Prisma.TechnicianCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["technician"]>
 
 export type TechnicianSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   experienceYears?: boolean
-  specialization?: boolean
   address?: boolean
+  specialization?: boolean
+  zoneId?: boolean
   status?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  zone?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["technician"]>
 
 export type TechnicianSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   experienceYears?: boolean
-  specialization?: boolean
   address?: boolean
+  specialization?: boolean
+  zoneId?: boolean
   status?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  zone?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["technician"]>
 
 export type TechnicianSelectScalar = {
   id?: boolean
   userId?: boolean
   experienceYears?: boolean
-  specialization?: boolean
   address?: boolean
+  specialization?: boolean
+  zoneId?: boolean
   status?: boolean
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TechnicianOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "experienceYears" | "specialization" | "address" | "status" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["technician"]>
+export type TechnicianOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "experienceYears" | "address" | "specialization" | "zoneId" | "status" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["technician"]>
 export type TechnicianInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  zone?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
+  assignment?: boolean | Prisma.Technician$assignmentArgs<ExtArgs>
+  _count?: boolean | Prisma.TechnicianCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TechnicianIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  zone?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
 }
 export type TechnicianIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  zone?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
 }
 
 export type $TechnicianPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Technician"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    zone: Prisma.$ZonePayload<ExtArgs>
+    assignment: Prisma.$AssignmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
     experienceYears: number
-    specialization: string[]
     address: string | null
+    specialization: string[]
+    zoneId: string
     status: $Enums.Status
     isActive: boolean
     createdAt: Date
@@ -1087,6 +1406,8 @@ readonly fields: TechnicianFieldRefs;
 export interface Prisma__TechnicianClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  zone<T extends Prisma.ZoneDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ZoneDefaultArgs<ExtArgs>>): Prisma.Prisma__ZoneClient<runtime.Types.Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  assignment<T extends Prisma.Technician$assignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Technician$assignmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1119,8 +1440,9 @@ export interface TechnicianFieldRefs {
   readonly id: Prisma.FieldRef<"Technician", 'String'>
   readonly userId: Prisma.FieldRef<"Technician", 'String'>
   readonly experienceYears: Prisma.FieldRef<"Technician", 'Int'>
-  readonly specialization: Prisma.FieldRef<"Technician", 'String[]'>
   readonly address: Prisma.FieldRef<"Technician", 'String'>
+  readonly specialization: Prisma.FieldRef<"Technician", 'String[]'>
+  readonly zoneId: Prisma.FieldRef<"Technician", 'String'>
   readonly status: Prisma.FieldRef<"Technician", 'Status'>
   readonly isActive: Prisma.FieldRef<"Technician", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Technician", 'DateTime'>
@@ -1523,6 +1845,30 @@ export type TechnicianDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many Technicians to delete.
    */
   limit?: number
+}
+
+/**
+ * Technician.assignment
+ */
+export type Technician$assignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Assignment
+   */
+  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Assignment
+   */
+  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  where?: Prisma.AssignmentWhereInput
+  orderBy?: Prisma.AssignmentOrderByWithRelationInput | Prisma.AssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.AssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
 }
 
 /**

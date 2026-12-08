@@ -3,15 +3,15 @@ model Department {
   name        String   @unique
   code        String   @unique
   description String?
-  email       String?
-  phone       String?
+  departmentHeadId String? @unique @db.Uuid 
   isActive    Boolean  @default(true)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   memberships DepartmentMembership[]
+  departmentHead User?   @relation(fields: [departmentHeadId], references: [id])
   categories  Category[]
-  complaints Complaint[]
+  assignment Assignment[]
 
   @@index([isActive])
 

@@ -26,46 +26,82 @@ export type AggregateAssignment = {
 
 export type AssignmentMinAggregateOutputType = {
   id: string | null
-  compaintId: string | null
+  complaintId: string | null
+  departmentId: string | null
+  categoryId: string | null
+  zoneId: string | null
+  departmentMemberId: string | null
   technicianId: string | null
-  workStatus: $Enums.AssignmentStatus | null
+  workStatus: $Enums.WorkStatus | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type AssignmentMaxAggregateOutputType = {
   id: string | null
-  compaintId: string | null
+  complaintId: string | null
+  departmentId: string | null
+  categoryId: string | null
+  zoneId: string | null
+  departmentMemberId: string | null
   technicianId: string | null
-  workStatus: $Enums.AssignmentStatus | null
+  workStatus: $Enums.WorkStatus | null
+  createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type AssignmentCountAggregateOutputType = {
   id: number
-  compaintId: number
+  complaintId: number
+  departmentId: number
+  categoryId: number
+  zoneId: number
+  departmentMemberId: number
   technicianId: number
   workStatus: number
+  createdAt: number
+  updatedAt: number
   _all: number
 }
 
 
 export type AssignmentMinAggregateInputType = {
   id?: true
-  compaintId?: true
+  complaintId?: true
+  departmentId?: true
+  categoryId?: true
+  zoneId?: true
+  departmentMemberId?: true
   technicianId?: true
   workStatus?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type AssignmentMaxAggregateInputType = {
   id?: true
-  compaintId?: true
+  complaintId?: true
+  departmentId?: true
+  categoryId?: true
+  zoneId?: true
+  departmentMemberId?: true
   technicianId?: true
   workStatus?: true
+  createdAt?: true
+  updatedAt?: true
 }
 
 export type AssignmentCountAggregateInputType = {
   id?: true
-  compaintId?: true
+  complaintId?: true
+  departmentId?: true
+  categoryId?: true
+  zoneId?: true
+  departmentMemberId?: true
   technicianId?: true
   workStatus?: true
+  createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -143,9 +179,15 @@ export type AssignmentGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 
 export type AssignmentGroupByOutputType = {
   id: string
-  compaintId: string
+  complaintId: string
+  departmentId: string
+  categoryId: string
+  zoneId: string
+  departmentMemberId: string
   technicianId: string
-  workStatus: $Enums.AssignmentStatus
+  workStatus: $Enums.WorkStatus
+  createdAt: Date
+  updatedAt: Date
   _count: AssignmentCountAggregateOutputType | null
   _min: AssignmentMinAggregateOutputType | null
   _max: AssignmentMaxAggregateOutputType | null
@@ -170,17 +212,41 @@ export type AssignmentWhereInput = {
   AND?: Prisma.AssignmentWhereInput | Prisma.AssignmentWhereInput[]
   OR?: Prisma.AssignmentWhereInput[]
   NOT?: Prisma.AssignmentWhereInput | Prisma.AssignmentWhereInput[]
-  id?: Prisma.StringFilter<"Assignment"> | string
-  compaintId?: Prisma.StringFilter<"Assignment"> | string
-  technicianId?: Prisma.StringFilter<"Assignment"> | string
-  workStatus?: Prisma.EnumAssignmentStatusFilter<"Assignment"> | $Enums.AssignmentStatus
+  id?: Prisma.UuidFilter<"Assignment"> | string
+  complaintId?: Prisma.UuidFilter<"Assignment"> | string
+  departmentId?: Prisma.UuidFilter<"Assignment"> | string
+  categoryId?: Prisma.UuidFilter<"Assignment"> | string
+  zoneId?: Prisma.UuidFilter<"Assignment"> | string
+  departmentMemberId?: Prisma.UuidFilter<"Assignment"> | string
+  technicianId?: Prisma.UuidFilter<"Assignment"> | string
+  workStatus?: Prisma.EnumWorkStatusFilter<"Assignment"> | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
+  complaint?: Prisma.XOR<Prisma.ComplaintScalarRelationFilter, Prisma.ComplaintWhereInput>
+  department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
+  category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  location?: Prisma.XOR<Prisma.ZoneScalarRelationFilter, Prisma.ZoneWhereInput>
+  departmentMember?: Prisma.XOR<Prisma.DepartmentMembershipScalarRelationFilter, Prisma.DepartmentMembershipWhereInput>
+  technician?: Prisma.XOR<Prisma.TechnicianScalarRelationFilter, Prisma.TechnicianWhereInput>
 }
 
 export type AssignmentOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  compaintId?: Prisma.SortOrder
+  complaintId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  departmentMemberId?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   workStatus?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  complaint?: Prisma.ComplaintOrderByWithRelationInput
+  department?: Prisma.DepartmentOrderByWithRelationInput
+  category?: Prisma.CategoryOrderByWithRelationInput
+  location?: Prisma.ZoneOrderByWithRelationInput
+  departmentMember?: Prisma.DepartmentMembershipOrderByWithRelationInput
+  technician?: Prisma.TechnicianOrderByWithRelationInput
 }
 
 export type AssignmentWhereUniqueInput = Prisma.AtLeast<{
@@ -188,16 +254,34 @@ export type AssignmentWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AssignmentWhereInput | Prisma.AssignmentWhereInput[]
   OR?: Prisma.AssignmentWhereInput[]
   NOT?: Prisma.AssignmentWhereInput | Prisma.AssignmentWhereInput[]
-  compaintId?: Prisma.StringFilter<"Assignment"> | string
-  technicianId?: Prisma.StringFilter<"Assignment"> | string
-  workStatus?: Prisma.EnumAssignmentStatusFilter<"Assignment"> | $Enums.AssignmentStatus
+  complaintId?: Prisma.UuidFilter<"Assignment"> | string
+  departmentId?: Prisma.UuidFilter<"Assignment"> | string
+  categoryId?: Prisma.UuidFilter<"Assignment"> | string
+  zoneId?: Prisma.UuidFilter<"Assignment"> | string
+  departmentMemberId?: Prisma.UuidFilter<"Assignment"> | string
+  technicianId?: Prisma.UuidFilter<"Assignment"> | string
+  workStatus?: Prisma.EnumWorkStatusFilter<"Assignment"> | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
+  complaint?: Prisma.XOR<Prisma.ComplaintScalarRelationFilter, Prisma.ComplaintWhereInput>
+  department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
+  category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  location?: Prisma.XOR<Prisma.ZoneScalarRelationFilter, Prisma.ZoneWhereInput>
+  departmentMember?: Prisma.XOR<Prisma.DepartmentMembershipScalarRelationFilter, Prisma.DepartmentMembershipWhereInput>
+  technician?: Prisma.XOR<Prisma.TechnicianScalarRelationFilter, Prisma.TechnicianWhereInput>
 }, "id">
 
 export type AssignmentOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  compaintId?: Prisma.SortOrder
+  complaintId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  departmentMemberId?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   workStatus?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.AssignmentCountOrderByAggregateInput
   _max?: Prisma.AssignmentMaxOrderByAggregateInput
   _min?: Prisma.AssignmentMinOrderByAggregateInput
@@ -207,126 +291,1131 @@ export type AssignmentScalarWhereWithAggregatesInput = {
   AND?: Prisma.AssignmentScalarWhereWithAggregatesInput | Prisma.AssignmentScalarWhereWithAggregatesInput[]
   OR?: Prisma.AssignmentScalarWhereWithAggregatesInput[]
   NOT?: Prisma.AssignmentScalarWhereWithAggregatesInput | Prisma.AssignmentScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"Assignment"> | string
-  compaintId?: Prisma.StringWithAggregatesFilter<"Assignment"> | string
-  technicianId?: Prisma.StringWithAggregatesFilter<"Assignment"> | string
-  workStatus?: Prisma.EnumAssignmentStatusWithAggregatesFilter<"Assignment"> | $Enums.AssignmentStatus
+  id?: Prisma.UuidWithAggregatesFilter<"Assignment"> | string
+  complaintId?: Prisma.UuidWithAggregatesFilter<"Assignment"> | string
+  departmentId?: Prisma.UuidWithAggregatesFilter<"Assignment"> | string
+  categoryId?: Prisma.UuidWithAggregatesFilter<"Assignment"> | string
+  zoneId?: Prisma.UuidWithAggregatesFilter<"Assignment"> | string
+  departmentMemberId?: Prisma.UuidWithAggregatesFilter<"Assignment"> | string
+  technicianId?: Prisma.UuidWithAggregatesFilter<"Assignment"> | string
+  workStatus?: Prisma.EnumWorkStatusWithAggregatesFilter<"Assignment"> | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeWithAggregatesFilter<"Assignment"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Assignment"> | Date | string
 }
 
 export type AssignmentCreateInput = {
   id?: string
-  compaintId: string
-  technicianId: string
-  workStatus?: $Enums.AssignmentStatus
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  complaint: Prisma.ComplaintCreateNestedOneWithoutAssignmentInput
+  department: Prisma.DepartmentCreateNestedOneWithoutAssignmentInput
+  category: Prisma.CategoryCreateNestedOneWithoutAssignmentInput
+  location: Prisma.ZoneCreateNestedOneWithoutAssignmentInput
+  departmentMember: Prisma.DepartmentMembershipCreateNestedOneWithoutAssignmentInput
+  technician: Prisma.TechnicianCreateNestedOneWithoutAssignmentInput
 }
 
 export type AssignmentUncheckedCreateInput = {
   id?: string
-  compaintId: string
+  complaintId: string
+  departmentId: string
+  categoryId: string
+  zoneId: string
+  departmentMemberId: string
   technicianId: string
-  workStatus?: $Enums.AssignmentStatus
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AssignmentUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  compaintId?: Prisma.StringFieldUpdateOperationsInput | string
-  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
-  workStatus?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  complaint?: Prisma.ComplaintUpdateOneRequiredWithoutAssignmentNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutAssignmentNestedInput
+  category?: Prisma.CategoryUpdateOneRequiredWithoutAssignmentNestedInput
+  location?: Prisma.ZoneUpdateOneRequiredWithoutAssignmentNestedInput
+  departmentMember?: Prisma.DepartmentMembershipUpdateOneRequiredWithoutAssignmentNestedInput
+  technician?: Prisma.TechnicianUpdateOneRequiredWithoutAssignmentNestedInput
 }
 
 export type AssignmentUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  compaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
   technicianId?: Prisma.StringFieldUpdateOperationsInput | string
-  workStatus?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AssignmentCreateManyInput = {
   id?: string
-  compaintId: string
+  complaintId: string
+  departmentId: string
+  categoryId: string
+  zoneId: string
+  departmentMemberId: string
   technicianId: string
-  workStatus?: $Enums.AssignmentStatus
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type AssignmentUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  compaintId?: Prisma.StringFieldUpdateOperationsInput | string
-  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
-  workStatus?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type AssignmentUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  compaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
   technicianId?: Prisma.StringFieldUpdateOperationsInput | string
-  workStatus?: Prisma.EnumAssignmentStatusFieldUpdateOperationsInput | $Enums.AssignmentStatus
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentListRelationFilter = {
+  every?: Prisma.AssignmentWhereInput
+  some?: Prisma.AssignmentWhereInput
+  none?: Prisma.AssignmentWhereInput
+}
+
+export type AssignmentOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type AssignmentCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  compaintId?: Prisma.SortOrder
+  complaintId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  departmentMemberId?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   workStatus?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AssignmentMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  compaintId?: Prisma.SortOrder
+  complaintId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  departmentMemberId?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   workStatus?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type AssignmentMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
-  compaintId?: Prisma.SortOrder
+  complaintId?: Prisma.SortOrder
+  departmentId?: Prisma.SortOrder
+  categoryId?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
+  departmentMemberId?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   workStatus?: Prisma.SortOrder
+  createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
-export type EnumAssignmentStatusFieldUpdateOperationsInput = {
-  set?: $Enums.AssignmentStatus
+export type AssignmentCreateNestedManyWithoutComplaintInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutComplaintInput, Prisma.AssignmentUncheckedCreateWithoutComplaintInput> | Prisma.AssignmentCreateWithoutComplaintInput[] | Prisma.AssignmentUncheckedCreateWithoutComplaintInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutComplaintInput | Prisma.AssignmentCreateOrConnectWithoutComplaintInput[]
+  createMany?: Prisma.AssignmentCreateManyComplaintInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUncheckedCreateNestedManyWithoutComplaintInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutComplaintInput, Prisma.AssignmentUncheckedCreateWithoutComplaintInput> | Prisma.AssignmentCreateWithoutComplaintInput[] | Prisma.AssignmentUncheckedCreateWithoutComplaintInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutComplaintInput | Prisma.AssignmentCreateOrConnectWithoutComplaintInput[]
+  createMany?: Prisma.AssignmentCreateManyComplaintInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUpdateManyWithoutComplaintNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutComplaintInput, Prisma.AssignmentUncheckedCreateWithoutComplaintInput> | Prisma.AssignmentCreateWithoutComplaintInput[] | Prisma.AssignmentUncheckedCreateWithoutComplaintInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutComplaintInput | Prisma.AssignmentCreateOrConnectWithoutComplaintInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutComplaintInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutComplaintInput[]
+  createMany?: Prisma.AssignmentCreateManyComplaintInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutComplaintInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutComplaintInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutComplaintInput | Prisma.AssignmentUpdateManyWithWhereWithoutComplaintInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentUncheckedUpdateManyWithoutComplaintNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutComplaintInput, Prisma.AssignmentUncheckedCreateWithoutComplaintInput> | Prisma.AssignmentCreateWithoutComplaintInput[] | Prisma.AssignmentUncheckedCreateWithoutComplaintInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutComplaintInput | Prisma.AssignmentCreateOrConnectWithoutComplaintInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutComplaintInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutComplaintInput[]
+  createMany?: Prisma.AssignmentCreateManyComplaintInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutComplaintInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutComplaintInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutComplaintInput | Prisma.AssignmentUpdateManyWithWhereWithoutComplaintInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentCreateNestedManyWithoutDepartmentMemberInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentMemberInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentMemberInput> | Prisma.AssignmentCreateWithoutDepartmentMemberInput[] | Prisma.AssignmentUncheckedCreateWithoutDepartmentMemberInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutDepartmentMemberInput | Prisma.AssignmentCreateOrConnectWithoutDepartmentMemberInput[]
+  createMany?: Prisma.AssignmentCreateManyDepartmentMemberInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUncheckedCreateNestedManyWithoutDepartmentMemberInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentMemberInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentMemberInput> | Prisma.AssignmentCreateWithoutDepartmentMemberInput[] | Prisma.AssignmentUncheckedCreateWithoutDepartmentMemberInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutDepartmentMemberInput | Prisma.AssignmentCreateOrConnectWithoutDepartmentMemberInput[]
+  createMany?: Prisma.AssignmentCreateManyDepartmentMemberInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUpdateManyWithoutDepartmentMemberNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentMemberInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentMemberInput> | Prisma.AssignmentCreateWithoutDepartmentMemberInput[] | Prisma.AssignmentUncheckedCreateWithoutDepartmentMemberInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutDepartmentMemberInput | Prisma.AssignmentCreateOrConnectWithoutDepartmentMemberInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutDepartmentMemberInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutDepartmentMemberInput[]
+  createMany?: Prisma.AssignmentCreateManyDepartmentMemberInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutDepartmentMemberInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutDepartmentMemberInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutDepartmentMemberInput | Prisma.AssignmentUpdateManyWithWhereWithoutDepartmentMemberInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentUncheckedUpdateManyWithoutDepartmentMemberNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentMemberInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentMemberInput> | Prisma.AssignmentCreateWithoutDepartmentMemberInput[] | Prisma.AssignmentUncheckedCreateWithoutDepartmentMemberInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutDepartmentMemberInput | Prisma.AssignmentCreateOrConnectWithoutDepartmentMemberInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutDepartmentMemberInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutDepartmentMemberInput[]
+  createMany?: Prisma.AssignmentCreateManyDepartmentMemberInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutDepartmentMemberInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutDepartmentMemberInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutDepartmentMemberInput | Prisma.AssignmentUpdateManyWithWhereWithoutDepartmentMemberInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentCreateNestedManyWithoutDepartmentInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentInput> | Prisma.AssignmentCreateWithoutDepartmentInput[] | Prisma.AssignmentUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutDepartmentInput | Prisma.AssignmentCreateOrConnectWithoutDepartmentInput[]
+  createMany?: Prisma.AssignmentCreateManyDepartmentInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUncheckedCreateNestedManyWithoutDepartmentInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentInput> | Prisma.AssignmentCreateWithoutDepartmentInput[] | Prisma.AssignmentUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutDepartmentInput | Prisma.AssignmentCreateOrConnectWithoutDepartmentInput[]
+  createMany?: Prisma.AssignmentCreateManyDepartmentInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUpdateManyWithoutDepartmentNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentInput> | Prisma.AssignmentCreateWithoutDepartmentInput[] | Prisma.AssignmentUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutDepartmentInput | Prisma.AssignmentCreateOrConnectWithoutDepartmentInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutDepartmentInput[]
+  createMany?: Prisma.AssignmentCreateManyDepartmentInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutDepartmentInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutDepartmentInput | Prisma.AssignmentUpdateManyWithWhereWithoutDepartmentInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentUncheckedUpdateManyWithoutDepartmentNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentInput> | Prisma.AssignmentCreateWithoutDepartmentInput[] | Prisma.AssignmentUncheckedCreateWithoutDepartmentInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutDepartmentInput | Prisma.AssignmentCreateOrConnectWithoutDepartmentInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutDepartmentInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutDepartmentInput[]
+  createMany?: Prisma.AssignmentCreateManyDepartmentInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutDepartmentInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutDepartmentInput | Prisma.AssignmentUpdateManyWithWhereWithoutDepartmentInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type EnumWorkStatusFieldUpdateOperationsInput = {
+  set?: $Enums.WorkStatus
+}
+
+export type AssignmentCreateNestedManyWithoutCategoryInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutCategoryInput, Prisma.AssignmentUncheckedCreateWithoutCategoryInput> | Prisma.AssignmentCreateWithoutCategoryInput[] | Prisma.AssignmentUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutCategoryInput | Prisma.AssignmentCreateOrConnectWithoutCategoryInput[]
+  createMany?: Prisma.AssignmentCreateManyCategoryInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUncheckedCreateNestedManyWithoutCategoryInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutCategoryInput, Prisma.AssignmentUncheckedCreateWithoutCategoryInput> | Prisma.AssignmentCreateWithoutCategoryInput[] | Prisma.AssignmentUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutCategoryInput | Prisma.AssignmentCreateOrConnectWithoutCategoryInput[]
+  createMany?: Prisma.AssignmentCreateManyCategoryInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUpdateManyWithoutCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutCategoryInput, Prisma.AssignmentUncheckedCreateWithoutCategoryInput> | Prisma.AssignmentCreateWithoutCategoryInput[] | Prisma.AssignmentUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutCategoryInput | Prisma.AssignmentCreateOrConnectWithoutCategoryInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutCategoryInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutCategoryInput[]
+  createMany?: Prisma.AssignmentCreateManyCategoryInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutCategoryInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutCategoryInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutCategoryInput | Prisma.AssignmentUpdateManyWithWhereWithoutCategoryInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentUncheckedUpdateManyWithoutCategoryNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutCategoryInput, Prisma.AssignmentUncheckedCreateWithoutCategoryInput> | Prisma.AssignmentCreateWithoutCategoryInput[] | Prisma.AssignmentUncheckedCreateWithoutCategoryInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutCategoryInput | Prisma.AssignmentCreateOrConnectWithoutCategoryInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutCategoryInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutCategoryInput[]
+  createMany?: Prisma.AssignmentCreateManyCategoryInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutCategoryInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutCategoryInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutCategoryInput | Prisma.AssignmentUpdateManyWithWhereWithoutCategoryInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentCreateNestedManyWithoutLocationInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutLocationInput, Prisma.AssignmentUncheckedCreateWithoutLocationInput> | Prisma.AssignmentCreateWithoutLocationInput[] | Prisma.AssignmentUncheckedCreateWithoutLocationInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutLocationInput | Prisma.AssignmentCreateOrConnectWithoutLocationInput[]
+  createMany?: Prisma.AssignmentCreateManyLocationInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUncheckedCreateNestedManyWithoutLocationInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutLocationInput, Prisma.AssignmentUncheckedCreateWithoutLocationInput> | Prisma.AssignmentCreateWithoutLocationInput[] | Prisma.AssignmentUncheckedCreateWithoutLocationInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutLocationInput | Prisma.AssignmentCreateOrConnectWithoutLocationInput[]
+  createMany?: Prisma.AssignmentCreateManyLocationInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUpdateManyWithoutLocationNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutLocationInput, Prisma.AssignmentUncheckedCreateWithoutLocationInput> | Prisma.AssignmentCreateWithoutLocationInput[] | Prisma.AssignmentUncheckedCreateWithoutLocationInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutLocationInput | Prisma.AssignmentCreateOrConnectWithoutLocationInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutLocationInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutLocationInput[]
+  createMany?: Prisma.AssignmentCreateManyLocationInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutLocationInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutLocationInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutLocationInput | Prisma.AssignmentUpdateManyWithWhereWithoutLocationInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentUncheckedUpdateManyWithoutLocationNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutLocationInput, Prisma.AssignmentUncheckedCreateWithoutLocationInput> | Prisma.AssignmentCreateWithoutLocationInput[] | Prisma.AssignmentUncheckedCreateWithoutLocationInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutLocationInput | Prisma.AssignmentCreateOrConnectWithoutLocationInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutLocationInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutLocationInput[]
+  createMany?: Prisma.AssignmentCreateManyLocationInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutLocationInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutLocationInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutLocationInput | Prisma.AssignmentUpdateManyWithWhereWithoutLocationInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentCreateNestedManyWithoutTechnicianInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutTechnicianInput, Prisma.AssignmentUncheckedCreateWithoutTechnicianInput> | Prisma.AssignmentCreateWithoutTechnicianInput[] | Prisma.AssignmentUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutTechnicianInput | Prisma.AssignmentCreateOrConnectWithoutTechnicianInput[]
+  createMany?: Prisma.AssignmentCreateManyTechnicianInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUncheckedCreateNestedManyWithoutTechnicianInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutTechnicianInput, Prisma.AssignmentUncheckedCreateWithoutTechnicianInput> | Prisma.AssignmentCreateWithoutTechnicianInput[] | Prisma.AssignmentUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutTechnicianInput | Prisma.AssignmentCreateOrConnectWithoutTechnicianInput[]
+  createMany?: Prisma.AssignmentCreateManyTechnicianInputEnvelope
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+}
+
+export type AssignmentUpdateManyWithoutTechnicianNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutTechnicianInput, Prisma.AssignmentUncheckedCreateWithoutTechnicianInput> | Prisma.AssignmentCreateWithoutTechnicianInput[] | Prisma.AssignmentUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutTechnicianInput | Prisma.AssignmentCreateOrConnectWithoutTechnicianInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutTechnicianInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutTechnicianInput[]
+  createMany?: Prisma.AssignmentCreateManyTechnicianInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutTechnicianInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutTechnicianInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutTechnicianInput | Prisma.AssignmentUpdateManyWithWhereWithoutTechnicianInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentUncheckedUpdateManyWithoutTechnicianNestedInput = {
+  create?: Prisma.XOR<Prisma.AssignmentCreateWithoutTechnicianInput, Prisma.AssignmentUncheckedCreateWithoutTechnicianInput> | Prisma.AssignmentCreateWithoutTechnicianInput[] | Prisma.AssignmentUncheckedCreateWithoutTechnicianInput[]
+  connectOrCreate?: Prisma.AssignmentCreateOrConnectWithoutTechnicianInput | Prisma.AssignmentCreateOrConnectWithoutTechnicianInput[]
+  upsert?: Prisma.AssignmentUpsertWithWhereUniqueWithoutTechnicianInput | Prisma.AssignmentUpsertWithWhereUniqueWithoutTechnicianInput[]
+  createMany?: Prisma.AssignmentCreateManyTechnicianInputEnvelope
+  set?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  disconnect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  delete?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  connect?: Prisma.AssignmentWhereUniqueInput | Prisma.AssignmentWhereUniqueInput[]
+  update?: Prisma.AssignmentUpdateWithWhereUniqueWithoutTechnicianInput | Prisma.AssignmentUpdateWithWhereUniqueWithoutTechnicianInput[]
+  updateMany?: Prisma.AssignmentUpdateManyWithWhereWithoutTechnicianInput | Prisma.AssignmentUpdateManyWithWhereWithoutTechnicianInput[]
+  deleteMany?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+}
+
+export type AssignmentCreateWithoutComplaintInput = {
+  id?: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  department: Prisma.DepartmentCreateNestedOneWithoutAssignmentInput
+  category: Prisma.CategoryCreateNestedOneWithoutAssignmentInput
+  location: Prisma.ZoneCreateNestedOneWithoutAssignmentInput
+  departmentMember: Prisma.DepartmentMembershipCreateNestedOneWithoutAssignmentInput
+  technician: Prisma.TechnicianCreateNestedOneWithoutAssignmentInput
+}
+
+export type AssignmentUncheckedCreateWithoutComplaintInput = {
+  id?: string
+  departmentId: string
+  categoryId: string
+  zoneId: string
+  departmentMemberId: string
+  technicianId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentCreateOrConnectWithoutComplaintInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutComplaintInput, Prisma.AssignmentUncheckedCreateWithoutComplaintInput>
+}
+
+export type AssignmentCreateManyComplaintInputEnvelope = {
+  data: Prisma.AssignmentCreateManyComplaintInput | Prisma.AssignmentCreateManyComplaintInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssignmentUpsertWithWhereUniqueWithoutComplaintInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutComplaintInput, Prisma.AssignmentUncheckedUpdateWithoutComplaintInput>
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutComplaintInput, Prisma.AssignmentUncheckedCreateWithoutComplaintInput>
+}
+
+export type AssignmentUpdateWithWhereUniqueWithoutComplaintInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutComplaintInput, Prisma.AssignmentUncheckedUpdateWithoutComplaintInput>
+}
+
+export type AssignmentUpdateManyWithWhereWithoutComplaintInput = {
+  where: Prisma.AssignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateManyMutationInput, Prisma.AssignmentUncheckedUpdateManyWithoutComplaintInput>
+}
+
+export type AssignmentScalarWhereInput = {
+  AND?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+  OR?: Prisma.AssignmentScalarWhereInput[]
+  NOT?: Prisma.AssignmentScalarWhereInput | Prisma.AssignmentScalarWhereInput[]
+  id?: Prisma.UuidFilter<"Assignment"> | string
+  complaintId?: Prisma.UuidFilter<"Assignment"> | string
+  departmentId?: Prisma.UuidFilter<"Assignment"> | string
+  categoryId?: Prisma.UuidFilter<"Assignment"> | string
+  zoneId?: Prisma.UuidFilter<"Assignment"> | string
+  departmentMemberId?: Prisma.UuidFilter<"Assignment"> | string
+  technicianId?: Prisma.UuidFilter<"Assignment"> | string
+  workStatus?: Prisma.EnumWorkStatusFilter<"Assignment"> | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Assignment"> | Date | string
+}
+
+export type AssignmentCreateWithoutDepartmentMemberInput = {
+  id?: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  complaint: Prisma.ComplaintCreateNestedOneWithoutAssignmentInput
+  department: Prisma.DepartmentCreateNestedOneWithoutAssignmentInput
+  category: Prisma.CategoryCreateNestedOneWithoutAssignmentInput
+  location: Prisma.ZoneCreateNestedOneWithoutAssignmentInput
+  technician: Prisma.TechnicianCreateNestedOneWithoutAssignmentInput
+}
+
+export type AssignmentUncheckedCreateWithoutDepartmentMemberInput = {
+  id?: string
+  complaintId: string
+  departmentId: string
+  categoryId: string
+  zoneId: string
+  technicianId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentCreateOrConnectWithoutDepartmentMemberInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentMemberInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentMemberInput>
+}
+
+export type AssignmentCreateManyDepartmentMemberInputEnvelope = {
+  data: Prisma.AssignmentCreateManyDepartmentMemberInput | Prisma.AssignmentCreateManyDepartmentMemberInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssignmentUpsertWithWhereUniqueWithoutDepartmentMemberInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutDepartmentMemberInput, Prisma.AssignmentUncheckedUpdateWithoutDepartmentMemberInput>
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentMemberInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentMemberInput>
+}
+
+export type AssignmentUpdateWithWhereUniqueWithoutDepartmentMemberInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutDepartmentMemberInput, Prisma.AssignmentUncheckedUpdateWithoutDepartmentMemberInput>
+}
+
+export type AssignmentUpdateManyWithWhereWithoutDepartmentMemberInput = {
+  where: Prisma.AssignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateManyMutationInput, Prisma.AssignmentUncheckedUpdateManyWithoutDepartmentMemberInput>
+}
+
+export type AssignmentCreateWithoutDepartmentInput = {
+  id?: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  complaint: Prisma.ComplaintCreateNestedOneWithoutAssignmentInput
+  category: Prisma.CategoryCreateNestedOneWithoutAssignmentInput
+  location: Prisma.ZoneCreateNestedOneWithoutAssignmentInput
+  departmentMember: Prisma.DepartmentMembershipCreateNestedOneWithoutAssignmentInput
+  technician: Prisma.TechnicianCreateNestedOneWithoutAssignmentInput
+}
+
+export type AssignmentUncheckedCreateWithoutDepartmentInput = {
+  id?: string
+  complaintId: string
+  categoryId: string
+  zoneId: string
+  departmentMemberId: string
+  technicianId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentCreateOrConnectWithoutDepartmentInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentInput>
+}
+
+export type AssignmentCreateManyDepartmentInputEnvelope = {
+  data: Prisma.AssignmentCreateManyDepartmentInput | Prisma.AssignmentCreateManyDepartmentInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssignmentUpsertWithWhereUniqueWithoutDepartmentInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutDepartmentInput, Prisma.AssignmentUncheckedUpdateWithoutDepartmentInput>
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutDepartmentInput, Prisma.AssignmentUncheckedCreateWithoutDepartmentInput>
+}
+
+export type AssignmentUpdateWithWhereUniqueWithoutDepartmentInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutDepartmentInput, Prisma.AssignmentUncheckedUpdateWithoutDepartmentInput>
+}
+
+export type AssignmentUpdateManyWithWhereWithoutDepartmentInput = {
+  where: Prisma.AssignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateManyMutationInput, Prisma.AssignmentUncheckedUpdateManyWithoutDepartmentInput>
+}
+
+export type AssignmentCreateWithoutCategoryInput = {
+  id?: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  complaint: Prisma.ComplaintCreateNestedOneWithoutAssignmentInput
+  department: Prisma.DepartmentCreateNestedOneWithoutAssignmentInput
+  location: Prisma.ZoneCreateNestedOneWithoutAssignmentInput
+  departmentMember: Prisma.DepartmentMembershipCreateNestedOneWithoutAssignmentInput
+  technician: Prisma.TechnicianCreateNestedOneWithoutAssignmentInput
+}
+
+export type AssignmentUncheckedCreateWithoutCategoryInput = {
+  id?: string
+  complaintId: string
+  departmentId: string
+  zoneId: string
+  departmentMemberId: string
+  technicianId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentCreateOrConnectWithoutCategoryInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutCategoryInput, Prisma.AssignmentUncheckedCreateWithoutCategoryInput>
+}
+
+export type AssignmentCreateManyCategoryInputEnvelope = {
+  data: Prisma.AssignmentCreateManyCategoryInput | Prisma.AssignmentCreateManyCategoryInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssignmentUpsertWithWhereUniqueWithoutCategoryInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutCategoryInput, Prisma.AssignmentUncheckedUpdateWithoutCategoryInput>
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutCategoryInput, Prisma.AssignmentUncheckedCreateWithoutCategoryInput>
+}
+
+export type AssignmentUpdateWithWhereUniqueWithoutCategoryInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutCategoryInput, Prisma.AssignmentUncheckedUpdateWithoutCategoryInput>
+}
+
+export type AssignmentUpdateManyWithWhereWithoutCategoryInput = {
+  where: Prisma.AssignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateManyMutationInput, Prisma.AssignmentUncheckedUpdateManyWithoutCategoryInput>
+}
+
+export type AssignmentCreateWithoutLocationInput = {
+  id?: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  complaint: Prisma.ComplaintCreateNestedOneWithoutAssignmentInput
+  department: Prisma.DepartmentCreateNestedOneWithoutAssignmentInput
+  category: Prisma.CategoryCreateNestedOneWithoutAssignmentInput
+  departmentMember: Prisma.DepartmentMembershipCreateNestedOneWithoutAssignmentInput
+  technician: Prisma.TechnicianCreateNestedOneWithoutAssignmentInput
+}
+
+export type AssignmentUncheckedCreateWithoutLocationInput = {
+  id?: string
+  complaintId: string
+  departmentId: string
+  categoryId: string
+  departmentMemberId: string
+  technicianId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentCreateOrConnectWithoutLocationInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutLocationInput, Prisma.AssignmentUncheckedCreateWithoutLocationInput>
+}
+
+export type AssignmentCreateManyLocationInputEnvelope = {
+  data: Prisma.AssignmentCreateManyLocationInput | Prisma.AssignmentCreateManyLocationInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssignmentUpsertWithWhereUniqueWithoutLocationInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutLocationInput, Prisma.AssignmentUncheckedUpdateWithoutLocationInput>
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutLocationInput, Prisma.AssignmentUncheckedCreateWithoutLocationInput>
+}
+
+export type AssignmentUpdateWithWhereUniqueWithoutLocationInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutLocationInput, Prisma.AssignmentUncheckedUpdateWithoutLocationInput>
+}
+
+export type AssignmentUpdateManyWithWhereWithoutLocationInput = {
+  where: Prisma.AssignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateManyMutationInput, Prisma.AssignmentUncheckedUpdateManyWithoutLocationInput>
+}
+
+export type AssignmentCreateWithoutTechnicianInput = {
+  id?: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  complaint: Prisma.ComplaintCreateNestedOneWithoutAssignmentInput
+  department: Prisma.DepartmentCreateNestedOneWithoutAssignmentInput
+  category: Prisma.CategoryCreateNestedOneWithoutAssignmentInput
+  location: Prisma.ZoneCreateNestedOneWithoutAssignmentInput
+  departmentMember: Prisma.DepartmentMembershipCreateNestedOneWithoutAssignmentInput
+}
+
+export type AssignmentUncheckedCreateWithoutTechnicianInput = {
+  id?: string
+  complaintId: string
+  departmentId: string
+  categoryId: string
+  zoneId: string
+  departmentMemberId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentCreateOrConnectWithoutTechnicianInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutTechnicianInput, Prisma.AssignmentUncheckedCreateWithoutTechnicianInput>
+}
+
+export type AssignmentCreateManyTechnicianInputEnvelope = {
+  data: Prisma.AssignmentCreateManyTechnicianInput | Prisma.AssignmentCreateManyTechnicianInput[]
+  skipDuplicates?: boolean
+}
+
+export type AssignmentUpsertWithWhereUniqueWithoutTechnicianInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  update: Prisma.XOR<Prisma.AssignmentUpdateWithoutTechnicianInput, Prisma.AssignmentUncheckedUpdateWithoutTechnicianInput>
+  create: Prisma.XOR<Prisma.AssignmentCreateWithoutTechnicianInput, Prisma.AssignmentUncheckedCreateWithoutTechnicianInput>
+}
+
+export type AssignmentUpdateWithWhereUniqueWithoutTechnicianInput = {
+  where: Prisma.AssignmentWhereUniqueInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateWithoutTechnicianInput, Prisma.AssignmentUncheckedUpdateWithoutTechnicianInput>
+}
+
+export type AssignmentUpdateManyWithWhereWithoutTechnicianInput = {
+  where: Prisma.AssignmentScalarWhereInput
+  data: Prisma.XOR<Prisma.AssignmentUpdateManyMutationInput, Prisma.AssignmentUncheckedUpdateManyWithoutTechnicianInput>
+}
+
+export type AssignmentCreateManyComplaintInput = {
+  id?: string
+  departmentId: string
+  categoryId: string
+  zoneId: string
+  departmentMemberId: string
+  technicianId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentUpdateWithoutComplaintInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutAssignmentNestedInput
+  category?: Prisma.CategoryUpdateOneRequiredWithoutAssignmentNestedInput
+  location?: Prisma.ZoneUpdateOneRequiredWithoutAssignmentNestedInput
+  departmentMember?: Prisma.DepartmentMembershipUpdateOneRequiredWithoutAssignmentNestedInput
+  technician?: Prisma.TechnicianUpdateOneRequiredWithoutAssignmentNestedInput
+}
+
+export type AssignmentUncheckedUpdateWithoutComplaintInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentUncheckedUpdateManyWithoutComplaintInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentCreateManyDepartmentMemberInput = {
+  id?: string
+  complaintId: string
+  departmentId: string
+  categoryId: string
+  zoneId: string
+  technicianId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentUpdateWithoutDepartmentMemberInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  complaint?: Prisma.ComplaintUpdateOneRequiredWithoutAssignmentNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutAssignmentNestedInput
+  category?: Prisma.CategoryUpdateOneRequiredWithoutAssignmentNestedInput
+  location?: Prisma.ZoneUpdateOneRequiredWithoutAssignmentNestedInput
+  technician?: Prisma.TechnicianUpdateOneRequiredWithoutAssignmentNestedInput
+}
+
+export type AssignmentUncheckedUpdateWithoutDepartmentMemberInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentUncheckedUpdateManyWithoutDepartmentMemberInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentCreateManyDepartmentInput = {
+  id?: string
+  complaintId: string
+  categoryId: string
+  zoneId: string
+  departmentMemberId: string
+  technicianId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentUpdateWithoutDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  complaint?: Prisma.ComplaintUpdateOneRequiredWithoutAssignmentNestedInput
+  category?: Prisma.CategoryUpdateOneRequiredWithoutAssignmentNestedInput
+  location?: Prisma.ZoneUpdateOneRequiredWithoutAssignmentNestedInput
+  departmentMember?: Prisma.DepartmentMembershipUpdateOneRequiredWithoutAssignmentNestedInput
+  technician?: Prisma.TechnicianUpdateOneRequiredWithoutAssignmentNestedInput
+}
+
+export type AssignmentUncheckedUpdateWithoutDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentUncheckedUpdateManyWithoutDepartmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentCreateManyCategoryInput = {
+  id?: string
+  complaintId: string
+  departmentId: string
+  zoneId: string
+  departmentMemberId: string
+  technicianId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentUpdateWithoutCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  complaint?: Prisma.ComplaintUpdateOneRequiredWithoutAssignmentNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutAssignmentNestedInput
+  location?: Prisma.ZoneUpdateOneRequiredWithoutAssignmentNestedInput
+  departmentMember?: Prisma.DepartmentMembershipUpdateOneRequiredWithoutAssignmentNestedInput
+  technician?: Prisma.TechnicianUpdateOneRequiredWithoutAssignmentNestedInput
+}
+
+export type AssignmentUncheckedUpdateWithoutCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentUncheckedUpdateManyWithoutCategoryInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentCreateManyLocationInput = {
+  id?: string
+  complaintId: string
+  departmentId: string
+  categoryId: string
+  departmentMemberId: string
+  technicianId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentUpdateWithoutLocationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  complaint?: Prisma.ComplaintUpdateOneRequiredWithoutAssignmentNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutAssignmentNestedInput
+  category?: Prisma.CategoryUpdateOneRequiredWithoutAssignmentNestedInput
+  departmentMember?: Prisma.DepartmentMembershipUpdateOneRequiredWithoutAssignmentNestedInput
+  technician?: Prisma.TechnicianUpdateOneRequiredWithoutAssignmentNestedInput
+}
+
+export type AssignmentUncheckedUpdateWithoutLocationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentUncheckedUpdateManyWithoutLocationInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  technicianId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentCreateManyTechnicianInput = {
+  id?: string
+  complaintId: string
+  departmentId: string
+  categoryId: string
+  zoneId: string
+  departmentMemberId: string
+  workStatus?: $Enums.WorkStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AssignmentUpdateWithoutTechnicianInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  complaint?: Prisma.ComplaintUpdateOneRequiredWithoutAssignmentNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutAssignmentNestedInput
+  category?: Prisma.CategoryUpdateOneRequiredWithoutAssignmentNestedInput
+  location?: Prisma.ZoneUpdateOneRequiredWithoutAssignmentNestedInput
+  departmentMember?: Prisma.DepartmentMembershipUpdateOneRequiredWithoutAssignmentNestedInput
+}
+
+export type AssignmentUncheckedUpdateWithoutTechnicianInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AssignmentUncheckedUpdateManyWithoutTechnicianInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  complaintId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  zoneId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentMemberId?: Prisma.StringFieldUpdateOperationsInput | string
+  workStatus?: Prisma.EnumWorkStatusFieldUpdateOperationsInput | $Enums.WorkStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
 
 export type AssignmentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  compaintId?: boolean
+  complaintId?: boolean
+  departmentId?: boolean
+  categoryId?: boolean
+  zoneId?: boolean
+  departmentMemberId?: boolean
   technicianId?: boolean
   workStatus?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  complaint?: boolean | Prisma.ComplaintDefaultArgs<ExtArgs>
+  department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  location?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
+  departmentMember?: boolean | Prisma.DepartmentMembershipDefaultArgs<ExtArgs>
+  technician?: boolean | Prisma.TechnicianDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assignment"]>
 
 export type AssignmentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  compaintId?: boolean
+  complaintId?: boolean
+  departmentId?: boolean
+  categoryId?: boolean
+  zoneId?: boolean
+  departmentMemberId?: boolean
   technicianId?: boolean
   workStatus?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  complaint?: boolean | Prisma.ComplaintDefaultArgs<ExtArgs>
+  department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  location?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
+  departmentMember?: boolean | Prisma.DepartmentMembershipDefaultArgs<ExtArgs>
+  technician?: boolean | Prisma.TechnicianDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assignment"]>
 
 export type AssignmentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
-  compaintId?: boolean
+  complaintId?: boolean
+  departmentId?: boolean
+  categoryId?: boolean
+  zoneId?: boolean
+  departmentMemberId?: boolean
   technicianId?: boolean
   workStatus?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+  complaint?: boolean | Prisma.ComplaintDefaultArgs<ExtArgs>
+  department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  location?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
+  departmentMember?: boolean | Prisma.DepartmentMembershipDefaultArgs<ExtArgs>
+  technician?: boolean | Prisma.TechnicianDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["assignment"]>
 
 export type AssignmentSelectScalar = {
   id?: boolean
-  compaintId?: boolean
+  complaintId?: boolean
+  departmentId?: boolean
+  categoryId?: boolean
+  zoneId?: boolean
+  departmentMemberId?: boolean
   technicianId?: boolean
   workStatus?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type AssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "compaintId" | "technicianId" | "workStatus", ExtArgs["result"]["assignment"]>
+export type AssignmentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "complaintId" | "departmentId" | "categoryId" | "zoneId" | "departmentMemberId" | "technicianId" | "workStatus" | "createdAt" | "updatedAt", ExtArgs["result"]["assignment"]>
+export type AssignmentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  complaint?: boolean | Prisma.ComplaintDefaultArgs<ExtArgs>
+  department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  location?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
+  departmentMember?: boolean | Prisma.DepartmentMembershipDefaultArgs<ExtArgs>
+  technician?: boolean | Prisma.TechnicianDefaultArgs<ExtArgs>
+}
+export type AssignmentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  complaint?: boolean | Prisma.ComplaintDefaultArgs<ExtArgs>
+  department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  location?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
+  departmentMember?: boolean | Prisma.DepartmentMembershipDefaultArgs<ExtArgs>
+  technician?: boolean | Prisma.TechnicianDefaultArgs<ExtArgs>
+}
+export type AssignmentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  complaint?: boolean | Prisma.ComplaintDefaultArgs<ExtArgs>
+  department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  location?: boolean | Prisma.ZoneDefaultArgs<ExtArgs>
+  departmentMember?: boolean | Prisma.DepartmentMembershipDefaultArgs<ExtArgs>
+  technician?: boolean | Prisma.TechnicianDefaultArgs<ExtArgs>
+}
 
 export type $AssignmentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Assignment"
-  objects: {}
+  objects: {
+    complaint: Prisma.$ComplaintPayload<ExtArgs>
+    department: Prisma.$DepartmentPayload<ExtArgs>
+    category: Prisma.$CategoryPayload<ExtArgs>
+    location: Prisma.$ZonePayload<ExtArgs>
+    departmentMember: Prisma.$DepartmentMembershipPayload<ExtArgs>
+    technician: Prisma.$TechnicianPayload<ExtArgs>
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    compaintId: string
+    complaintId: string
+    departmentId: string
+    categoryId: string
+    zoneId: string
+    departmentMemberId: string
     technicianId: string
-    workStatus: $Enums.AssignmentStatus
+    workStatus: $Enums.WorkStatus
+    createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["assignment"]>
   composites: {}
 }
@@ -721,6 +1810,12 @@ readonly fields: AssignmentFieldRefs;
  */
 export interface Prisma__AssignmentClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  complaint<T extends Prisma.ComplaintDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ComplaintDefaultArgs<ExtArgs>>): Prisma.Prisma__ComplaintClient<runtime.Types.Result.GetResult<Prisma.$ComplaintPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  department<T extends Prisma.DepartmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DepartmentDefaultArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  location<T extends Prisma.ZoneDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ZoneDefaultArgs<ExtArgs>>): Prisma.Prisma__ZoneClient<runtime.Types.Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  departmentMember<T extends Prisma.DepartmentMembershipDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DepartmentMembershipDefaultArgs<ExtArgs>>): Prisma.Prisma__DepartmentMembershipClient<runtime.Types.Result.GetResult<Prisma.$DepartmentMembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  technician<T extends Prisma.TechnicianDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TechnicianDefaultArgs<ExtArgs>>): Prisma.Prisma__TechnicianClient<runtime.Types.Result.GetResult<Prisma.$TechnicianPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -751,9 +1846,15 @@ export interface Prisma__AssignmentClient<T, Null = never, ExtArgs extends runti
  */
 export interface AssignmentFieldRefs {
   readonly id: Prisma.FieldRef<"Assignment", 'String'>
-  readonly compaintId: Prisma.FieldRef<"Assignment", 'String'>
+  readonly complaintId: Prisma.FieldRef<"Assignment", 'String'>
+  readonly departmentId: Prisma.FieldRef<"Assignment", 'String'>
+  readonly categoryId: Prisma.FieldRef<"Assignment", 'String'>
+  readonly zoneId: Prisma.FieldRef<"Assignment", 'String'>
+  readonly departmentMemberId: Prisma.FieldRef<"Assignment", 'String'>
   readonly technicianId: Prisma.FieldRef<"Assignment", 'String'>
-  readonly workStatus: Prisma.FieldRef<"Assignment", 'AssignmentStatus'>
+  readonly workStatus: Prisma.FieldRef<"Assignment", 'WorkStatus'>
+  readonly createdAt: Prisma.FieldRef<"Assignment", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Assignment", 'DateTime'>
 }
     
 
@@ -770,6 +1871,10 @@ export type AssignmentFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.In
    * Omit specific fields from the Assignment
    */
   omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
   /**
    * Filter, which Assignment to fetch.
    */
@@ -789,6 +1894,10 @@ export type AssignmentFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extens
    */
   omit?: Prisma.AssignmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  /**
    * Filter, which Assignment to fetch.
    */
   where: Prisma.AssignmentWhereUniqueInput
@@ -806,6 +1915,10 @@ export type AssignmentFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Omit specific fields from the Assignment
    */
   omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
   /**
    * Filter, which Assignment to fetch.
    */
@@ -855,6 +1968,10 @@ export type AssignmentFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensi
    */
   omit?: Prisma.AssignmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  /**
    * Filter, which Assignment to fetch.
    */
   where?: Prisma.AssignmentWhereInput
@@ -902,6 +2019,10 @@ export type AssignmentFindManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Omit specific fields from the Assignment
    */
   omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
   /**
    * Filter, which Assignments to fetch.
    */
@@ -951,6 +2072,10 @@ export type AssignmentCreateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.AssignmentOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  /**
    * The data needed to create a Assignment.
    */
   data: Prisma.XOR<Prisma.AssignmentCreateInput, Prisma.AssignmentUncheckedCreateInput>
@@ -984,6 +2109,10 @@ export type AssignmentCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    */
   data: Prisma.AssignmentCreateManyInput | Prisma.AssignmentCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -998,6 +2127,10 @@ export type AssignmentUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Assignment
    */
   omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
   /**
    * The data needed to update a Assignment.
    */
@@ -1050,6 +2183,10 @@ export type AssignmentUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Exte
    * Limit how many Assignments to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1064,6 +2201,10 @@ export type AssignmentUpsertArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Assignment
    */
   omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
   /**
    * The filter to search for the Assignment to update in case it exists.
    */
@@ -1090,6 +2231,10 @@ export type AssignmentDeleteArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Assignment
    */
   omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
   /**
    * Filter which Assignment to delete.
    */
@@ -1122,4 +2267,8 @@ export type AssignmentDefaultArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Assignment
    */
   omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
 }

@@ -30,7 +30,7 @@ export type DepartmentMembershipMinAggregateOutputType = {
   departmentId: string | null
   resumeId: string | null
   address: string | null
-  departmentRole: $Enums.DepartmentRole | null
+  zoneId: string | null
   joinedAt: Date | null
   isActive: boolean | null
 }
@@ -41,7 +41,7 @@ export type DepartmentMembershipMaxAggregateOutputType = {
   departmentId: string | null
   resumeId: string | null
   address: string | null
-  departmentRole: $Enums.DepartmentRole | null
+  zoneId: string | null
   joinedAt: Date | null
   isActive: boolean | null
 }
@@ -52,7 +52,7 @@ export type DepartmentMembershipCountAggregateOutputType = {
   departmentId: number
   resumeId: number
   address: number
-  departmentRole: number
+  zoneId: number
   joinedAt: number
   isActive: number
   _all: number
@@ -65,7 +65,7 @@ export type DepartmentMembershipMinAggregateInputType = {
   departmentId?: true
   resumeId?: true
   address?: true
-  departmentRole?: true
+  zoneId?: true
   joinedAt?: true
   isActive?: true
 }
@@ -76,7 +76,7 @@ export type DepartmentMembershipMaxAggregateInputType = {
   departmentId?: true
   resumeId?: true
   address?: true
-  departmentRole?: true
+  zoneId?: true
   joinedAt?: true
   isActive?: true
 }
@@ -87,7 +87,7 @@ export type DepartmentMembershipCountAggregateInputType = {
   departmentId?: true
   resumeId?: true
   address?: true
-  departmentRole?: true
+  zoneId?: true
   joinedAt?: true
   isActive?: true
   _all?: true
@@ -171,7 +171,7 @@ export type DepartmentMembershipGroupByOutputType = {
   departmentId: string
   resumeId: string
   address: string | null
-  departmentRole: $Enums.DepartmentRole
+  zoneId: string | null
   joinedAt: Date
   isActive: boolean
   _count: DepartmentMembershipCountAggregateOutputType | null
@@ -203,11 +203,13 @@ export type DepartmentMembershipWhereInput = {
   departmentId?: Prisma.UuidFilter<"DepartmentMembership"> | string
   resumeId?: Prisma.StringFilter<"DepartmentMembership"> | string
   address?: Prisma.StringNullableFilter<"DepartmentMembership"> | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFilter<"DepartmentMembership"> | $Enums.DepartmentRole
+  zoneId?: Prisma.UuidNullableFilter<"DepartmentMembership"> | string | null
   joinedAt?: Prisma.DateTimeFilter<"DepartmentMembership"> | Date | string
   isActive?: Prisma.BoolFilter<"DepartmentMembership"> | boolean
+  zone?: Prisma.XOR<Prisma.ZoneNullableScalarRelationFilter, Prisma.ZoneWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
+  assignment?: Prisma.AssignmentListRelationFilter
 }
 
 export type DepartmentMembershipOrderByWithRelationInput = {
@@ -216,11 +218,13 @@ export type DepartmentMembershipOrderByWithRelationInput = {
   departmentId?: Prisma.SortOrder
   resumeId?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
-  departmentRole?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrderInput | Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  zone?: Prisma.ZoneOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
   department?: Prisma.DepartmentOrderByWithRelationInput
+  assignment?: Prisma.AssignmentOrderByRelationAggregateInput
 }
 
 export type DepartmentMembershipWhereUniqueInput = Prisma.AtLeast<{
@@ -233,11 +237,13 @@ export type DepartmentMembershipWhereUniqueInput = Prisma.AtLeast<{
   departmentId?: Prisma.UuidFilter<"DepartmentMembership"> | string
   resumeId?: Prisma.StringFilter<"DepartmentMembership"> | string
   address?: Prisma.StringNullableFilter<"DepartmentMembership"> | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFilter<"DepartmentMembership"> | $Enums.DepartmentRole
+  zoneId?: Prisma.UuidNullableFilter<"DepartmentMembership"> | string | null
   joinedAt?: Prisma.DateTimeFilter<"DepartmentMembership"> | Date | string
   isActive?: Prisma.BoolFilter<"DepartmentMembership"> | boolean
+  zone?: Prisma.XOR<Prisma.ZoneNullableScalarRelationFilter, Prisma.ZoneWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   department?: Prisma.XOR<Prisma.DepartmentScalarRelationFilter, Prisma.DepartmentWhereInput>
+  assignment?: Prisma.AssignmentListRelationFilter
 }, "id" | "userId_departmentId">
 
 export type DepartmentMembershipOrderByWithAggregationInput = {
@@ -246,7 +252,7 @@ export type DepartmentMembershipOrderByWithAggregationInput = {
   departmentId?: Prisma.SortOrder
   resumeId?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
-  departmentRole?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrderInput | Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   _count?: Prisma.DepartmentMembershipCountOrderByAggregateInput
@@ -263,7 +269,7 @@ export type DepartmentMembershipScalarWhereWithAggregatesInput = {
   departmentId?: Prisma.UuidWithAggregatesFilter<"DepartmentMembership"> | string
   resumeId?: Prisma.StringWithAggregatesFilter<"DepartmentMembership"> | string
   address?: Prisma.StringNullableWithAggregatesFilter<"DepartmentMembership"> | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleWithAggregatesFilter<"DepartmentMembership"> | $Enums.DepartmentRole
+  zoneId?: Prisma.UuidNullableWithAggregatesFilter<"DepartmentMembership"> | string | null
   joinedAt?: Prisma.DateTimeWithAggregatesFilter<"DepartmentMembership"> | Date | string
   isActive?: Prisma.BoolWithAggregatesFilter<"DepartmentMembership"> | boolean
 }
@@ -272,11 +278,12 @@ export type DepartmentMembershipCreateInput = {
   id?: string
   resumeId: string
   address?: string | null
-  departmentRole: $Enums.DepartmentRole
   joinedAt?: Date | string
   isActive?: boolean
+  zone?: Prisma.ZoneCreateNestedOneWithoutDepartmentMemberInput
   user: Prisma.UserCreateNestedOneWithoutStaffInput
   department: Prisma.DepartmentCreateNestedOneWithoutMembershipsInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutDepartmentMemberInput
 }
 
 export type DepartmentMembershipUncheckedCreateInput = {
@@ -285,20 +292,22 @@ export type DepartmentMembershipUncheckedCreateInput = {
   departmentId: string
   resumeId: string
   address?: string | null
-  departmentRole: $Enums.DepartmentRole
+  zoneId?: string | null
   joinedAt?: Date | string
   isActive?: boolean
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutDepartmentMemberInput
 }
 
 export type DepartmentMembershipUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFieldUpdateOperationsInput | $Enums.DepartmentRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  zone?: Prisma.ZoneUpdateOneWithoutDepartmentMemberNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutStaffNestedInput
   department?: Prisma.DepartmentUpdateOneRequiredWithoutMembershipsNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutDepartmentMemberNestedInput
 }
 
 export type DepartmentMembershipUncheckedUpdateInput = {
@@ -307,9 +316,10 @@ export type DepartmentMembershipUncheckedUpdateInput = {
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
   resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFieldUpdateOperationsInput | $Enums.DepartmentRole
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutDepartmentMemberNestedInput
 }
 
 export type DepartmentMembershipCreateManyInput = {
@@ -318,7 +328,7 @@ export type DepartmentMembershipCreateManyInput = {
   departmentId: string
   resumeId: string
   address?: string | null
-  departmentRole: $Enums.DepartmentRole
+  zoneId?: string | null
   joinedAt?: Date | string
   isActive?: boolean
 }
@@ -327,7 +337,6 @@ export type DepartmentMembershipUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFieldUpdateOperationsInput | $Enums.DepartmentRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
@@ -338,7 +347,7 @@ export type DepartmentMembershipUncheckedUpdateManyInput = {
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
   resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFieldUpdateOperationsInput | $Enums.DepartmentRole
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
@@ -354,7 +363,7 @@ export type DepartmentMembershipCountOrderByAggregateInput = {
   departmentId?: Prisma.SortOrder
   resumeId?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  departmentRole?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
 }
@@ -365,7 +374,7 @@ export type DepartmentMembershipMaxOrderByAggregateInput = {
   departmentId?: Prisma.SortOrder
   resumeId?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  departmentRole?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
 }
@@ -376,7 +385,7 @@ export type DepartmentMembershipMinOrderByAggregateInput = {
   departmentId?: Prisma.SortOrder
   resumeId?: Prisma.SortOrder
   address?: Prisma.SortOrder
-  departmentRole?: Prisma.SortOrder
+  zoneId?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
 }
@@ -391,8 +400,9 @@ export type DepartmentMembershipOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type EnumDepartmentRoleFieldUpdateOperationsInput = {
-  set?: $Enums.DepartmentRole
+export type DepartmentMembershipScalarRelationFilter = {
+  is?: Prisma.DepartmentMembershipWhereInput
+  isNot?: Prisma.DepartmentMembershipWhereInput
 }
 
 export type BoolFieldUpdateOperationsInput = {
@@ -438,6 +448,62 @@ export type DepartmentMembershipUncheckedUpdateManyWithoutDepartmentNestedInput 
   connect?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
   update?: Prisma.DepartmentMembershipUpdateWithWhereUniqueWithoutDepartmentInput | Prisma.DepartmentMembershipUpdateWithWhereUniqueWithoutDepartmentInput[]
   updateMany?: Prisma.DepartmentMembershipUpdateManyWithWhereWithoutDepartmentInput | Prisma.DepartmentMembershipUpdateManyWithWhereWithoutDepartmentInput[]
+  deleteMany?: Prisma.DepartmentMembershipScalarWhereInput | Prisma.DepartmentMembershipScalarWhereInput[]
+}
+
+export type DepartmentMembershipCreateNestedOneWithoutAssignmentInput = {
+  create?: Prisma.XOR<Prisma.DepartmentMembershipCreateWithoutAssignmentInput, Prisma.DepartmentMembershipUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.DepartmentMembershipCreateOrConnectWithoutAssignmentInput
+  connect?: Prisma.DepartmentMembershipWhereUniqueInput
+}
+
+export type DepartmentMembershipUpdateOneRequiredWithoutAssignmentNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentMembershipCreateWithoutAssignmentInput, Prisma.DepartmentMembershipUncheckedCreateWithoutAssignmentInput>
+  connectOrCreate?: Prisma.DepartmentMembershipCreateOrConnectWithoutAssignmentInput
+  upsert?: Prisma.DepartmentMembershipUpsertWithoutAssignmentInput
+  connect?: Prisma.DepartmentMembershipWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DepartmentMembershipUpdateToOneWithWhereWithoutAssignmentInput, Prisma.DepartmentMembershipUpdateWithoutAssignmentInput>, Prisma.DepartmentMembershipUncheckedUpdateWithoutAssignmentInput>
+}
+
+export type DepartmentMembershipCreateNestedManyWithoutZoneInput = {
+  create?: Prisma.XOR<Prisma.DepartmentMembershipCreateWithoutZoneInput, Prisma.DepartmentMembershipUncheckedCreateWithoutZoneInput> | Prisma.DepartmentMembershipCreateWithoutZoneInput[] | Prisma.DepartmentMembershipUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.DepartmentMembershipCreateOrConnectWithoutZoneInput | Prisma.DepartmentMembershipCreateOrConnectWithoutZoneInput[]
+  createMany?: Prisma.DepartmentMembershipCreateManyZoneInputEnvelope
+  connect?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
+}
+
+export type DepartmentMembershipUncheckedCreateNestedManyWithoutZoneInput = {
+  create?: Prisma.XOR<Prisma.DepartmentMembershipCreateWithoutZoneInput, Prisma.DepartmentMembershipUncheckedCreateWithoutZoneInput> | Prisma.DepartmentMembershipCreateWithoutZoneInput[] | Prisma.DepartmentMembershipUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.DepartmentMembershipCreateOrConnectWithoutZoneInput | Prisma.DepartmentMembershipCreateOrConnectWithoutZoneInput[]
+  createMany?: Prisma.DepartmentMembershipCreateManyZoneInputEnvelope
+  connect?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
+}
+
+export type DepartmentMembershipUpdateManyWithoutZoneNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentMembershipCreateWithoutZoneInput, Prisma.DepartmentMembershipUncheckedCreateWithoutZoneInput> | Prisma.DepartmentMembershipCreateWithoutZoneInput[] | Prisma.DepartmentMembershipUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.DepartmentMembershipCreateOrConnectWithoutZoneInput | Prisma.DepartmentMembershipCreateOrConnectWithoutZoneInput[]
+  upsert?: Prisma.DepartmentMembershipUpsertWithWhereUniqueWithoutZoneInput | Prisma.DepartmentMembershipUpsertWithWhereUniqueWithoutZoneInput[]
+  createMany?: Prisma.DepartmentMembershipCreateManyZoneInputEnvelope
+  set?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
+  disconnect?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
+  delete?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
+  connect?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
+  update?: Prisma.DepartmentMembershipUpdateWithWhereUniqueWithoutZoneInput | Prisma.DepartmentMembershipUpdateWithWhereUniqueWithoutZoneInput[]
+  updateMany?: Prisma.DepartmentMembershipUpdateManyWithWhereWithoutZoneInput | Prisma.DepartmentMembershipUpdateManyWithWhereWithoutZoneInput[]
+  deleteMany?: Prisma.DepartmentMembershipScalarWhereInput | Prisma.DepartmentMembershipScalarWhereInput[]
+}
+
+export type DepartmentMembershipUncheckedUpdateManyWithoutZoneNestedInput = {
+  create?: Prisma.XOR<Prisma.DepartmentMembershipCreateWithoutZoneInput, Prisma.DepartmentMembershipUncheckedCreateWithoutZoneInput> | Prisma.DepartmentMembershipCreateWithoutZoneInput[] | Prisma.DepartmentMembershipUncheckedCreateWithoutZoneInput[]
+  connectOrCreate?: Prisma.DepartmentMembershipCreateOrConnectWithoutZoneInput | Prisma.DepartmentMembershipCreateOrConnectWithoutZoneInput[]
+  upsert?: Prisma.DepartmentMembershipUpsertWithWhereUniqueWithoutZoneInput | Prisma.DepartmentMembershipUpsertWithWhereUniqueWithoutZoneInput[]
+  createMany?: Prisma.DepartmentMembershipCreateManyZoneInputEnvelope
+  set?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
+  disconnect?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
+  delete?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
+  connect?: Prisma.DepartmentMembershipWhereUniqueInput | Prisma.DepartmentMembershipWhereUniqueInput[]
+  update?: Prisma.DepartmentMembershipUpdateWithWhereUniqueWithoutZoneInput | Prisma.DepartmentMembershipUpdateWithWhereUniqueWithoutZoneInput[]
+  updateMany?: Prisma.DepartmentMembershipUpdateManyWithWhereWithoutZoneInput | Prisma.DepartmentMembershipUpdateManyWithWhereWithoutZoneInput[]
   deleteMany?: Prisma.DepartmentMembershipScalarWhereInput | Prisma.DepartmentMembershipScalarWhereInput[]
 }
 
@@ -487,10 +553,11 @@ export type DepartmentMembershipCreateWithoutDepartmentInput = {
   id?: string
   resumeId: string
   address?: string | null
-  departmentRole: $Enums.DepartmentRole
   joinedAt?: Date | string
   isActive?: boolean
+  zone?: Prisma.ZoneCreateNestedOneWithoutDepartmentMemberInput
   user: Prisma.UserCreateNestedOneWithoutStaffInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutDepartmentMemberInput
 }
 
 export type DepartmentMembershipUncheckedCreateWithoutDepartmentInput = {
@@ -498,9 +565,10 @@ export type DepartmentMembershipUncheckedCreateWithoutDepartmentInput = {
   userId: string
   resumeId: string
   address?: string | null
-  departmentRole: $Enums.DepartmentRole
+  zoneId?: string | null
   joinedAt?: Date | string
   isActive?: boolean
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutDepartmentMemberInput
 }
 
 export type DepartmentMembershipCreateOrConnectWithoutDepartmentInput = {
@@ -538,19 +606,128 @@ export type DepartmentMembershipScalarWhereInput = {
   departmentId?: Prisma.UuidFilter<"DepartmentMembership"> | string
   resumeId?: Prisma.StringFilter<"DepartmentMembership"> | string
   address?: Prisma.StringNullableFilter<"DepartmentMembership"> | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFilter<"DepartmentMembership"> | $Enums.DepartmentRole
+  zoneId?: Prisma.UuidNullableFilter<"DepartmentMembership"> | string | null
   joinedAt?: Prisma.DateTimeFilter<"DepartmentMembership"> | Date | string
   isActive?: Prisma.BoolFilter<"DepartmentMembership"> | boolean
+}
+
+export type DepartmentMembershipCreateWithoutAssignmentInput = {
+  id?: string
+  resumeId: string
+  address?: string | null
+  joinedAt?: Date | string
+  isActive?: boolean
+  zone?: Prisma.ZoneCreateNestedOneWithoutDepartmentMemberInput
+  user: Prisma.UserCreateNestedOneWithoutStaffInput
+  department: Prisma.DepartmentCreateNestedOneWithoutMembershipsInput
+}
+
+export type DepartmentMembershipUncheckedCreateWithoutAssignmentInput = {
+  id?: string
+  userId: string
+  departmentId: string
+  resumeId: string
+  address?: string | null
+  zoneId?: string | null
+  joinedAt?: Date | string
+  isActive?: boolean
+}
+
+export type DepartmentMembershipCreateOrConnectWithoutAssignmentInput = {
+  where: Prisma.DepartmentMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentMembershipCreateWithoutAssignmentInput, Prisma.DepartmentMembershipUncheckedCreateWithoutAssignmentInput>
+}
+
+export type DepartmentMembershipUpsertWithoutAssignmentInput = {
+  update: Prisma.XOR<Prisma.DepartmentMembershipUpdateWithoutAssignmentInput, Prisma.DepartmentMembershipUncheckedUpdateWithoutAssignmentInput>
+  create: Prisma.XOR<Prisma.DepartmentMembershipCreateWithoutAssignmentInput, Prisma.DepartmentMembershipUncheckedCreateWithoutAssignmentInput>
+  where?: Prisma.DepartmentMembershipWhereInput
+}
+
+export type DepartmentMembershipUpdateToOneWithWhereWithoutAssignmentInput = {
+  where?: Prisma.DepartmentMembershipWhereInput
+  data: Prisma.XOR<Prisma.DepartmentMembershipUpdateWithoutAssignmentInput, Prisma.DepartmentMembershipUncheckedUpdateWithoutAssignmentInput>
+}
+
+export type DepartmentMembershipUpdateWithoutAssignmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  resumeId?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  zone?: Prisma.ZoneUpdateOneWithoutDepartmentMemberNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutStaffNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutMembershipsNestedInput
+}
+
+export type DepartmentMembershipUncheckedUpdateWithoutAssignmentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  resumeId?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type DepartmentMembershipCreateWithoutZoneInput = {
+  id?: string
+  resumeId: string
+  address?: string | null
+  joinedAt?: Date | string
+  isActive?: boolean
+  user: Prisma.UserCreateNestedOneWithoutStaffInput
+  department: Prisma.DepartmentCreateNestedOneWithoutMembershipsInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutDepartmentMemberInput
+}
+
+export type DepartmentMembershipUncheckedCreateWithoutZoneInput = {
+  id?: string
+  userId: string
+  departmentId: string
+  resumeId: string
+  address?: string | null
+  joinedAt?: Date | string
+  isActive?: boolean
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutDepartmentMemberInput
+}
+
+export type DepartmentMembershipCreateOrConnectWithoutZoneInput = {
+  where: Prisma.DepartmentMembershipWhereUniqueInput
+  create: Prisma.XOR<Prisma.DepartmentMembershipCreateWithoutZoneInput, Prisma.DepartmentMembershipUncheckedCreateWithoutZoneInput>
+}
+
+export type DepartmentMembershipCreateManyZoneInputEnvelope = {
+  data: Prisma.DepartmentMembershipCreateManyZoneInput | Prisma.DepartmentMembershipCreateManyZoneInput[]
+  skipDuplicates?: boolean
+}
+
+export type DepartmentMembershipUpsertWithWhereUniqueWithoutZoneInput = {
+  where: Prisma.DepartmentMembershipWhereUniqueInput
+  update: Prisma.XOR<Prisma.DepartmentMembershipUpdateWithoutZoneInput, Prisma.DepartmentMembershipUncheckedUpdateWithoutZoneInput>
+  create: Prisma.XOR<Prisma.DepartmentMembershipCreateWithoutZoneInput, Prisma.DepartmentMembershipUncheckedCreateWithoutZoneInput>
+}
+
+export type DepartmentMembershipUpdateWithWhereUniqueWithoutZoneInput = {
+  where: Prisma.DepartmentMembershipWhereUniqueInput
+  data: Prisma.XOR<Prisma.DepartmentMembershipUpdateWithoutZoneInput, Prisma.DepartmentMembershipUncheckedUpdateWithoutZoneInput>
+}
+
+export type DepartmentMembershipUpdateManyWithWhereWithoutZoneInput = {
+  where: Prisma.DepartmentMembershipScalarWhereInput
+  data: Prisma.XOR<Prisma.DepartmentMembershipUpdateManyMutationInput, Prisma.DepartmentMembershipUncheckedUpdateManyWithoutZoneInput>
 }
 
 export type DepartmentMembershipCreateWithoutUserInput = {
   id?: string
   resumeId: string
   address?: string | null
-  departmentRole: $Enums.DepartmentRole
   joinedAt?: Date | string
   isActive?: boolean
+  zone?: Prisma.ZoneCreateNestedOneWithoutDepartmentMemberInput
   department: Prisma.DepartmentCreateNestedOneWithoutMembershipsInput
+  assignment?: Prisma.AssignmentCreateNestedManyWithoutDepartmentMemberInput
 }
 
 export type DepartmentMembershipUncheckedCreateWithoutUserInput = {
@@ -558,9 +735,10 @@ export type DepartmentMembershipUncheckedCreateWithoutUserInput = {
   departmentId: string
   resumeId: string
   address?: string | null
-  departmentRole: $Enums.DepartmentRole
+  zoneId?: string | null
   joinedAt?: Date | string
   isActive?: boolean
+  assignment?: Prisma.AssignmentUncheckedCreateNestedManyWithoutDepartmentMemberInput
 }
 
 export type DepartmentMembershipCreateOrConnectWithoutUserInput = {
@@ -594,7 +772,7 @@ export type DepartmentMembershipCreateManyDepartmentInput = {
   userId: string
   resumeId: string
   address?: string | null
-  departmentRole: $Enums.DepartmentRole
+  zoneId?: string | null
   joinedAt?: Date | string
   isActive?: boolean
 }
@@ -603,10 +781,11 @@ export type DepartmentMembershipUpdateWithoutDepartmentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFieldUpdateOperationsInput | $Enums.DepartmentRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  zone?: Prisma.ZoneUpdateOneWithoutDepartmentMemberNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutStaffNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutDepartmentMemberNestedInput
 }
 
 export type DepartmentMembershipUncheckedUpdateWithoutDepartmentInput = {
@@ -614,9 +793,10 @@ export type DepartmentMembershipUncheckedUpdateWithoutDepartmentInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFieldUpdateOperationsInput | $Enums.DepartmentRole
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutDepartmentMemberNestedInput
 }
 
 export type DepartmentMembershipUncheckedUpdateManyWithoutDepartmentInput = {
@@ -624,7 +804,49 @@ export type DepartmentMembershipUncheckedUpdateManyWithoutDepartmentInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFieldUpdateOperationsInput | $Enums.DepartmentRole
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+export type DepartmentMembershipCreateManyZoneInput = {
+  id?: string
+  userId: string
+  departmentId: string
+  resumeId: string
+  address?: string | null
+  joinedAt?: Date | string
+  isActive?: boolean
+}
+
+export type DepartmentMembershipUpdateWithoutZoneInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  resumeId?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  user?: Prisma.UserUpdateOneRequiredWithoutStaffNestedInput
+  department?: Prisma.DepartmentUpdateOneRequiredWithoutMembershipsNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutDepartmentMemberNestedInput
+}
+
+export type DepartmentMembershipUncheckedUpdateWithoutZoneInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  resumeId?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutDepartmentMemberNestedInput
+}
+
+export type DepartmentMembershipUncheckedUpdateManyWithoutZoneInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  departmentId?: Prisma.StringFieldUpdateOperationsInput | string
+  resumeId?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
@@ -634,7 +856,7 @@ export type DepartmentMembershipCreateManyUserInput = {
   departmentId: string
   resumeId: string
   address?: string | null
-  departmentRole: $Enums.DepartmentRole
+  zoneId?: string | null
   joinedAt?: Date | string
   isActive?: boolean
 }
@@ -643,10 +865,11 @@ export type DepartmentMembershipUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFieldUpdateOperationsInput | $Enums.DepartmentRole
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  zone?: Prisma.ZoneUpdateOneWithoutDepartmentMemberNestedInput
   department?: Prisma.DepartmentUpdateOneRequiredWithoutMembershipsNestedInput
+  assignment?: Prisma.AssignmentUpdateManyWithoutDepartmentMemberNestedInput
 }
 
 export type DepartmentMembershipUncheckedUpdateWithoutUserInput = {
@@ -654,9 +877,10 @@ export type DepartmentMembershipUncheckedUpdateWithoutUserInput = {
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
   resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFieldUpdateOperationsInput | $Enums.DepartmentRole
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  assignment?: Prisma.AssignmentUncheckedUpdateManyWithoutDepartmentMemberNestedInput
 }
 
 export type DepartmentMembershipUncheckedUpdateManyWithoutUserInput = {
@@ -664,11 +888,40 @@ export type DepartmentMembershipUncheckedUpdateManyWithoutUserInput = {
   departmentId?: Prisma.StringFieldUpdateOperationsInput | string
   resumeId?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  departmentRole?: Prisma.EnumDepartmentRoleFieldUpdateOperationsInput | $Enums.DepartmentRole
+  zoneId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
+
+/**
+ * Count Type DepartmentMembershipCountOutputType
+ */
+
+export type DepartmentMembershipCountOutputType = {
+  assignment: number
+}
+
+export type DepartmentMembershipCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  assignment?: boolean | DepartmentMembershipCountOutputTypeCountAssignmentArgs
+}
+
+/**
+ * DepartmentMembershipCountOutputType without action
+ */
+export type DepartmentMembershipCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the DepartmentMembershipCountOutputType
+   */
+  select?: Prisma.DepartmentMembershipCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * DepartmentMembershipCountOutputType without action
+ */
+export type DepartmentMembershipCountOutputTypeCountAssignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AssignmentWhereInput
+}
 
 
 export type DepartmentMembershipSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -677,11 +930,14 @@ export type DepartmentMembershipSelect<ExtArgs extends runtime.Types.Extensions.
   departmentId?: boolean
   resumeId?: boolean
   address?: boolean
-  departmentRole?: boolean
+  zoneId?: boolean
   joinedAt?: boolean
   isActive?: boolean
+  zone?: boolean | Prisma.DepartmentMembership$zoneArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  assignment?: boolean | Prisma.DepartmentMembership$assignmentArgs<ExtArgs>
+  _count?: boolean | Prisma.DepartmentMembershipCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["departmentMembership"]>
 
 export type DepartmentMembershipSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -690,9 +946,10 @@ export type DepartmentMembershipSelectCreateManyAndReturn<ExtArgs extends runtim
   departmentId?: boolean
   resumeId?: boolean
   address?: boolean
-  departmentRole?: boolean
+  zoneId?: boolean
   joinedAt?: boolean
   isActive?: boolean
+  zone?: boolean | Prisma.DepartmentMembership$zoneArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["departmentMembership"]>
@@ -703,9 +960,10 @@ export type DepartmentMembershipSelectUpdateManyAndReturn<ExtArgs extends runtim
   departmentId?: boolean
   resumeId?: boolean
   address?: boolean
-  departmentRole?: boolean
+  zoneId?: boolean
   joinedAt?: boolean
   isActive?: boolean
+  zone?: boolean | Prisma.DepartmentMembership$zoneArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["departmentMembership"]>
@@ -716,21 +974,26 @@ export type DepartmentMembershipSelectScalar = {
   departmentId?: boolean
   resumeId?: boolean
   address?: boolean
-  departmentRole?: boolean
+  zoneId?: boolean
   joinedAt?: boolean
   isActive?: boolean
 }
 
-export type DepartmentMembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "departmentId" | "resumeId" | "address" | "departmentRole" | "joinedAt" | "isActive", ExtArgs["result"]["departmentMembership"]>
+export type DepartmentMembershipOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "departmentId" | "resumeId" | "address" | "zoneId" | "joinedAt" | "isActive", ExtArgs["result"]["departmentMembership"]>
 export type DepartmentMembershipInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  zone?: boolean | Prisma.DepartmentMembership$zoneArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
+  assignment?: boolean | Prisma.DepartmentMembership$assignmentArgs<ExtArgs>
+  _count?: boolean | Prisma.DepartmentMembershipCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DepartmentMembershipIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  zone?: boolean | Prisma.DepartmentMembership$zoneArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
 }
 export type DepartmentMembershipIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  zone?: boolean | Prisma.DepartmentMembership$zoneArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   department?: boolean | Prisma.DepartmentDefaultArgs<ExtArgs>
 }
@@ -738,8 +1001,10 @@ export type DepartmentMembershipIncludeUpdateManyAndReturn<ExtArgs extends runti
 export type $DepartmentMembershipPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "DepartmentMembership"
   objects: {
+    zone: Prisma.$ZonePayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs>
     department: Prisma.$DepartmentPayload<ExtArgs>
+    assignment: Prisma.$AssignmentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -747,7 +1012,7 @@ export type $DepartmentMembershipPayload<ExtArgs extends runtime.Types.Extension
     departmentId: string
     resumeId: string
     address: string | null
-    departmentRole: $Enums.DepartmentRole
+    zoneId: string | null
     joinedAt: Date
     isActive: boolean
   }, ExtArgs["result"]["departmentMembership"]>
@@ -1144,8 +1409,10 @@ readonly fields: DepartmentMembershipFieldRefs;
  */
 export interface Prisma__DepartmentMembershipClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  zone<T extends Prisma.DepartmentMembership$zoneArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DepartmentMembership$zoneArgs<ExtArgs>>): Prisma.Prisma__ZoneClient<runtime.Types.Result.GetResult<Prisma.$ZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   department<T extends Prisma.DepartmentDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DepartmentDefaultArgs<ExtArgs>>): Prisma.Prisma__DepartmentClient<runtime.Types.Result.GetResult<Prisma.$DepartmentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  assignment<T extends Prisma.DepartmentMembership$assignmentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DepartmentMembership$assignmentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1180,7 +1447,7 @@ export interface DepartmentMembershipFieldRefs {
   readonly departmentId: Prisma.FieldRef<"DepartmentMembership", 'String'>
   readonly resumeId: Prisma.FieldRef<"DepartmentMembership", 'String'>
   readonly address: Prisma.FieldRef<"DepartmentMembership", 'String'>
-  readonly departmentRole: Prisma.FieldRef<"DepartmentMembership", 'DepartmentRole'>
+  readonly zoneId: Prisma.FieldRef<"DepartmentMembership", 'String'>
   readonly joinedAt: Prisma.FieldRef<"DepartmentMembership", 'DateTime'>
   readonly isActive: Prisma.FieldRef<"DepartmentMembership", 'Boolean'>
 }
@@ -1581,6 +1848,49 @@ export type DepartmentMembershipDeleteManyArgs<ExtArgs extends runtime.Types.Ext
    * Limit how many DepartmentMemberships to delete.
    */
   limit?: number
+}
+
+/**
+ * DepartmentMembership.zone
+ */
+export type DepartmentMembership$zoneArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Zone
+   */
+  select?: Prisma.ZoneSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Zone
+   */
+  omit?: Prisma.ZoneOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ZoneInclude<ExtArgs> | null
+  where?: Prisma.ZoneWhereInput
+}
+
+/**
+ * DepartmentMembership.assignment
+ */
+export type DepartmentMembership$assignmentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Assignment
+   */
+  select?: Prisma.AssignmentSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Assignment
+   */
+  omit?: Prisma.AssignmentOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AssignmentInclude<ExtArgs> | null
+  where?: Prisma.AssignmentWhereInput
+  orderBy?: Prisma.AssignmentOrderByWithRelationInput | Prisma.AssignmentOrderByWithRelationInput[]
+  cursor?: Prisma.AssignmentWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AssignmentScalarFieldEnum | Prisma.AssignmentScalarFieldEnum[]
 }
 
 /**

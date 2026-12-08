@@ -1,81 +1,48 @@
+
 import { prisma } from "../../lib/prisma";
 import { Location } from "./location.interface";
 
 const getLocation = async () => {
-  const result = await prisma.serviceLocation.findMany();
+  const result = await prisma.zone.findMany();
   return result;
 };
 
-const getLocationById = async (id:string)=>{
-  const result = await prisma.serviceLocation.findFirst({
-    where:{
-      id
-    }
-  })
+const getLocationById = async (id: string) => {
+  const result = await prisma.zone.findFirst({
+    where: {
+      id,
+    },
+  });
   return result;
-}
+};
 
 const createLocation = async (payload: Location) => {
-  const {
-    label,
-    addressLine,
-    area,
-    ward,
-    city,
-    postalCode,
-    latitude,
-    longitude,
-    landmark,
-  } = payload;
-  const result = await prisma.serviceLocation.create({
-    data: {
-      label,
-      addressLine,
-      area,
-      ward,
-      city,
-      postalCode,
-      latitude,
-      longitude,
-      landmark,
-    },
+  const result = await prisma.zone.create({
+    data:payload,
+  });
+  return result;
+};
+
+const createManyLocation = async (payload: Location[]) => {
+  const result = await prisma.zone.createMany({
+    data: payload,
+    skipDuplicates: true,
   });
   return result;
 };
 
 const updateLocation = async (payload: Location, id: string) => {
-  const {
-    label,
-    addressLine,
-    area,
-    ward,
-    city,
-    postalCode,
-    latitude,
-    longitude,
-    landmark,
-  } = payload;
-  const result = await prisma.serviceLocation.update({
+  const result = await prisma.zone.update({
     where: {
       id,
     },
-    data: {
-      label,
-      addressLine,
-      area,
-      ward,
-      city,
-      postalCode,
-      latitude,
-      longitude,
-      landmark,
-    },
+    data: payload
   });
   return result;
 };
 
 const deleteLocation = async (id: string) => {
-  const result = await prisma.serviceLocation.delete({
+  const result = await prisma.zone.delete({
     where: {
       id,
     },
@@ -86,6 +53,7 @@ const deleteLocation = async (id: string) => {
 export const LocationServices = {
   getLocationById,
   getLocation,
+  createManyLocation,
   createLocation,
   updateLocation,
   deleteLocation,

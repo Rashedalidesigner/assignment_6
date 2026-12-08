@@ -87,10 +87,10 @@ export type Category = Prisma.CategoryModel
  */
 export type Feedback = Prisma.FeedbackModel
 /**
- * Model ServiceLocation
+ * Model Zone
  * 
  */
-export type ServiceLocation = Prisma.ServiceLocationModel
+export type Zone = Prisma.ZoneModel
 /**
  * Model Technician
  * 

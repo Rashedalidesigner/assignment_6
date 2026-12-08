@@ -1,12 +1,8 @@
 import { Request, Response } from "express";
-import { prisma } from "../../lib/prisma";
 import { catchAsync } from "../../utils/catchAsync";
 import { sendResponse } from "../../utils/sendResponse";
 import httpStatus from "http-status";
 import { CategoryServices } from "./category.service";
-import { Category } from "./categore.interface";
-import { error } from "node:console";
-import { unknown } from "zod";
 
 const GetCategory = catchAsync(async (req: Request, res: Response) => {
   const result = await CategoryServices.GetCategory();
@@ -23,6 +19,18 @@ const PostCategory = catchAsync(async (req: Request, res: Response) => {
   const payload = req.body
 
   const result = await CategoryServices.PostCategory(payload);
+  sendResponse(res,{
+    statusCode:httpStatus.OK,
+    success:true,
+    message:"Category Created successfull",
+    data:result
+  });
+});
+
+const PostManyCategory = catchAsync(async (req: Request, res: Response) => {
+  const payload = req.body
+
+  const result = await CategoryServices.PostManyCategory(payload);
   sendResponse(res,{
     statusCode:httpStatus.OK,
     success:true,
@@ -59,6 +67,7 @@ const deleteCategory = catchAsync(async (req:Request,res:Response)=>{
 export const CategoryController = {
   GetCategory,
   PostCategory,
+  PostManyCategory,
   updateCategory,
   deleteCategory,
 };

@@ -60,7 +60,7 @@ export const ModelName = {
   AuditLog: 'AuditLog',
   Category: 'Category',
   Feedback: 'Feedback',
-  ServiceLocation: 'ServiceLocation',
+  Zone: 'Zone',
   Technician: 'Technician',
   User: 'User'
 } as const
@@ -87,9 +87,10 @@ export const ComplaintScalarFieldEnum = {
   description: 'description',
   priority: 'priority',
   citizenId: 'citizenId',
-  categoryId: 'categoryId',
-  locationId: 'locationId',
-  departmentId: 'departmentId',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  zoneId: 'zoneId',
+  imageId: 'imageId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -103,7 +104,7 @@ export const DepartmentMembershipScalarFieldEnum = {
   departmentId: 'departmentId',
   resumeId: 'resumeId',
   address: 'address',
-  departmentRole: 'departmentRole',
+  zoneId: 'zoneId',
   joinedAt: 'joinedAt',
   isActive: 'isActive'
 } as const
@@ -116,8 +117,7 @@ export const DepartmentScalarFieldEnum = {
   name: 'name',
   code: 'code',
   description: 'description',
-  email: 'email',
-  phone: 'phone',
+  departmentHeadId: 'departmentHeadId',
   isActive: 'isActive',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -142,9 +142,15 @@ export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[k
 
 export const AssignmentScalarFieldEnum = {
   id: 'id',
-  compaintId: 'compaintId',
+  complaintId: 'complaintId',
+  departmentId: 'departmentId',
+  categoryId: 'categoryId',
+  zoneId: 'zoneId',
+  departmentMemberId: 'departmentMemberId',
   technicianId: 'technicianId',
-  workStatus: 'workStatus'
+  workStatus: 'workStatus',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type AssignmentScalarFieldEnum = (typeof AssignmentScalarFieldEnum)[keyof typeof AssignmentScalarFieldEnum]
@@ -206,30 +212,26 @@ export const FeedbackScalarFieldEnum = {
 export type FeedbackScalarFieldEnum = (typeof FeedbackScalarFieldEnum)[keyof typeof FeedbackScalarFieldEnum]
 
 
-export const ServiceLocationScalarFieldEnum = {
+export const ZoneScalarFieldEnum = {
   id: 'id',
-  label: 'label',
-  addressLine: 'addressLine',
-  area: 'area',
-  ward: 'ward',
-  city: 'city',
-  postalCode: 'postalCode',
+  name: 'name',
+  zoonnumber: 'zoonnumber',
   latitude: 'latitude',
   longitude: 'longitude',
-  landmark: 'landmark',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type ServiceLocationScalarFieldEnum = (typeof ServiceLocationScalarFieldEnum)[keyof typeof ServiceLocationScalarFieldEnum]
+export type ZoneScalarFieldEnum = (typeof ZoneScalarFieldEnum)[keyof typeof ZoneScalarFieldEnum]
 
 
 export const TechnicianScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   experienceYears: 'experienceYears',
-  specialization: 'specialization',
   address: 'address',
+  specialization: 'specialization',
+  zoneId: 'zoneId',
   status: 'status',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -248,8 +250,8 @@ export const UserScalarFieldEnum = {
   googleId: 'googleId',
   imageurl: 'imageurl',
   imageId: 'imageId',
+  Status: 'Status',
   authProvider: 'authProvider',
-  status: 'status',
   role: 'role',
   isActive: 'isActive',
   isemailVerified: 'isemailVerified',

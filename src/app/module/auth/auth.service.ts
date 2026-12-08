@@ -109,7 +109,7 @@ const verifyCitizenEmail = async (payload: IVerifyEmailPayload) => {
     where: { email },
   });
 
-  if (isUserExist?.status === "BLOCKED") {
+  if (isUserExist?.Status === "BLOCKED") {
     throw new AppError(httpStatus.FORBIDDEN, "User is Blocked");
   }
 
@@ -117,7 +117,7 @@ const verifyCitizenEmail = async (payload: IVerifyEmailPayload) => {
     throw new AppError(httpStatus.CONFLICT, "Email ALready Verified");
   }
 
-  if ( isUserExist?.status === "DELETED") {
+  if ( isUserExist?.Status === "DELETED") {
     throw new AppError(httpStatus.FORBIDDEN, "User is Deleted");
   }
 
@@ -207,25 +207,26 @@ const verifyCitizenEmail = async (payload: IVerifyEmailPayload) => {
 };
 
 const loginUser = async (payload: ILoginUserPayload) => {
-  // throw new Error("Test Error");
 
   const { password } = payload;
+  console.log(payload)
   const email = payload.email.trim().toLowerCase();
-
   const user = await prisma.user.findUnique({
     where: { email },
   });
+
+  console.log(user)
 
   if (!user) {
     // throw new Error("User not found");
     throw new AppError(httpStatus.NOT_FOUND, "User Not Found");
   }
 
-  if (user.status === Status.BLOCKED) {
+  if (user.Status === Status.BLOCKED) {
     throw new AppError(httpStatus.FORBIDDEN, "User is blocked");
   }
 
-  if ( user.status === Status.DELETED) {
+  if ( user.Status === Status.DELETED) {
     throw new AppError(httpStatus.FORBIDDEN, "User is deleted");
   }
 
@@ -235,7 +236,7 @@ const loginUser = async (payload: ILoginUserPayload) => {
       "User Already Has Account Registered With Google. Try To Login With Google.",
     );
   }
-
+console.log(user)
   const isPasswordMatched = await bcrypt.compare(
     password,
     user.password as string,
@@ -308,7 +309,7 @@ const refreshToken = async (token: string) => {
     where: { id: data.userId },
   });
 
-  if (!user || user.status !== Status.ACTIVE) {
+  if (!user || user.Status !== Status.ACTIVE) {
     throw new AppError(
       httpStatus.UNAUTHORIZED,
       "User is inactive or not found",
@@ -398,11 +399,11 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
         throw new AppError(httpStatus.FORBIDDEN, "Email Not Verified");
       }
 
-      if (ifPatientExistWithCredentials.status === Status.BLOCKED) {
+      if (ifPatientExistWithCredentials.Status === Status.BLOCKED) {
         throw new AppError(httpStatus.FORBIDDEN, "User Is Blocked");
       }
 
-      if (ifPatientExistWithCredentials.status === Status.DELETED
+      if (ifPatientExistWithCredentials.Status === Status.DELETED
       ) {
         throw new AppError(httpStatus.FORBIDDEN, "User Is Deleted");
       }
@@ -430,7 +431,7 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
       });
       const tempatePath = path.join(
         process.cwd(),
-        "src/app/templates/patient-welcome-email.ejs",
+        "src/app/templates/citizen-welcome-email.ejs",
       );
 
       const templateData = {
@@ -442,7 +443,7 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
       await transporter.sendMail({
         from: config.email_sender,
         to: user.email,
-        subject: "Welcome To PH Healthcare System",
+        subject: "Welcome To City Complaint & Service Request Platform.",
         // text : `Your OTP is ${otp}`
         // html: `<h1>Your OTP is ${otp}</h1>`
         html,
@@ -454,11 +455,11 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
     throw new AppError(httpStatus.NOT_FOUND, "User Not Found");
   }
 
-  if (user.status === Status.BLOCKED) {
+  if (user.Status === Status.BLOCKED) {
     throw new AppError(httpStatus.FORBIDDEN, "User Is Blocked");
   }
 
-  if ( user.status === Status.DELETED) {
+  if ( user.Status === Status.DELETED) {
     throw new AppError(httpStatus.FORBIDDEN, "User Is Deleted");
   }
 
@@ -500,7 +501,7 @@ const forgotPassword = async (payload: IForgotPasswordPayload) => {
     throw new AppError(httpStatus.NOT_FOUND, "User Does Not Exist!");
   }
 
-  if (isUserExist.status === "BLOCKED") {
+  if (isUserExist.Status === "BLOCKED") {
     throw new AppError(httpStatus.FORBIDDEN, "User is Blocked");
   }
 
@@ -508,7 +509,7 @@ const forgotPassword = async (payload: IForgotPasswordPayload) => {
     throw new AppError(httpStatus.FORBIDDEN, "User Not Verified");
   }
 
-  if (isUserExist.status === "DELETED") {
+  if (isUserExist.Status === "DELETED") {
     throw new AppError(httpStatus.FORBIDDEN, "User is Deleted");
   }
 
@@ -568,7 +569,7 @@ const resetPassword = async (payload: IResetPasswordPayload) => {
     throw new AppError(httpStatus.NOT_FOUND, "User Does Not Exist!");
   }
 
-  if (isUserExist.status === "BLOCKED") {
+  if (isUserExist.Status === "BLOCKED") {
     throw new AppError(httpStatus.FORBIDDEN, "User is Blocked");
   }
 
@@ -576,7 +577,7 @@ const resetPassword = async (payload: IResetPasswordPayload) => {
     throw new AppError(httpStatus.FORBIDDEN, "User Not Verified");
   }
 
-  if ( isUserExist.status === "DELETED") {
+  if ( isUserExist.Status === "DELETED") {
     throw new AppError(httpStatus.FORBIDDEN, "User is Deleted");
   }
 

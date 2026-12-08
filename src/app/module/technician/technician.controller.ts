@@ -1,3 +1,4 @@
+import { Result, Payload } from './../../../../prisma/schema/generated/prisma/internal/prismaNamespace';
 import { Request, Response } from "express";
 import { catchAsync } from "../../utils/catchAsync";
 import { TechnicianService } from "./technician.service";
@@ -39,19 +40,10 @@ const applayTechnician = catchAsync(async (req: Request, res: Response) => {
 });
 
 const approvedTechnician = catchAsync(async (req: Request, res: Response) => {
-  const user = req.user;
+  const user = req.user!;
   const id = req.params?.id as unknown as string;
-  const { email, status } = req.body;
-  console.log(user);
-  if (
-    user?.role == "CITIZEN" ||
-    user?.role == "DEPARTMENT_STAFF" ||
-    user?.role == "TECHNICIAN"
-  ) {
-    throw new Error("Your are not Approvied");
-  }
 
-  const result = await TechnicianService.approviedTechnician(id, email, status);
+  const result = await TechnicianService.approviedTechnician(id, user, req.body);
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
@@ -59,6 +51,32 @@ const approvedTechnician = catchAsync(async (req: Request, res: Response) => {
     data: result,
   });
 });
+
+const multipleTechnician = catchAsync(async (req:Request,res:Response)=>{
+  const payload = req.body;
+
+  const result = await TechnicianService.createMultipleTechnician(payload);
+  sendResponse(res,{
+    statusCode:201,
+    success:true,
+    message:"All Technician created Successfull",
+    data:result
+  })
+  
+})
+
+
+const changeZoneTechnician = catchAsync(async (req:Request,res:Response)=>{
+  const {id} = req.params;
+  const zodeId = req.body;
+  const result = await TechnicianService.changeZoneTechnician(id as string,zodeId);
+  sendResponse(res,{
+    statusCode:200,
+    success:true,
+    message:"Zone Change Successfull",
+    data:result
+  })
+})
 
 const deleteTechnician = catchAsync(async (req: Request, res: Response) => {
   const { id } = req.params;
@@ -72,10 +90,13 @@ const deleteTechnician = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
+
 export const TechnicianController = {
   getTechnician,
   getTechnicianById,
+  multipleTechnician,
   applayTechnician,
   approvedTechnician,
   deleteTechnician,
+  changeZoneTechnician,
 };

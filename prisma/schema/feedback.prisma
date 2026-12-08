@@ -7,7 +7,7 @@ model Feedback {
   createdAt   DateTime @default(now())
 
   complaint Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
-  author    User      @relation("FeedbackAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  author    User      @relation("FeedbackAuthor", fields: [authorId], references: [id], onDelete: Cascade)
 
   @@index([authorId, createdAt])
   @@index([rating, createdAt])

@@ -1,54 +1,99 @@
+
+import { UploadApiResponse } from "cloudinary";
 import { prisma } from "../../lib/prisma";
-import { Complaint, ComplaintUser } from "./complaint.interface";
+import { Complaint } from "./complaint.interface";
+import { cloudinary } from "../../lib/cloudinary";
 
-const getComplaint = async ()=>{
-    const result = await prisma.complaint.findMany();
-    return result;
+const getComplaint = async () => {
+  const result = await prisma.complaint.findMany({
+    orderBy: {
+      createdAt: "desc",
+    },
+    include: {
+      zone: true,
+      citizen: true,
+      attachments: true,
+      feedback: true,
+      assignment: true,
+    },
+  });
+
+  return result;
 };
 
-const createComplaint = async (id:string,payload:Complaint)=>{
-    const {title,description,categoryId,locationId,departmentId} = payload;
-    const result = await prisma.complaint.create({
-        data:{
-            title,
-            description,
-            locationId,
-            citizenId:id,
-            categoryId,
-            departmentId
-        }
-    });
-    return result;
+const createComplaint = async (
+  id: string,
+  payload: Complaint,
+  buffer?: Buffer
+) => {
+  const {
+    title,
+    description,
+    zoneId,
+    priority,
+    longitude,
+    latitude,
+  } = payload;
+
+  let imageUrl = "";
+
+  // Upload image to Cloudinary only if an image is provided
+  if (buffer) {
+    const cloudinaryResult = await new Promise<UploadApiResponse>(
+      (resolve, reject) => {
+        cloudinary.uploader
+          .upload_stream(
+            {
+              folder: "citycare/complaints",
+              resource_type: "image",
+            },
+            (error, result) => {
+              if (error) return reject(error);
+
+              if (!result) {
+                return reject(
+                  new Error("No result returned from Cloudinary")
+                );
+              }
+
+              resolve(result);
+            }
+          )
+          .end(buffer);
+      }
+    );
+
+    imageUrl = cloudinaryResult.secure_url;
+  }
+
+  const result = await prisma.complaint.create({
+    data: {
+      title,
+      description,
+      zoneId,
+      citizenId: id,
+      imageId: imageUrl,
+      priority,
+      latitude,
+      longitude,
+    },
+  });
+
+  return result;
 };
 
-const updateComplaint = async (payload:Complaint,id:string)=>{
-    const {title,description,status,priority} = payload;
-    const result = await prisma.complaint.update({
-        where:{
-            id
-        },
-        data:{
-            title,
-            description,
-            status,
-            priority: priority as any
-        }
-    });
-    return result;
-};
+const deleteComplaint = async (id: string) => {
+  const result = await prisma.complaint.delete({
+    where: {
+      id,
+    },
+  });
 
-const deleteComplaint = async (id:string)=>{
-    const result = await prisma.complaint.delete({
-        where:{
-            id
-        }
-    });
-    return result;
+  return result;
 };
 
 export const ComplaintServices = {
-    getComplaint,
-    createComplaint,
-    updateComplaint,
-    deleteComplaint
-}
+  getComplaint,
+  createComplaint,
+  deleteComplaint,
+};

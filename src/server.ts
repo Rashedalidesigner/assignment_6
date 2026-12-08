@@ -15,8 +15,9 @@ const PORT = Number(process.env.PORT) || Number(config.port) || 5000;
 const main = async () => {
     try {
         console.log("Connecting to Database...");
-
+// console.log(config.database_url);
         await prisma.$connect();
+
         console.log("Connected to the database successfully.");
 
         console.log("Connecting to Redis...");
@@ -41,12 +42,6 @@ const main = async () => {
             try {
                 await seedSuperAdmin();
                 console.log("Super Admin seed completed.");
-
-                await seedManagerAdmin();
-                console.log("Manager Admin seed completed.");
-
-                await seedTesterTechnician();
-                console.log("Tester Technician seed completed.");
             } catch (error) {
                 console.error("Database seeding failed:", error);
             }

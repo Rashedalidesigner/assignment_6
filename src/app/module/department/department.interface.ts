@@ -3,6 +3,5 @@ export interface Department {
   name: string;
   description: string;
   code: string;
-  email?: string;
-  phone?: string;
+  departmentHeadId?: string;
 }

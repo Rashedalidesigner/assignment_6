@@ -1,4 +1,4 @@
-import { DepartmentRole, Status, UserRole } from "../../../../prisma/schema/generated/prisma/enums";
+import { Status, UserRole } from "../../../../prisma/schema/generated/prisma/enums";
 
 export interface Staff {
   id: string;
@@ -11,7 +11,7 @@ export interface Staff {
   departmentId: string;
   resumeId:string;
   address:string;
-  departmentRole:DepartmentRole
+  departmentRole:UserRole
 }
 
 export interface IUser {
