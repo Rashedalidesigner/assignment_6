@@ -12,6 +12,7 @@ import config from "../../config";
 
 const registerPatient = catchAsync(async (req: Request, res: Response) => {
   await AuthService.registerCitizen(req.body);
+  console.log(req.body)
 
   sendResponse(res, {
     statusCode: httpStatus.CREATED,
