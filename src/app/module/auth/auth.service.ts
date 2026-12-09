@@ -102,11 +102,11 @@ const registerCitizen = async (payload: IRegistercitizenPayload) => {
 const verifyCitizenEmail = async (payload: IVerifyEmailPayload) => {
   const otp = payload.otp;
   const email = payload.email.trim().toLowerCase();
-console.log(email,otp)
+// console.log(email,otp)
   const isUserExist = await prisma.user.findUnique({
     where: { email },
   });
-console.log(isUserExist)
+console.log(isUserExist,"check user exits")
   if (isUserExist?.Status === "BLOCKED") {
     throw new AppError(httpStatus.FORBIDDEN, "User is Blocked");
   }
@@ -126,7 +126,7 @@ console.log(isUserExist)
   if (!redisOtp) {
     throw new AppError(httpStatus.BAD_REQUEST, "Invalid OTP");
   }
-
+console.log(otp,"user otp")
   if (redisOtp !== otp) {
     throw new AppError(httpStatus.BAD_REQUEST, "OTP Does Not Match");
   }
@@ -142,7 +142,7 @@ console.log(isUserExist)
   }
 
   const citizenPayload: IRegistercitizenPayload = JSON.parse(rediscitizenData);
-console.log(citizenPayload)
+console.log(citizenPayload,"cityzen data")
   const createdUser = await prisma.user.create({
     data: {
       name: citizenPayload.name,
@@ -156,7 +156,7 @@ console.log(citizenPayload)
   });
 
   await redisClient.del(citizenRegistrationKey);
-console.log(createdUser)
+console.log(createdUser,"create user")
   const tempatePath = path.join(
     process.cwd(),
     "src/app/templates/citizen-welcome-email.ejs",
