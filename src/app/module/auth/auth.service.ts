@@ -26,7 +26,7 @@ import type {
   IResetPasswordPayload,
   IVerifyEmailPayload,
 } from "./auth.interface";
-import transporter from "../../lib/nodemailer";
+import { sendEmail } from "../../lib/brevo";
 
 const registerCitizen = async (payload: IRegistercitizenPayload) => {
   const { name, password,phone } = payload;
@@ -94,8 +94,7 @@ console.log("otp and data save")
 
   const html = await ejs.renderFile(tempatePath, templateData);
 
-  await transporter.sendMail({
-    from: config.email_sender,
+  await sendEmail({
     to: email,
     subject: "Email Verification",
     html,
@@ -171,8 +170,7 @@ const verifyCitizenEmail = async (payload: IVerifyEmailPayload) => {
 
   const html = await ejs.renderFile(tempatePath, templateData);
 
-  await transporter.sendMail({
-    from: config.email_sender,
+  await sendEmail({
     to: email,
     subject: "Welcome To City Complaint & Service Request Platform.",
     // text : `Your OTP is ${otp}`
@@ -438,8 +436,7 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
 
       const html = await ejs.renderFile(tempatePath, templateData);
 
-      await transporter.sendMail({
-        from: config.email_sender,
+      await sendEmail({
         to: user.email,
         subject: "Welcome To City Complaint & Service Request Platform.",
         // text : `Your OTP is ${otp}`
@@ -544,8 +541,7 @@ const forgotPassword = async (payload: IForgotPasswordPayload) => {
 
   const html = await ejs.renderFile(tempatePath, templateData);
 
-  await transporter.sendMail({
-    from: config.email_sender,
+  await sendEmail({
     to: isUserExist.email,
     subject: "Forgot Password",
     // text : `Your OTP is ${otp}`
@@ -622,8 +618,7 @@ const resetPassword = async (payload: IResetPasswordPayload) => {
 
   const html = await ejs.renderFile(tempatePath, templateData);
 
-  await transporter.sendMail({
-    from: config.email_sender,
+  await sendEmail({
     to: isUserExist.email,
     subject: "Password Changed",
     // text : `Your OTP is ${otp}`

@@ -14,7 +14,7 @@ import config from "../../config";
 import generateRandomPassword from "../../utils/randomPassword";
 import path from "path";
 import ejs from "ejs";
-import transporter from "../../lib/nodemailer";
+import { sendEmail } from "../../lib/brevo";
 
 const getTechnician = async () => {
   const technician = await prisma.technician.findMany({
@@ -80,7 +80,7 @@ const approviedTechnician = async (
   payload: TechnicianApproved,
 ) => {
   const { status } = payload;
-  const { name, email, role } = user;
+  const { email } = user;
 
   const technicianRecord = await prisma.technician.findFirst({
     where: {
@@ -90,6 +90,10 @@ const approviedTechnician = async (
       user: true,
     },
   });
+
+  if (!technicianRecord?.user.email) {
+    throw new Error("Technician email not found");
+  }
 
     const verifyuser = await prisma.user.findUnique({
     where: { email },
@@ -116,9 +120,8 @@ const approviedTechnician = async (
       rejectionReason: "Your submitted information could not be verified.",
     });
 
-    await transporter.sendMail({
-      from: config.email_sender,
-      to: technicianRecord?.user.email,
+    await sendEmail({
+      to: technicianRecord.user.email,
       subject: "Email Verification",
       html,
     });
@@ -153,8 +156,7 @@ const approviedTechnician = async (
       loginUrl: "http://localhost:5000/api/auth/login",
     });
 
-    await transporter.sendMail({
-      from: config.email_sender,
+    await sendEmail({
       to: technicianRecord?.user.email,
       subject: "Email Verification",
       html,

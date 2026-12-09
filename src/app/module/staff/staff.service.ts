@@ -7,7 +7,7 @@ import { cloudinary } from "../../lib/cloudinary";
 import { UploadApiResponse } from "cloudinary";
 import generateRandomPassword from "../../utils/randomPassword";
 import bcrypt from "bcryptjs";
-import transporter from "../../lib/nodemailer";
+import { sendEmail } from "../../lib/brevo";
 
 // Get all staff
 const getStaff = async () => {
@@ -131,8 +131,7 @@ const ApproviedStaff = async (id: string, status: string, user: IUser) => {
         data: { status },
       });
 
-      await transporter.sendMail({
-        from: config.email_sender,
+      await sendEmail({
         to: staff.user.email,
         subject: "Staff Application Update",
         html,
@@ -172,8 +171,7 @@ const ApproviedStaff = async (id: string, status: string, user: IUser) => {
         companyName: "City Complaint and Services",
       });
 
-      await transporter.sendMail({
-        from: config.email_sender,
+      await sendEmail({
         to: result.email,
         subject: "Your Staff Application Has Been Approved",
         html,
@@ -206,8 +204,7 @@ const ApproviedStaff = async (id: string, status: string, user: IUser) => {
         data: { status },
       });
 
-      await transporter.sendMail({
-        from: config.email_sender,
+      await sendEmail({
         to: staff.user.email,
         subject: "Staff Application Update",
         html,
@@ -247,8 +244,7 @@ const ApproviedStaff = async (id: string, status: string, user: IUser) => {
         companyName: "City Complaint and Services",
       });
 
-      await transporter.sendMail({
-        from: config.email_sender,
+      await sendEmail({
         to: result.email,
         subject: "Your Staff Application Has Been Approved",
         html,
