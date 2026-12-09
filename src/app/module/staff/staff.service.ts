@@ -1,6 +1,5 @@
 import { prisma } from "../../lib/prisma";
 import { IUser, Staff } from "./staff.interface";
-import { transporter } from "../../lib/nodemailer";
 import config from "../../config";
 import ejs from "ejs";
 import path from "path";
@@ -8,6 +7,7 @@ import { cloudinary } from "../../lib/cloudinary";
 import { UploadApiResponse } from "cloudinary";
 import generateRandomPassword from "../../utils/randomPassword";
 import bcrypt from "bcryptjs";
+import transporter from "../../lib/nodemailer";
 
 // Get all staff
 const getStaff = async () => {

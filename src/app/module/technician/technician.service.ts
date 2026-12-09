@@ -14,7 +14,7 @@ import config from "../../config";
 import generateRandomPassword from "../../utils/randomPassword";
 import path from "path";
 import ejs from "ejs";
-import { transporter } from "../../lib/nodemailer";
+import transporter from "../../lib/nodemailer";
 
 const getTechnician = async () => {
   const technician = await prisma.technician.findMany({
