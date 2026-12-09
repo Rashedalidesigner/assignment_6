@@ -1,15 +1,18 @@
+
 import type { Request, Response } from "express";
 import httpStatus from "http-status";
+
 import { AppError } from "../../utils/AppError";
 import { catchAsync } from "../../utils/catchAsync";
 import { sendResponse } from "../../utils/sendResponse";
+
 import type { IRequestUser } from "./auth.interface";
 import { AuthService } from "./auth.service";
 import config from "../../config";
 
 const registerPatient = catchAsync(async (req: Request, res: Response) => {
-  const payload = req.body;
-  await AuthService.registerCitizen(payload);
+  await AuthService.registerCitizen(req.body);
+
   sendResponse(res, {
     statusCode: httpStatus.CREATED,
     success: true,
@@ -18,64 +21,67 @@ const registerPatient = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
-const verifyCitizenEmail = catchAsync(async (req: Request, res: Response) => {
-  const payload = req.body;
+const verifyCitizenEmail = catchAsync(
+  async (req: Request, res: Response) => {
+    const result = await AuthService.verifyCitizenEmail(req.body);
 
-  const result = await AuthService.verifyCitizenEmail(payload);
+    const { accessToken, refreshToken, user } = result;
 
-  const { accessToken, refreshToken, user } = result;
+    const isProduction = config.node_env === "production";
 
-  res.cookie("accessToken", accessToken, {
-    httpOnly: true,
-    secure: config.node_env === "development" ? false : true,
-    sameSite: config.node_env === "development" ? "lax" : "none",
-    maxAge: 1000 * 60 * 60 * 24, // 24 hour or 1 day
-  });
-  res.cookie("refreshToken", refreshToken, {
-    httpOnly: true,
-    secure: config.node_env === "development" ? false : true,
-    sameSite: config.node_env === "development" ? "lax" : "none",
-    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
-  });
+    res.cookie("accessToken", accessToken, {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
+      maxAge: 1000 * 60 * 60 * 24,
+      path: "/",
+    });
 
-  sendResponse(res, {
-    statusCode: httpStatus.CREATED,
-    success: true,
-    message: "Email Verified Successfully",
-    data: {
-      accessToken,
-      refreshToken,
-      user
-    },
-  });
-});
+    res.cookie("refreshToken", refreshToken, {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
+      maxAge: 1000 * 60 * 60 * 24 * 7,
+      path: "/",
+    });
+
+    sendResponse(res, {
+      statusCode: httpStatus.CREATED,
+      success: true,
+      message: "Email Verified Successfully",
+      data: user,
+    });
+  },
+);
 
 const loginUser = catchAsync(async (req: Request, res: Response) => {
-  const payload = req.body;
-  const result = await AuthService.loginUser(payload);
+  const result = await AuthService.loginUser(req.body);
+
   const { accessToken, refreshToken } = result;
+
+  const isProduction = config.node_env === "production";
 
   res.cookie("accessToken", accessToken, {
     httpOnly: true,
-    secure: config.node_env === "development" ? false : true,
-    sameSite: config.node_env === "development" ? "lax" : "none",
-    maxAge: 1000 * 60 * 60 * 24, // 24 hour or 1 day
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge: 1000 * 60 * 60 * 24,
+    path: "/",
   });
+
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
-    secure: config.node_env === "development" ? false : true,
-    sameSite: config.node_env === "development" ? "lax" : "none",
-    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge: 1000 * 60 * 60 * 24 * 7,
+    path: "/",
   });
 
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
     message: "User logged in successfully",
-    data: {
-      accessToken,
-      refreshToken,
-    },
+    data: null,
   });
 });
 
@@ -90,6 +96,7 @@ const getMe = catchAsync(async (req: Request, res: Response) => {
   }
 
   const result = await AuthService.getMe(user);
+
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
@@ -99,65 +106,76 @@ const getMe = catchAsync(async (req: Request, res: Response) => {
 });
 
 const refreshToken = catchAsync(async (req: Request, res: Response) => {
-  if (!req.cookies.refreshToken) {
-    throw new AppError(httpStatus.UNAUTHORIZED, "Refresh token is missing");
+  if (!req.cookies?.refreshToken) {
+    throw new AppError(
+      httpStatus.UNAUTHORIZED,
+      "Refresh token is missing",
+    );
   }
-  const result = await AuthService.refreshToken(req.cookies.refreshToken);
+
+  const result = await AuthService.refreshToken(
+    req.cookies.refreshToken,
+  );
+
   const { accessToken, refreshToken: newRefreshToken } = result;
+
+  const isProduction = config.node_env === "production";
 
   res.cookie("accessToken", accessToken, {
     httpOnly: true,
-    secure: config.node_env === "development" ? false : true,
-    sameSite: config.node_env === "development" ? "lax" : "none",
-    maxAge: 1000 * 60 * 60 * 24, // 24 hour or 1 day
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge: 1000 * 60 * 60 * 24,
+    path: "/",
   });
+
   res.cookie("refreshToken", newRefreshToken, {
     httpOnly: true,
-    secure: config.node_env === "development" ? false : true,
-    sameSite: config.node_env === "development" ? "lax" : "none",
-    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge: 1000 * 60 * 60 * 24 * 7,
+    path: "/",
   });
 
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
     message: "New tokens generated successfully",
-    data: {
-      accessToken,
-      refreshToken: newRefreshToken,
-    },
+    data: null,
   });
 });
-const googleLogin = catchAsync(async (req: Request, res: Response) => {
-  const payload = req.body;
 
-  const result = await AuthService.googleLogin(payload);
+const googleLogin = catchAsync(async (req: Request, res: Response) => {
+  const result = await AuthService.googleLogin(req.body);
 
   const { accessToken, refreshToken } = result;
 
+  const isProduction = config.node_env === "production";
+
   res.cookie("accessToken", accessToken, {
     httpOnly: true,
-    secure: config.node_env === "development" ? false : true,
-    sameSite: config.node_env === "development" ? "lax" : "none",
-    maxAge: 1000 * 60 * 60 * 24, // 24 hour or 1 day
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge: 1000 * 60 * 60 * 24,
+    path: "/",
   });
+
   res.cookie("refreshToken", refreshToken, {
     httpOnly: true,
-    secure: config.node_env === "development" ? false : true,
-    sameSite: config.node_env === "development" ? "lax" : "none",
-    maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+    maxAge: 1000 * 60 * 60 * 24 * 7,
+    path: "/",
   });
 
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
-    message: "New tokens generated successfully",
-    data: {
-      accessToken,
-      refreshToken,
-    },
+    message: "Google login successful",
+    data: null,
   });
 });
+
 const forgotPassword = catchAsync(async (req: Request, res: Response) => {
   const payload = req.body;
 
@@ -166,14 +184,13 @@ const forgotPassword = catchAsync(async (req: Request, res: Response) => {
   sendResponse(res, {
     statusCode: httpStatus.OK,
     success: true,
-    message: `OTP Sent To Email : ${payload.email}`,
+    message: `OTP Sent To Email: ${payload.email}`,
     data: null,
   });
 });
-const resetPassword = catchAsync(async (req: Request, res: Response) => {
-  const payload = req.body;
 
-  await AuthService.resetPassword(payload);
+const resetPassword = catchAsync(async (req: Request, res: Response) => {
+  await AuthService.resetPassword(req.body);
 
   sendResponse(res, {
     statusCode: httpStatus.OK,
@@ -183,9 +200,18 @@ const resetPassword = catchAsync(async (req: Request, res: Response) => {
   });
 });
 
-const logout = catchAsync(async (req: Request, res: Response) => {
-  res.clearCookie("accessToken");
-  res.clearCookie("refreshToken");
+const logout = catchAsync(async (_req: Request, res: Response) => {
+  const isProduction = config.node_env === "production";
+
+  const cookieOptions = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" as const : "lax" as const,
+    path: "/",
+  };
+
+  res.clearCookie("accessToken", cookieOptions);
+  res.clearCookie("refreshToken", cookieOptions);
 
   sendResponse(res, {
     statusCode: httpStatus.OK,

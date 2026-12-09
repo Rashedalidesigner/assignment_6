@@ -24,7 +24,7 @@ router.post(
 );
 router.get(
   "/me",
-  auth(UserRole.CITIZEN,UserRole.CITY_ADMIN,UserRole.ZONE_HEAD,UserRole.DEPARTMENT_STAFF,UserRole.TECHNICIAN),
+  auth(UserRole.CITIZEN,UserRole.CITY_ADMIN,UserRole.ZONE_HEAD,UserRole.STAFF,UserRole.TECHNICIAN),
   // validateRequest
   AuthController.getMe,
 );
