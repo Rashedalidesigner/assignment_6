@@ -209,14 +209,10 @@ const verifyCitizenEmail = async (payload: IVerifyEmailPayload) => {
 const loginUser = async (payload: ILoginUserPayload) => {
 
   const { password } = payload;
-  console.log(payload)
   const email = payload.email.trim().toLowerCase();
   const user = await prisma.user.findUnique({
     where: { email },
   });
-
-  console.log(user)
-
   if (!user) {
     // throw new Error("User not found");
     throw new AppError(httpStatus.NOT_FOUND, "User Not Found");
@@ -236,7 +232,7 @@ const loginUser = async (payload: ILoginUserPayload) => {
       "User Already Has Account Registered With Google. Try To Login With Google.",
     );
   }
-console.log(user)
+// console.log(user)
   const isPasswordMatched = await bcrypt.compare(
     password,
     user.password as string,
