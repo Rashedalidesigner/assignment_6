@@ -13,7 +13,6 @@ import {
 } from "../../../../prisma/schema/generated/prisma/enums";
 import config from "../../config";
 import { googleClient } from "../../lib/googleAuth";
-import { transporter } from "../../lib/nodemailer";
 import { prisma } from "../../lib/prisma";
 import { redisClient } from "../../lib/redis";
 import { AppError } from "../../utils/AppError";
@@ -27,6 +26,7 @@ import type {
   IResetPasswordPayload,
   IVerifyEmailPayload,
 } from "./auth.interface";
+import transporter from "../../lib/nodemailer";
 
 const registerCitizen = async (payload: IRegistercitizenPayload) => {
   const { name, password,phone } = payload;

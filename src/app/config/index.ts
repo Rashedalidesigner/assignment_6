@@ -2,7 +2,6 @@ import dotenv from "dotenv";
 import path from "path";
 
 dotenv.config({ path: path.join(process.cwd(), ".env") });
-
 export default {
 	node_env: process.env.NODE_ENV,
 	port: process.env.PORT,
@@ -28,6 +27,8 @@ export default {
 	redis_password: process.env.REDIS_PASSWORD!,
 	redis_host: process.env.REDIS_HOST!,
 	redis_port: process.env.REDIS_PORT!,
+	smtp_host:process.env.SMTP_HOST!,
+	smtp_port:process.env.SMTP_PORT!,
 	smtp_user: process.env.SMTP_USER!,
 	smtp_password: process.env.SMTP_PASSWORD!,
 	email_sender: process.env.EMAIL_SENDER!,
