@@ -8,7 +8,7 @@ const router = Router();
 
 router.patch(
 	"/profile-image",
-	auth(UserRole.CITY_ADMIN, UserRole.ZONE_HEAD, UserRole.DEPARTMENT_STAFF, UserRole.CITIZEN,UserRole.TECHNICIAN),
+	auth(UserRole.CITY_ADMIN, UserRole.ZONE_HEAD, UserRole.STAFF, UserRole.CITIZEN,UserRole.TECHNICIAN,UserRole.FIELD_OFFICER),
 	upload.single("profileImage"),
 	UserController.uploadProfileImage,
 );

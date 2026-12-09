@@ -6,10 +6,10 @@ const router = Router();
 
 router.get("/",AssignmentController.getAllAssignment);
 
-router.post("/",auth("CITY_ADMIN","DEPARTMENT_MANAGER","DEPARTMENT_STAFF"),AssignmentController.createAssignmet);
+router.post("/",auth("CITY_ADMIN","STAFF","ZONE_HEAD","FIELD_OFFICER"),AssignmentController.createAssignmet);
 
-router.patch("/:id",auth("CITY_ADMIN","DEPARTMENT_MANAGER","DEPARTMENT_STAFF","TECHNICIAN"),AssignmentController.updateAssignment);
+router.patch("/:id",auth("CITY_ADMIN","FIELD_OFFICER","STAFF","ZONE_HEAD","TECHNICIAN"),AssignmentController.updateAssignment);
 
-router.delete("/:id",auth("CITY_ADMIN","DEPARTMENT_MANAGER","DEPARTMENT_STAFF"),AssignmentController.deleteAssignment);
+router.delete("/:id",auth("CITY_ADMIN","FIELD_OFFICER","STAFF"),AssignmentController.deleteAssignment);
 
 export const AsiignementRouter = router;
