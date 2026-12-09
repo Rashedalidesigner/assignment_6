@@ -1,6 +1,7 @@
 
 import app from "./app";
 import config from "./app/config";
+import transporter from "./app/lib/nodemailer";
 import { prisma } from "./app/lib/prisma";
 import { redisClient } from "./app/lib/redis";
 import {
@@ -31,6 +32,8 @@ const main = async () => {
     await seedSuperAdmin();
     console.log("Super Admin seed completed.");
 
+    transporter.verify();
+    console.log("nodemailer is connected")
     // Uncomment if you want these seeds on startup too.
     // await seedManagerAdmin();
     // await seedTesterTechnician();
