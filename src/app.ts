@@ -39,6 +39,45 @@ app.use(
   })
 );
 
+
+app.get("/api/test/brevo", async (req, res) => {
+  try {
+    const response = await fetch(
+      "https://api.brevo.com/v3/account",
+      {
+        method: "GET",
+        headers: {
+          "api-key": process.env.BREVO_API_KEY!,
+          Accept: "application/json",
+        },
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return res.status(response.status).json({
+        success: false,
+        message: "Brevo connection failed",
+        error: data.message,
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Brevo connected successfully!",
+      companyName: data.companyName,
+      email: data.email,
+    });
+  } catch (error) {
+    console.error("Brevo connection error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to connect to Brevo",
+    });
+  }
+});
 // 2. Security headers.
 app.use(
   helmet({
