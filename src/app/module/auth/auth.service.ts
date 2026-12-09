@@ -371,7 +371,7 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
     );
   }
 
-  const ifcitizenExistWithGoogleAuth = await prisma.user.findUnique({
+  const ifcitizenExistWithGoogleAuth = await prisma.user.findFirst({
     where: {
       email: googleIdTokenPayload.email,
       role: UserRole.CITIZEN,
@@ -382,7 +382,7 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
   let user = ifcitizenExistWithGoogleAuth;
 
   if (!ifcitizenExistWithGoogleAuth) {
-    const ifPatientExistWithCredentials = await prisma.user.findUnique({
+    const ifPatientExistWithCredentials = await prisma.user.findFirst({
       where: {
         email: googleIdTokenPayload.email,
         role: UserRole.CITIZEN,
@@ -423,6 +423,7 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
           googleId: googleIdTokenPayload.sub,
           authProvider: AuthProvider.GOOGLE,
           isemailVerified: true,
+          Status:Status.ACTIVE
         },
       });
       const tempatePath = path.join(

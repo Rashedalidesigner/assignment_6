@@ -5,7 +5,7 @@ import { upload } from "../../lib/multer";
 
 const router = Router();
 
-router.get("/", ComplaintController.getComplaint);
+router.get("/",auth("CITY_ADMIN","CITIZEN","FIELD_OFFICER","STAFF","TECHNICIAN","ZONE_HEAD"), ComplaintController.getComplaint);
 router.post("/",auth("CITIZEN"), upload.single("image"), ComplaintController.createComplaint);
 router.delete("/:id", ComplaintController.deleteComplaint);
 

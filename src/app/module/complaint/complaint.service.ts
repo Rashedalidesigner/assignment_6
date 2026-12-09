@@ -4,8 +4,59 @@ import { prisma } from "../../lib/prisma";
 import { Complaint } from "./complaint.interface";
 import { cloudinary } from "../../lib/cloudinary";
 
-const getComplaint = async () => {
+const getComplaint = async (userId: string, role: string) => {
+  let whereCondition: any = {};
+
+  // Admin can see all complaints
+  if (role === "SUPER_ADMIN" || role === "CITY_ADMIN") {
+    whereCondition = {};
+  }
+
+  // Staff can see complaints from their assigned zone
+  else if (role === "DEPARTMENT_STAFF") {
+    const staff = await prisma.departmentMembership.findFirst({
+      where: {
+        userId,
+        status: "APPROVED",
+      },
+      select: {
+        zoneId: true,
+      },
+    });
+
+    if (!staff?.zoneId) {
+      return [];
+    }
+
+    whereCondition = {
+      zoneId: staff.zoneId,
+    };
+  }
+
+  // Technician can see complaints from their assigned zone
+  else if (role === "TECHNICIAN") {
+    const technician = await prisma.technician.findFirst({
+      where: {
+        userId,
+      },
+      select: {
+        zoneId: true,
+      },
+    });
+
+    if (!technician?.zoneId) {
+      return [];
+    }
+
+    whereCondition = {
+      zoneId: technician.zoneId,
+    };
+  } else {
+    throw new Error("You are not authorized to view complaints");
+  }
+
   const result = await prisma.complaint.findMany({
+    where: whereCondition,
     orderBy: {
       createdAt: "desc",
     },
@@ -37,7 +88,6 @@ const createComplaint = async (
 
   let imageUrl = "";
 
-  // Upload image to Cloudinary only if an image is provided
   if (buffer) {
     const cloudinaryResult = await new Promise<UploadApiResponse>(
       (resolve, reject) => {

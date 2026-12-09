@@ -7,7 +7,8 @@ import { AppError } from "../../utils/AppError";
 
 const getComplaint = catchAsync(async (req:Request,res:Response)=>{
     const id = req.params;
-    const result = await ComplaintServices.getComplaint();
+    const {userId,role}= req.user!;
+    const result = await ComplaintServices.getComplaint(userId,role);
 
   sendResponse(res, {
     statusCode: httpStatus.OK,
