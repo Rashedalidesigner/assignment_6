@@ -24,6 +24,7 @@ const registerPatient = catchAsync(async (req: Request, res: Response) => {
 
 const verifyCitizenEmail = catchAsync(
   async (req: Request, res: Response) => {
+    console.log(req.body)
     const result = await AuthService.verifyCitizenEmail(req.body);
 
     const { accessToken, refreshToken, user } = result;
