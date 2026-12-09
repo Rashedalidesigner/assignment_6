@@ -149,7 +149,7 @@ console.log(citizenPayload,"cityzen data")
       email: citizenPayload.email,
       password: citizenPayload.password,
       role: UserRole.CITIZEN,
-      status: Status.ACTIVE,
+      Status: Status.ACTIVE,
       isemailVerified: true,
     },
     omit: { password: true },
