@@ -72,6 +72,26 @@ const getComplaint = async (userId: string, role: string) => {
   return result;
 };
 
+// Get only the authenticated citizen's complaints
+const getMyComplaints = async (userId: string) => {
+  const result = await prisma.complaint.findMany({
+    where: {
+      citizenId: userId,
+    },
+    orderBy: {
+      createdAt: "desc",
+    },
+    include: {
+      zone: true,
+      attachments: true,
+      feedback: true,
+      assignment: true,
+    },
+  });
+
+  return result;
+};
+
 const createComplaint = async (
   id: string,
   payload: Complaint,
@@ -144,6 +164,7 @@ const deleteComplaint = async (id: string) => {
 
 export const ComplaintServices = {
   getComplaint,
+  getMyComplaints,
   createComplaint,
   deleteComplaint,
 };
