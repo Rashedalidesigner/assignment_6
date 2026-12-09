@@ -32,11 +32,10 @@ const registerCitizen = async (payload: IRegistercitizenPayload) => {
   const { name, password,phone } = payload;
 
   const email = payload.email.trim().toLowerCase();
-console.log(email,name,password,phone)
   const isUserExists = await prisma.user.findUnique({
     where: { email },
   });
-  console.log(isUserExists)
+
 
   if (isUserExists) {
     throw new AppError(
@@ -53,7 +52,6 @@ console.log(email,name,password,phone)
   if (config.node_env === "development") {
     console.log(`[dev] OTP ${email} : ${otpValue}`);
   }
-console.log(otpKey,otpValue)
   await redisClient.set(otpKey, otpValue, {
     expiration: {
       type: "EX",
@@ -68,7 +66,7 @@ console.log(otpKey,otpValue)
     password: hashedPassword,
     phone,
   };
-console.log(redisUserDataPayload)
+
   await redisClient.set(
     citizenRegistrationKey,
     JSON.stringify(redisUserDataPayload),
@@ -79,7 +77,7 @@ console.log(redisUserDataPayload)
       },
     },
   );
-console.log("otp and data save")
+
   const tempatePath = path.join(
     process.cwd(),
     "src/app/templates/registration-user-otp.ejs",
@@ -104,11 +102,11 @@ console.log("otp and data save")
 const verifyCitizenEmail = async (payload: IVerifyEmailPayload) => {
   const otp = payload.otp;
   const email = payload.email.trim().toLowerCase();
-
+console.log(email,otp)
   const isUserExist = await prisma.user.findUnique({
     where: { email },
   });
-
+console.log(isUserExist)
   if (isUserExist?.Status === "BLOCKED") {
     throw new AppError(httpStatus.FORBIDDEN, "User is Blocked");
   }
@@ -144,7 +142,7 @@ const verifyCitizenEmail = async (payload: IVerifyEmailPayload) => {
   }
 
   const citizenPayload: IRegistercitizenPayload = JSON.parse(rediscitizenData);
-
+console.log(citizenPayload)
   const createdUser = await prisma.user.create({
     data: {
       name: citizenPayload.name,
@@ -158,7 +156,7 @@ const verifyCitizenEmail = async (payload: IVerifyEmailPayload) => {
   });
 
   await redisClient.del(citizenRegistrationKey);
-
+console.log(createdUser)
   const tempatePath = path.join(
     process.cwd(),
     "src/app/templates/citizen-welcome-email.ejs",
@@ -173,8 +171,6 @@ const verifyCitizenEmail = async (payload: IVerifyEmailPayload) => {
   await sendEmail({
     to: email,
     subject: "Welcome To City Complaint & Service Request Platform.",
-    // text : `Your OTP is ${otp}`
-    // html: `<h1>Your OTP is ${otp}</h1>`
     html,
   });
 
