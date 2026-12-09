@@ -13,6 +13,32 @@ router.patch(
 	UserController.uploadProfileImage,
 );
 
+router.patch(
+  "/profile",
+  auth(
+    UserRole.CITY_ADMIN,
+    UserRole.ZONE_HEAD,
+    UserRole.STAFF,
+    UserRole.CITIZEN,
+    UserRole.TECHNICIAN,
+    UserRole.FIELD_OFFICER,
+  ),
+  UserController.updateProfile,
+);
+
+router.patch(
+  "/change-password",
+  auth(
+    UserRole.CITY_ADMIN,
+    UserRole.ZONE_HEAD,
+    UserRole.STAFF,
+    UserRole.CITIZEN,
+    UserRole.TECHNICIAN,
+    UserRole.FIELD_OFFICER,
+  ),
+  UserController.changePassword,
+);
+
 router.post("/multipleUser",auth("CITY_ADMIN"),UserController.multpleUser);
 
 router.get("/", auth(UserRole.CITY_ADMIN, UserRole.ZONE_HEAD), UserController.getAllUsers);
