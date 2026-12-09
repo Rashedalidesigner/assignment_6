@@ -32,10 +32,11 @@ const registerCitizen = async (payload: IRegistercitizenPayload) => {
   const { name, password,phone } = payload;
 
   const email = payload.email.trim().toLowerCase();
-
+console.log(email,name,password,phone)
   const isUserExists = await prisma.user.findUnique({
     where: { email },
   });
+  console.log(isUserExists)
 
   if (isUserExists) {
     throw new AppError(
@@ -52,7 +53,7 @@ const registerCitizen = async (payload: IRegistercitizenPayload) => {
   if (config.node_env === "development") {
     console.log(`[dev] OTP ${email} : ${otpValue}`);
   }
-
+console.log(otpKey,otpValue)
   await redisClient.set(otpKey, otpValue, {
     expiration: {
       type: "EX",
@@ -67,7 +68,7 @@ const registerCitizen = async (payload: IRegistercitizenPayload) => {
     password: hashedPassword,
     phone,
   };
-
+console.log(redisUserDataPayload)
   await redisClient.set(
     citizenRegistrationKey,
     JSON.stringify(redisUserDataPayload),
@@ -78,7 +79,7 @@ const registerCitizen = async (payload: IRegistercitizenPayload) => {
       },
     },
   );
-
+console.log("otp and data save")
   const tempatePath = path.join(
     process.cwd(),
     "src/app/templates/registration-user-otp.ejs",
