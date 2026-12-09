@@ -1,9 +1,8 @@
-{
-  "$schema": "https://json.schemastore.org/package",
+{"$schema": "https://json.schemastore.org/package",
   "name": "project-ph-healthcare-system-backend",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "prisma generate && tsup",
