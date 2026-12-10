@@ -53,7 +53,7 @@ const applayTechnician = async (data: ITechnician) => {
       phone:phone
     },
   });
-
+console.log(userExits,"form bakend")
   if (userExits) {
     throw new Error("User Already Exits");
   }
