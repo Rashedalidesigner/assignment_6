@@ -55,9 +55,9 @@ const applayTechnician = async (data: ITechnician) => {
       ],
     },
   });
-console.log(existingUser,"form bakend")
+
   if (existingUser) {
-    throw new Error("User Already Exits");
+    return Error("User Already Exits")
   }
 
   
