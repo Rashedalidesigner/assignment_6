@@ -46,7 +46,7 @@ const applayTechnician = async (data: ITechnician) => {
     zoneId,
   } = data;
 
-  console.log(data);
+  console.log(data,"from frontent");
   const userExits = await prisma.user.findUnique({
     where: {
       email:email,
@@ -59,7 +59,7 @@ const applayTechnician = async (data: ITechnician) => {
   }
 
   
-console.log(userExits);
+console.log(userExits,"database data");
   const technician = await prisma.user.create({
     data: {
       name: name,
