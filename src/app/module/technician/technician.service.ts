@@ -47,19 +47,21 @@ const applayTechnician = async (data: ITechnician) => {
   } = data;
 
   console.log(data,"from frontent");
-  const userExits = await prisma.user.findFirst({
+   const existingUser = await prisma.user.findFirst({
     where: {
-      email:email,
-      phone:phone
+      OR: [
+        { email },
+        { phone },
+      ],
     },
   });
-console.log(userExits,"form bakend")
-  if (userExits) {
+console.log(existingUser,"form bakend")
+  if (existingUser) {
     throw new Error("User Already Exits");
   }
 
   
-console.log(userExits,"database data");
+console.log(existingUser,"database data");
   const technician = await prisma.user.create({
     data: {
       name: name,

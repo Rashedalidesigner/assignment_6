@@ -30,7 +30,6 @@ const getTechnicianById = catchAsync(async (req: Request, res: Response) => {
 
 const applayTechnician = catchAsync(async (req: Request, res: Response) => {
   const payload = req.body;
-  console.log(payload);
   const result = await TechnicianService.applayTechnician(payload);
   sendResponse(res, {
     statusCode: httpStatus.OK,
