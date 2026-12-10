@@ -57,7 +57,7 @@ const applayTechnician = async (data: ITechnician) => {
   });
 
   if (existingUser) {
-    return Error("User Already Exits")
+     throw new Error("User Already exits")
   }
 
   
