@@ -45,6 +45,8 @@ const applayTechnician = async (data: ITechnician) => {
     address,
     zoneId,
   } = data;
+
+  console.log(data);
   const userExits = await prisma.user.findUnique({
     where: {
       email,
@@ -54,7 +56,7 @@ const applayTechnician = async (data: ITechnician) => {
   if (userExits) {
     throw new Error("User Already Exits");
   }
-
+console.log(userExits);
   const technician = await prisma.user.create({
     data: {
       name: name,
