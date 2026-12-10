@@ -49,13 +49,16 @@ const applayTechnician = async (data: ITechnician) => {
   console.log(data);
   const userExits = await prisma.user.findUnique({
     where: {
-      email,
+      email:email,
+      phone:phone
     },
   });
 
   if (userExits) {
     throw new Error("User Already Exits");
   }
+
+  
 console.log(userExits);
   const technician = await prisma.user.create({
     data: {
