@@ -47,7 +47,7 @@ const applayTechnician = async (data: ITechnician) => {
   } = data;
 
   console.log(data,"from frontent");
-  const userExits = await prisma.user.findUnique({
+  const userExits = await prisma.user.findFirst({
     where: {
       email:email,
       phone:phone
